@@ -21,7 +21,7 @@ function slice(){
   const msg=(t,c)=>gmsg(t,c);
   function spawn(){const Wd=pickWord(st.words.map(x=>x.W));const n=Wd.w.length,width=n*tw()+(n-1)*gw();
     const x=width/2+24+Math.random()*Math.max(1,W-width-48);const h=H*(.5+Math.random()*.22);
-    st.words.push({W:Wd,x,y:H+tw()*1.2,vx:(W/2-x)*(.05+Math.random()*.08),vy:-Math.sqrt(2*grav()*h),cuts:new Set(),bad:new Set(),flash:0,width,born:st.t,hint:D<.55,gold:Math.random()<.08});COACH.ask()}
+    st.words.push({W:Wd,x,y:H+tw()*1.2,vx:(W/2-x)*(.05+Math.random()*.08),vy:-Math.sqrt(2*grav()*h),cuts:new Set(),bad:new Set(),flash:0,width,born:st.t,hint:D<.55,gold:Math.random()<.08});COACH.ask(Wd)}
   const layout=w=>{const t=tw(),G=gw(),left=w.x-w.width/2;return{t,G,left,top:w.y-t*.68,bot:w.y+t*.68}};
   const gapX=(w,i)=>{const L=layout(w);return L.left+i*(L.t+L.G)-L.G/2};
   // any sensible chunking clears the word; only a cut inside shun is wrong
@@ -35,7 +35,7 @@ function slice(){
     for(let k=0;k<40;k++)st.sparks.push({x:w.x,y:w.y,vx:(Math.random()-.5)*620,vy:(Math.random()-.5)*620,life:1,c:w.gold?'#ffd60a':['#0a84ff','#bf5af2','#ff9f0a','#30d158'][k%4]});
     say(w.W.w);sfx.good();adaptRecord(w.W,true,'chunk',{ms:(st.t-w.born)*1000});const before=D;D=gdResult('slice',true);if(D>before+.01)toast(`<b>Getting harder.</b> ${diffName(D)} mode: faster words, no orange hints soon.`);
     msg(`<b>+${pts}</b> ${parts.join(' | ')}${st.combo>2?` · combo ×${st.combo}`:''}`,'good');st.words=st.words.filter(x=>x!==w);hud()}
-  function end(){if(st.over)return;st.over=true;st.on=false;hsfx.buzzer();const b=store.get('best_slice',0),nb=st.score>b;if(nb)store.set('best_slice',st.score);checkBadges();
+  function end(){if(st.over)return;stopGameClock();st.over=true;st.on=false;hsfx.buzzer();const b=store.get('best_slice',0),nb=st.score>b;if(nb)store.set('best_slice',st.score);checkBadges();
     $('#sov').hidden=false;$('#sov').innerHTML=`<div class="ovcard"><span class="eyebrow">Game over</span><h2>${st.score} points</h2><p>${nb?'New personal best.':`Best: ${Math.max(b,st.score)}`} · Difficulty: ${diffName(D)}</p><div class="row center" style="margin-top:18px"><button class="btn pri lg" id="sag">Play again</button><a class="btn lg" href="#arcade">Arcade</a></div></div>`;$('#sag').onclick=slice}
   // swipe input
   const P=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()}};
@@ -47,7 +47,7 @@ function slice(){
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   // loop
   let raf=0,prev=performance.now();
-  function frame(now){raf=requestAnimationFrame(frame);if(!cv.isConnected){stop();return}const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  function frame(now){raf=requestAnimationFrame(frame);if(!cv.isConnected){stop();return}const dt=window.WB_OPEN?0:Math.min(.05,(now-prev)/1000);prev=now;
     if(st.on){st.t+=dt;st.next-=dt;const maxW=1+Math.min(2,Math.floor(D*2+st.t/70));if(st.next<=0&&st.words.length<maxW){spawn();st.next=Math.max(1.1,3.1-D*1.4-st.t*.008)}
       for(const w of st.words.slice()){w.vy+=grav()*dt*(Math.abs(w.vy)<H*.12?.45:1);w.x+=w.vx*dt;w.y+=w.vy*dt;w.flash=Math.max(0,w.flash-dt*2.5);
         if(w.vy>0&&w.y>H+tw()*2){st.words=st.words.filter(x=>x!==w);st.lives--;st.combo=1;sfx.bad();adaptRecord(w.W,false,'chunk',{ms:9999});gdResult('slice',false);msg(`Missed <b>${w.W.c.join(' | ')}</b>.`,'bad');hud();if(st.lives<=0)end()}}}
@@ -75,4 +75,4 @@ function slice(){
   raf=requestAnimationFrame(frame);
   function stop(){cancelAnimationFrame(raf);ro.disconnect()}
   ACTIVE_GAME={stop};hud();
-  $('#sgo').onclick=()=>{ac();$('#sov').hidden=true;st.on=true;st.next=.6;msg('Swipe through the gaps between chunks.','ready')}}
+  $('#sgo').onclick=()=>{ac();startGameClock();$('#sov').hidden=true;st.on=true;st.next=.6;msg('Swipe through the gaps between chunks.','ready')}}

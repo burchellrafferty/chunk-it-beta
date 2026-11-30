@@ -32,13 +32,13 @@ function runner(){
   cv.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x;sw=null;if(Math.abs(dx)>24)steer(Math.sign(dx));else{const r=cv.getBoundingClientRect();steer(e.clientX-r.left<W/2?-1:1)}});
   $('#rpad').querySelectorAll('button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();steer(+b.dataset.d)});
   function showGate(o){const W2=o.W,s0=chunkStarts(W2),ch=W2.w[W2.v];const gc=$('#gatecard');gc.hidden=false;
-    gc.innerHTML=`<span class="eyebrow">Gate coming · is the purple vowel short or long?</span><div class="gw2">${W2.c.map((c,k)=>k===W2.c.length-1?`<span class="s">${c}</span>`:markV(W2,c,s0[k])).join('<span class="c">|</span>')}</div><div class="lanes2"><span>◀ Short ${SHORT[ch]}</span><span>Long ${LONG[ch]} ▶</span></div>`;COACH.ask()}
+    gc.innerHTML=`<span class="eyebrow">Gate coming · is the purple vowel short or long?</span><div class="gw2">${W2.c.map((c,k)=>k===W2.c.length-1?`<span class="s">${c}</span>`:markV(W2,c,s0[k])).join('<span class="c">|</span>')}</div><div class="lanes2"><span>◀ Short ${SHORT[ch]}</span><span>Long ${LONG[ch]} ▶</span></div>`;COACH.ask(W2)}
   function passGate(o){o.done=true;$('#gatecard').hidden=true;const pick=st.lane<0?'short':st.lane>0?'long':null;const ok=pick===o.W.s;
     adaptRecord(o.W,ok,'sl',{choice:pick||'none'});const before=D;D=gdResult('runner',ok);
     if(ok){st.gates++;st.speed+=.6;say(o.W.w);sfx.good();burst($('#rnG'));msg(`<b>${o.W.s==='long'?'Long':'Short'} ${(o.W.s==='long'?LONG:SHORT)[o.W.w[o.W.v]]}.</b> ${o.W.w}. Speed up.`,'good');if(D>before+.01)toast(`<b>Getting harder.</b> ${diffName(D)}: faster road, less time to read.`)}
     else{hit(pick?`Wrong lane. In <b>${o.W.c.join(' | ')}</b> the ${o.W.w[o.W.v]} is ${o.W.s}.`:`No lane picked. In <b>${o.W.c.join(' | ')}</b> the ${o.W.w[o.W.v]} is ${o.W.s}.`)}hud()}
   function hit(text){if(st.inv>0)return;st.lives--;st.inv=1.3;st.shake=16;noiseBurst(.25,'lowpass',500,.4);tone(110,.25,'sawtooth',.06);msg(text,'bad');hud();if(st.lives<=0)end()}
-  function end(){if(st.over)return;st.over=true;st.on=false;$('#gatecard').hidden=true;hsfx.buzzer();const d=Math.floor(st.dist),b=store.get('best_runner',0),nb=d>b;if(nb)store.set('best_runner',d);checkBadges();
+  function end(){if(st.over)return;stopGameClock();st.over=true;st.on=false;$('#gatecard').hidden=true;hsfx.buzzer();const d=Math.floor(st.dist),b=store.get('best_runner',0),nb=d>b;if(nb)store.set('best_runner',d);checkBadges();
     $('#rnov').hidden=false;$('#rnov').innerHTML=`<div class="ovcard"><span class="eyebrow">Run over</span><h2>${d} m</h2><p>${st.gates} gate${st.gates===1?'':'s'} right · ${st.coins} coins · ${nb?'New personal best.':`Best: ${Math.max(b,d)} m`}</p><div class="row center" style="margin-top:18px"><button class="btn pri lg" id="rnag">Run again</button><a class="btn lg" href="#arcade">Arcade</a></div></div>`;$('#rnag').onclick=runner}
   // draw
   function drawWorld(now){const h=hor();const sx=(Math.random()-.5)*st.shake,sy=(Math.random()-.5)*st.shake;g.setTransform(dpr,0,0,dpr,sx*dpr,sy*dpr);
@@ -76,7 +76,7 @@ function runner(){
     const vg=g.createRadialGradient(W/2,H*.6,Math.min(W,H)*.35,W/2,H*.6,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=vg;g.fillRect(0,0,W,H)}
   // loop
   let raf=0,prev=performance.now();
-  function frame(now){raf=requestAnimationFrame(frame);if(!cv.isConnected){stop();return}const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  function frame(now){raf=requestAnimationFrame(frame);if(!cv.isConnected){stop();return}const dt=window.WB_OPEN?0:Math.min(.05,(now-prev)/1000);prev=now;
     if(st.on){const target=14+D*12+Math.min(14,st.dist/120);st.speed+=(target-st.speed)*dt*.5;const dz=st.speed*dt;st.dist+=dz;st.bob+=dt*12;st.inv=Math.max(0,st.inv-dt);
       st.objs.forEach(o=>o.z-=dz);
       st.nextGate-=dz;if(st.nextGate<=0){addGate(140);st.nextGate=95-D*20+Math.random()*25}
@@ -93,4 +93,4 @@ function runner(){
   raf=requestAnimationFrame(frame);
   function stop(){cancelAnimationFrame(raf);ro.disconnect();removeEventListener('keydown',onKey)}
   ACTIVE_GAME={stop};hud();
-  $('#rngo').onclick=()=>{ac();$('#rnov').hidden=true;st.on=true;msg('Left = short. Right = long. Read the purple vowel.','ready')}}
+  $('#rngo').onclick=()=>{ac();startGameClock();$('#rnov').hidden=true;st.on=true;msg('Left = short. Right = long. Read the purple vowel.','ready')}}

@@ -1,6 +1,6 @@
 // COACH: guess detection (Guess-o-meter + slow-down mode), step-by-step hints, today's plan, badges, day streak.
 const COACH={t0:0,slow:false,
-  ask(){this.t0=Date.now();if(this.slow){GUARD.until=Date.now()+2200;thinkPill(2.2)}},
+  ask(W){this.t0=Date.now();if(W&&typeof setCurWord==="function")setCurWord(W);if(this.slow){GUARD.until=Date.now()+2200;thinkPill(2.2)}},
   since(){return this.t0?Date.now()-this.t0:99999},
   st(){const s=store.get('coach',null)||{};return Object.assign({gm:0,log:[],guessFree:0,bestGF:0,badges:[],days:[],stats:{}},s)},
   save(s){store.set('coach',s)}};

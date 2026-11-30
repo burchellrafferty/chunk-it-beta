@@ -27,7 +27,7 @@ async function sprites(){if(SPRITES)return SPRITES;const[k,s]=await Promise.all(
 // ---------- the word challenge before every shot ----------
 function readChallenge(el,done,{game}={}){
   const W=pickWord();const kinds=['chunk','sl','end','split'];if(SAY.d)kinds.push('say','say');const kind=kinds[Math.random()*kinds.length|0];
-  el.hidden=false;el.className='chal in';let answered=false;const t0=Date.now();COACH.ask();
+  el.hidden=false;el.className='chal in';let answered=false;const t0=Date.now();COACH.ask(W);
   const fin=(ok,why,choice)=>{if(answered)return;answered=true;adaptRecord(W,ok,kind==='say'?'read':kind,{choice,firstLetter:!!(why&&why.startsWith('guess:'))});
     setTimeout(()=>{el.className='chal out';setTimeout(()=>{el.hidden=true;done(ok,W,why)},260)},ok?380:1100)};
   const tooFast=()=>Date.now()-t0<900;
@@ -40,7 +40,7 @@ function readChallenge(el,done,{game}={}){
     setTimeout(()=>say(W.w),250);$('#khear').onclick=()=>say(W.w);el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.e===end?'right':'wrong');fin(b.dataset.e===end)})}
   else if(kind==='split'){const{correct,options}=splitsFor(W);el.innerHTML=`${head('Which one is chunked right?')}<p class="chsub">Only one of these has the cuts in the right places.</p><div class="chword">${W.w}</div><div class="choices">${options.map(o=>`<button class="btn ans" data-o="${o}">${o}</button>`).join('')}</div>`;
     el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-o]').forEach(x=>{if(x.dataset.o===correct)x.classList.add('right')});if(b.dataset.o!==correct)b.classList.add('wrong');fin(b.dataset.o===correct)})}
-  else{el.innerHTML=`${head('Read this word out loud')}<p class="chsub">Tap the mic and say the whole word. Chunk it in your head first. GuardBot is listening for guesses.</p><div class="chword">${W.w}</div><div class="row center">${micHTML('kmic')}</div><div class="heard" id="kheard"></div>`;
+  else{el.innerHTML=`${head('Read this word out loud')}<p class="chsub">Tap the mic and say the whole word. Chunk it in your head first. GuardBot is listening for guesses.</p><div class="chword">${shunHL(W.w)}</div><div class="row center">${micHTML('kmic')}</div><div class="heard" id="kheard"></div>`;
     bindMic($('#kmic'),W,$('#kheard'),res=>{if(res.kind==='ok')fin(true);else if(res.kind==='guess')fin(false,'guess:'+res.heard);else if(res.kind==='wrong')fin(false,'wrong:'+res.heard)})}}
 
 // ---------- shared stage ----------
@@ -90,17 +90,21 @@ function drawBball(g,x,y,r,rot){g.save();g.translate(x,y);const gr=g.createRadia
 const shadowAt=(g,x,y,rx)=>{g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y,rx,rx*.28,0,0,7);g.fill()};
 const bez=(a,b,c,t)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c;
 
-// ---------- one engine, three sports ----------
+
+// ---------- one engine, three sports: REAL 3D ball physics, projected onto the ChatGPT photo ----------
+// World in metres: X right, Y up, Z away from the camera. Each photo's camera is calibrated from real sizes
+// (AFL goal posts 6.4 m apart, soccer goal 7.32 m wide, basketball rim 0.457 m across).
 const SPORTS={
- footy:{title:'Set Shot',sub:'Through the big sticks',tag:'Aussie rules · 10 kicks',bg:'game/footy_bg.jpg',bestKey:'best_footy',rounds:10,
-  howto:`<p><b>1. Answer the word</b> to earn the kick. <b>2. Tap to lock your aim</b> as the marker sweeps across the posts. <b>3. Tap to lock your power</b> when the bar is in the green.</p><p class="sub">Between the two tall posts is a goal (6 points). Between a tall and a short post is a behind (1 point). Watch the wind.</p>`,
-  posts:[.280,.414,.586,.720],line:.778,aim:[.22,.78]},
- penalty:{title:'Penalty Shootout',sub:'Beat the keeper',tag:'Soccer · 10 penalties',bg:'game/soccer_bg.jpg',bestKey:'best_penalty',rounds:10,
-  howto:`<p><b>1. Answer the word</b> to step up. <b>2. Tap to lock your aim</b> left to right. <b>3. Tap to lock your power.</b> More power means a higher shot. Hit the red and it sails over the bar.</p><p class="sub">The corners are hardest to save. The keeper gets smarter as you get better.</p>`,
-  goal:{l:.214,r:.786,bar:.324,line:.662},aim:[.17,.83]},
- hoops:{title:'Hoops',sub:'Earn every shot',tag:'Basketball · 75 seconds',bg:'game/hoops_bg.jpg',bestKey:'best_hoops',time:75,
-  howto:`<p><b>1. Answer the word</b> to get the ball. <b>2. Tap to lock your aim</b> when the marker is on the rim. <b>3. Tap to lock your power</b> in the green.</p><p class="sub">Two in a row moves you back to the three-point line. Wrong word, no ball.</p>`,
-  rim:{x:.5,y:.19,hw:.032,net:.285},aim:[.36,.64]}};
+ footy:{title:'Set Shot',sub:'Through the big sticks',tag:'Aussie rules · real physics',bg:'game/footy_bg.jpg',bestKey:'best_footy',rounds:10,
+  howto:`<p><b>1. Answer the word</b> to earn the kick. <b>2. Tap to lock your aim</b> as the marker sweeps across the posts. <b>3. Tap to lock your power</b> when the bar is in the green.</p><p class="sub">Real physics: too soft falls short, too hard hooks, and the wind pushes the ball. Between the tall posts is a goal (6). Between a tall and a short post is a behind (1).</p>`,
+  cam:{D:30,sx:(.586-.414)/6.4,line:.778,h:1.7},ball:{X:0,Y:1.25,Z:6,R:.15},
+  posts:[{x:-3.2,h:12.4,goal:1},{x:3.2,h:12.4,goal:1},{x:-8.19,h:7.25},{x:8.19,h:7.25}],line:.778,aim:[.22,.78]},
+ penalty:{title:'Penalty Shootout',sub:'Beat the keeper',tag:'Soccer · real physics',bg:'game/soccer_bg.jpg',bestKey:'best_penalty',rounds:10,
+  howto:`<p><b>1. Answer the word</b> to step up. <b>2. Tap to lock your aim</b> left to right. <b>3. Tap to lock your power.</b> More power is a higher shot. Hit the red and it sails over the bar.</p><p class="sub">Real physics: the ball can ping off the posts and the keeper actually gets a hand to it. Corners are hardest to save.</p>`,
+  cam:{D:11,sx:.572/7.32,line:.662,h:1.6},ball:{X:0,Y:.11,Z:6.5,R:.11},goal:{l:.214,r:.786,bar:.324,line:.662,hw:3.66,h:2.44},aim:[.17,.83]},
+ hoops:{title:'Hoops',sub:'Earn every shot',tag:'Basketball · real physics',bg:'game/hoops_bg.jpg',bestKey:'best_hoops',time:60,
+  howto:`<p><b>1. Answer the word</b> to get the ball. <b>2. Tap to lock your aim</b> when the marker is on the rim. <b>3. Tap to lock your power</b> in the green.</p><p class="sub">Real physics: a proper arc that rattles on the rim and banks off the glass. Two in a row moves you to the three-point line.</p>`,
+  cam:{D:4.2,sx:.064/.457,line:.949,h:1.9},ball:{X:0,Y:1.6,Z:1.5,R:.12},rim:{x:.5,y:.19,hw:.032,net:.285,Y:3.05,R:.2286,tube:.012,BZ:.38},aim:[.36,.64]}};
 
 function sport(key){
   stopGames();const C=SPORTS[key];const gkey=key;
@@ -108,93 +112,109 @@ function sport(key){
   view.innerHTML=stageHTML({...C,hud});
   const arena=$('#arena'),S2=makeStage(arena,C.bg),M=meters();const g=S2.g;
   let SP=null;if(key==='penalty')sprites().then(s=>SP=s).catch(()=>{});
-  const st={phase:'intro',n:0,score:0,streak:0,time:C.time||0,d:gd(gkey).d,aimX:.5,pow:0,wind:0,anim:null,keeper:{state:'stand',x:.5,side:0,t:0},deep:false,running:false};
+  const st={phase:'intro',n:0,score:0,streak:0,time:C.time||0,d:gd(gkey).d,aimX:.5,pow:0,wind:0,ball:null,keeper:{state:'stand',side:0,t:0,X:0},deep:false,running:false,red:.86};
   const hudUp=()=>{$('#gS').textContent=st.score;if(C.time){$('#gN').textContent=Math.max(0,Math.ceil(st.time))}else $('#gN').textContent=`${Math.min(st.n+1,C.rounds)}/${C.rounds}`;if($('#gW'))$('#gW').textContent=(st.wind>0?'→ ':st.wind<0?'← ':'')+Math.abs(st.wind).toFixed(1);$('#gDiff').textContent=diffName(st.d)};
-  // difficulty knobs
-  const speedAim=()=>.45+st.d*1.05+(st.deep?.15:0), speedPow=()=>.55+st.d*1.0;
+  const speedAim=()=>.45+st.d*1.05+(st.deep?.15:0),speedPow=()=>.55+st.d*1.0;
   const zone=()=>{const w=.30-.17*st.d-(st.deep?.04:0);const c=key==='hoops'?.62:.68;return[c-w/2,c+w/2]};
+  // camera projection: world metres -> screen pixels (k = pixels per metre at that depth)
+  const AR=()=>S2.img?S2.img.width/S2.img.height:16/9;
+  function P(X,Y,Z){const c=C.cam,s=c.sx*c.D/Math.max(.4,Z),yH=c.line-c.h*c.sx*AR();const[px,py]=S2.map(.5+X*s,yH+(c.h-Y)*s*AR());const[a]=S2.map(0,0),[b]=S2.map(1,0);return{x:px,y:py,k:s*(b-a)}}
   function setupPM(){const pm=$('#pm');pm.hidden=false;const z=zone();
-    if(key==='penalty'){const red=.86-.08*st.d;$('#pmZone').style.cssText='display:none';$('#pmBad').style.cssText=`bottom:${red*100}%;top:0`;$('#pmTop').textContent='Over';$('#pmBot').textContent='Low';st.red=red}
+    if(key==='penalty'){st.red=.86-.08*st.d;$('#pmZone').style.cssText='display:none';$('#pmBad').style.cssText=`bottom:${st.red*100}%;top:0`;$('#pmTop').textContent='Over';$('#pmBot').textContent='Low'}
     else{$('#pmBad').style.cssText='display:none';$('#pmZone').style.cssText=`bottom:${z[0]*100}%;height:${(z[1]-z[0])*100}%`;$('#pmTop').textContent='Too hard';$('#pmBot').textContent='Too soft'}}
-  function next(){if(st.phase==='over')return;
-    if(!C.time&&st.n>=C.rounds)return end();
+  function next(){if(st.phase==='over')return;if(!C.time&&st.n>=C.rounds)return end();
     st.phase='chal';if(key==='footy')st.wind=+((Math.random()*2-1)*(.6+st.d*3)).toFixed(1);hudUp();$('#pm').hidden=true;$('#ctl').hidden=true;
-    st.keeper={state:'stand',x:.5,side:0,t:0};
+    st.keeper={state:'stand',side:0,t:0,X:0};st.ball=null;
     readChallenge($('#chal'),(ok,W,why)=>{if(st.phase==='over')return;
       if(!ok){if(why&&why.startsWith('guess'))BOT_STAMP('GUESS DETECTED');gmsg(blockedMsg(why),'bad');if(!C.time)st.n++;st.streak=0;st.d=gdResult(gkey,false);hudUp();setTimeout(next,1500);return}
       sfx.good();st.phase='aim';st.t0=performance.now();$('#ctlBtn').disabled=false;showCtl(2,key==='footy'?`Tap when the marker is between the tall posts. Wind ${st.wind>0?'→':'←'} ${Math.abs(st.wind).toFixed(1)}`:key==='penalty'?'Tap to aim. Corners are hardest to save.':'Tap when the marker is on the rim.','Lock aim')})}
-  function lock(){if(st.phase==='aim'){st.phase='power';st.t0=performance.now();setupPM();sfx.click();showCtl(3,key==='penalty'?'Tap to set the height. Stay out of the red.':'Tap when the bar is in the green.','Lock power')}
+  function lock(){if(window.WB_OPEN)return;if(st.phase==='aim'){st.phase='power';st.t0=performance.now();setupPM();sfx.click();showCtl(3,key==='penalty'?'Tap to set the height. Stay out of the red.':'Tap when the bar is in the green.','Lock power')}
     else if(st.phase==='power'){sfx.click();hideCtl();shoot()}}
   $('#ctlBtn').onclick=lock;S2.cv.addEventListener('pointerdown',()=>{if(st.phase==='aim'||st.phase==='power')lock()});
   const onKey=e=>{if((e.code==='Space'||e.key==='Enter')&&(st.phase==='aim'||st.phase==='power')){e.preventDefault();lock()}};addEventListener('keydown',onKey);
 
-  // ---------- resolve + animate ----------
-  function shoot(){st.phase='flight';hsfx.kick();$('#pm').hidden=true;const p=st.pow,ax=st.aimX;let res;
-    if(key==='footy'){const[z0,z1]=zone();let x=ax+st.wind*.028;let short=false;if(p<z0-.02)short=true;if(p>z1)x+=(Math.random()<.5?-1:1)*(.03+(p-z1)*.25);
-      const P=C.posts;let kind,pts=0;if(short)kind='short';else if(P.some(px=>Math.abs(x-px)<.006))kind='post',pts=1;else if(x>P[1]&&x<P[2])kind='goal',pts=6;else if(x>P[0]&&x<P[3])kind='behind',pts=1;else kind='out';
-      res={kind,pts,x,ty:short?C.line+.02:C.line-.30-.16*Math.min(1,p),dur:1.25};}
-    else if(key==='penalty'){const G=C.goal;const over=p>st.red;const h=Math.min(1,p/st.red);const x=ax;const wide=x<G.l+.004||x>G.r-.004;
-      const ty=over?G.bar-.06:G.line-(G.line-G.bar)*(.08+.86*h);
-      const side=x<.44?-1:x>.56?1:0;const guessP=.28+.42*st.d;const kside=Math.random()<guessP?side:[-1,0,1].filter(s=>s!==side)[Math.random()*2|0];
-      const reach=.17+.12*st.d;let saved=false;if(!over&&!wide){if(kside===side){const kx=.5+kside*.17;saved=Math.abs(x-kx)<reach*(h>.8?.65:1)}else if(kside===0&&side===0)saved=true}
-      st.keeper={state:'dive',side:kside,t:0,x:.5};
-      res={kind:over?'over':wide?'wide':saved?'save':'goal',pts:(!over&&!wide&&!saved)?1:0,x,ty,dur:.55}}
-    else{const R=C.rim;const[z0,z1]=zone();const aErr=Math.abs(ax-R.x)/R.hw;const pErr=p<z0?(z0-p)/.1:p>z1?(p-z1)/.1:0;let kind;
-      if(aErr<.6&&pErr===0)kind='swish';else if(aErr<.6&&p>z1&&pErr<.9)kind='bank';else if(aErr<1.25&&pErr<.7)kind=Math.random()<.45?'rattle':'rimout';else kind=p<z0?'short':'miss';
-      const pts=['swish','bank','rattle'].includes(kind)?(st.deep?3:2):0;res={kind,pts,x:ax,dur:1.2}}
-    trailPts.length=0;st.anim={t:0,res};}
+  // ---------- launch: aim + power become a real velocity ----------
+  function shoot(){st.phase='flight';hsfx.kick();$('#pm').hidden=true;const p=st.pow,c=C.cam,B=C.ball;const Xt=(st.aimX-.5)/c.sx;
+    const b={X:B.X,Y:B.Y,Z:B.Z,R:B.R,vx:0,vy:0,vz:0,rot:0,spin:0,t:0,res:null,crossed:false,touchRim:false,touchBoard:false,trail:[]};
+    if(key==='footy'){const[z0,z1]=zone(),zc=(z0+z1)/2,th=34*Math.PI/180,d=c.D-B.Z,yT=7.5-B.Y;const v0=Math.sqrt(9.81*d*d/(2*Math.cos(th)**2*(d*Math.tan(th)-yT)));
+      const v=v0*(1+(p-zc)*.9),tf=d/(v*Math.cos(th));b.vz=v*Math.cos(th);b.vy=v*Math.sin(th);b.vx=Xt/tf;if(p>z1)b.vx+=(Math.random()<.5?-1:1)*(1.2+(p-z1)*14);b.spin=-14}
+    else if(key==='penalty'){const T=.42,Yt=.15+p*2.75;b.vz=(c.D-B.Z)/T;b.vx=Xt/T+(Math.random()-.5)*.6;b.vy=(Yt-B.Y+.5*9.81*T*T)/T;b.spin=10;
+      const side=st.aimX<.44?-1:st.aimX>.56?1:0,guessP=.28+.42*st.d;const ks=Math.random()<guessP?side:[-1,0,1].filter(s=>s!==side)[Math.random()*2|0];st.keeper={state:'dive',side:ks,t:0,X:0,reach:1.7+1.5*st.d}}
+    else{const[z0,z1]=zone(),zc=(z0+z1)/2,R=C.rim,th=65*Math.PI/180,d=c.D-B.Z,h=R.Y-B.Y;const v0=Math.sqrt(9.81*d*d/(2*Math.cos(th)**2*(d*Math.tan(th)-h)));
+      const dp=p-zc,zw=(z1-z0)/2,inz=Math.max(-zw,Math.min(zw,dp)),out=dp-inz;const v=v0*(1+inz*.09+out*.6),tf=d/(v*Math.cos(th));b.vz=v*Math.cos(th);b.vy=v*Math.sin(th);b.vx=Xt/tf;b.spin=-9}
+    st.ball=b}
+  // keeper hit circles (metres, on the plane just in front of the goal line)
+  function keeperCircles(){const k=st.keeper;if(k.state==='stand')return[{x:k.X,y:1.05,r:.42},{x:k.X-.55,y:1.3,r:.2},{x:k.X+.55,y:1.3,r:.2}];
+    const e=1-Math.pow(1-Math.min(1,Math.max(0,(k.t-.12)/.42)),3);if(k.side===0){const lift=.45*Math.sin(e*Math.PI);return[{x:0,y:1.1+lift,r:.45},{x:0,y:1.9+lift,r:.35}]}
+    const X=k.side*k.reach*e,lift=.55*Math.sin(e*Math.PI*.85);return[-1,-.5,0,.5].map(j=>({x:X+k.side*j*.45,y:.75+lift+j*.05,r:.32})).concat([{x:X+k.side*1.05,y:1.0+lift,r:.3}])}
+  function physics(b,dt){const pz=b.Z,py=b.Y;b.vy-=9.81*dt;if(key==='footy')b.vx+=st.wind*.8*dt;
+    const sp=Math.hypot(b.vx,b.vy,b.vz),k=key==='footy'?.005:key==='penalty'?.007:0;b.vx-=k*sp*b.vx*dt;b.vy-=k*sp*b.vy*dt;b.vz-=k*sp*b.vz*dt;
+    b.X+=b.vx*dt;b.Y+=b.vy*dt;b.Z+=b.vz*dt;b.rot+=b.spin*dt;b.t+=dt;b.maxZ=Math.max(b.maxZ||0,b.Z);
+    if(b.Y<b.R){b.Y=b.R;if(b.vy<-1)hsfx.thud();b.vy=-b.vy*(key==='footy'?.45:key==='penalty'?.5:.62);b.vx*=.82;b.vz*=.82;if(key==='footy'&&Math.abs(b.vy)>1)b.vx+=(Math.random()-.5)*3;b.spin*=.6}
+    const D=C.cam.D;
+    if(key==='footy'){if(!b.crossed&&pz<D&&b.Z>=D){b.crossed=true;
+        for(const ps of C.posts){if(Math.abs(b.X-ps.x)<.12+b.R&&b.Y<ps.h){b.Z=D-.01;b.vz=-Math.abs(b.vz)*.35;b.vx+=Math.sign(b.X-ps.x||1)*3;hsfx.rim();S2.shake=8;b.res={kind:'post',pts:1};return}}
+        const ax=Math.abs(b.X);b.res=ax<3.2?{kind:'goal',pts:6}:ax<8.19?{kind:'behind',pts:1}:{kind:'out',pts:0}}}
+    else if(key==='penalty'){const G=C.goal,Zk=D-.25;
+      if(!b.kchk&&pz<Zk&&b.Z>=Zk){b.kchk=true;for(const c of keeperCircles()){const dd=Math.hypot(b.X-c.x,b.Y-c.y);if(dd<c.r+b.R){b.Z=Zk-.02;b.vz=-Math.abs(b.vz)*.3;b.vx+=(b.X-c.x)*6;b.vy=Math.abs(b.vy)*.5+2;hsfx.thud();b.res={kind:'save',pts:0};return}}}
+      if(!b.crossed&&pz<D&&b.Z>=D){b.crossed=true;const nearPost=[-G.hw,G.hw].find(x=>Math.abs(b.X-x)<.06+b.R&&b.Y<G.h+b.R),nearBar=Math.abs(b.Y-G.h)<.06+b.R&&Math.abs(b.X)<G.hw;
+        if(nearPost!==undefined||nearBar){b.Z=D-.01;b.vz=-Math.abs(b.vz)*.5;if(nearPost!==undefined)b.vx+=Math.sign(b.X-nearPost||1)*2.5;else b.vy=-Math.abs(b.vy)*.6;hsfx.rim();S2.shake=8;b.res={kind:'woodwork',pts:0};return}
+        if(Math.abs(b.X)<G.hw-b.R&&b.Y<G.h-b.R){b.res={kind:'goal',pts:1};b.inNet=true}else b.res={kind:b.Y>=G.h?'over':'wide',pts:0}}
+      if(b.inNet){const f=Math.pow(.02,dt);b.vz*=f;b.vx*=f;if(b.Z>D+1.8){b.Z=D+1.8;b.vz=0}}}
+    else{const R=C.rim,BZ=D+R.BZ;
+      const dx=b.X,dz=b.Z-D,L=Math.hypot(dx,dz)||1e-6,cx=dx/L*R.R,cz=D+dz/L*R.R;const nx=b.X-cx,ny=b.Y-R.Y,nz=b.Z-cz,dl=Math.hypot(nx,ny,nz);
+      if(dl<b.R+R.tube){const ux=nx/dl,uy=ny/dl,uz=nz/dl;b.X=cx+ux*(b.R+R.tube+.001);b.Y=R.Y+uy*(b.R+R.tube+.001);b.Z=cz+uz*(b.R+R.tube+.001);const vn=b.vx*ux+b.vy*uy+b.vz*uz;if(vn<0){b.vx-=1.6*vn*ux;b.vy-=1.6*vn*uy;b.vz-=1.6*vn*uz;b.vx*=.82;b.vy*=.82;b.vz*=.82;if(Math.abs(vn)>.6){hsfx.rim();S2.shake=4}}b.touchRim=true}
+      if(b.Z+b.R>BZ&&pz+b.R<=BZ&&Math.abs(b.X)<.915&&b.Y>2.9&&b.Y<3.97&&b.vz>0){b.Z=BZ-b.R;b.vz=-b.vz*.62;hsfx.thud();b.touchBoard=true}
+      if(!b.res&&py>=R.Y&&b.Y<R.Y&&b.vy<0&&Math.hypot(b.X,b.Z-D)<R.R-b.R*.35){const pts=st.deep?3:2;b.res={kind:b.touchBoard?'bank':b.touchRim?'rattle':'swish',pts}}}}
+  function settled(b){const sp=Math.hypot(b.vx,b.vy,b.vz);
+    if(key==='footy')return(b.crossed&&b.Z>C.cam.D+8)||b.t>5.5||(sp<1.2&&b.Y<=b.R+.01);
+    if(key==='penalty')return b.t>(b.crossed?2.2:1.6)||(sp<.5&&b.Y<=b.R+.01);
+    return b.t>3.4||(sp<.6&&b.Y<=b.R+.01)||(b.res&&b.Y<1.4)}
+  function finishBall(b){let res=b.res;if(!res){if(key==='footy')res={kind:'short',pts:0};else if(key==='penalty')res={kind:'short',pts:0};else res={kind:b.touchRim?'rimout':b.touchBoard?'boardmiss':(b.maxZ||0)<C.cam.D-.3?'short':'miss',pts:0}}finish(res)}
   function finish(res){const ok=res.pts>0;st.score+=res.pts;
-    const T={goal:key==='footy'?'<b>GOAL.</b> Six points.':'<b>GOAL.</b> Top bins.',behind:'<b>Behind.</b> 1 point.',post:'<b>Hit the post.</b> Behind, 1 point.',out:'Out on the full.',short:'Fell short. More power next time.',save:'Saved. The keeper read it.',over:'Over the bar.',wide:'Wide of the post.',swish:`<b>Swish.</b> +${res.pts}`,bank:`<b>Off the glass.</b> +${res.pts}`,rattle:`<b>Rattled in.</b> +${res.pts}`,rimout:'Rimmed out.',miss:'Brick.'};
-    if(ok){S2.shake=12;for(let i=0;i<36;i++)S2.fl.push(crowdFlash(S2))}else if(['post','rimout'].includes(res.kind)){S2.shake=7;hsfx.rim()}
+    if(ok){S2.shake=12;for(let i=0;i<36;i++)S2.fl.push(crowdFlash(S2))}
+    const T={goal:key==='footy'?'<b>GOAL.</b> Six points.':'<b>GOAL.</b> Top bins.',behind:'<b>Behind.</b> 1 point.',post:'<b>Hit the post.</b> Behind, 1 point.',out:'Out on the full.',short:key==='hoops'?'Air ball. Too soft.':'Fell short. More power next time.',save:'Saved. The keeper got a hand to it.',over:'Over the bar.',wide:'Wide of the post.',woodwork:'Off the woodwork!',swish:`<b>Swish.</b> +${res.pts}`,bank:`<b>Off the glass.</b> +${res.pts}`,rattle:`<b>Rattled in.</b> +${res.pts}`,rimout:'Rimmed out. So close.',boardmiss:'Off the glass and out. Aim for the rim.',miss:'Long. Too much power.'};
     gmsg(T[res.kind]||'',ok?'good':'bad');if(ok){hsfx.cheer();addXP(res.pts*(key==='penalty'?3:1));burst($('#gS'));st.streak++}else{hsfx.groan();st.streak=0}
     const before=st.d;st.d=gdResult(gkey,ok);if(st.d>before+.01)setTimeout(()=>toast(`<b>Getting harder.</b> You're on fire, so the difficulty just went up to ${diffName(st.d)}.`),900);
-    if(key==='hoops'){const wasDeep=st.deep;st.deep=st.streak>=2;if(st.deep&&!wasDeep)setTimeout(()=>gmsg('<b>Deep range.</b> Three points a shot now.','good'),1200)}
-    if(!C.time)st.n++;hudUp();st.phase='wait';setTimeout(next,1700)}
-  function end(){st.phase='over';hideCtl();$('#pm').hidden=true;hsfx.buzzer();const b=store.get(C.bestKey,0),nb=st.score>b;if(nb)store.set(C.bestKey,st.score);
-    $('#gov').hidden=false;$('#gov').innerHTML=`<div class="ovcard"><span class="eyebrow">Full time</span><h2>${st.score} ${key==='penalty'?(st.score===1?'goal':'goals'):'points'}</h2><p>${nb?'New personal best.':`Best: ${Math.max(b,st.score)}`} · Difficulty now: ${diffName(st.d)}</p><div class="row center" style="margin-top:18px"><button class="btn pri lg" id="again">Play again</button><a class="btn lg" href="#arcade">Arcade</a></div></div>`;
-    $('#again').onclick=()=>sport(key);if(nb)setTimeout(()=>burst($('#gov h2')),200)}
+    if(key==='hoops'){const was=st.deep;st.deep=st.streak>=2;if(st.deep&&!was)setTimeout(()=>gmsg('<b>Deep range.</b> Three points a shot now.','good'),1200)}
+    if(!C.time)st.n++;hudUp();st.phase='wait';setTimeout(next,1600)}
+  function end(sorry){if(st.phase==='over')return;st.phase='over';hideCtl();$('#pm').hidden=true;hsfx.buzzer();if(typeof stopGameClock==='function')stopGameClock();const b=store.get(C.bestKey,0),nb=st.score>b;if(nb)store.set(C.bestKey,st.score);
+    $('#gov').hidden=false;$('#gov').innerHTML=`<div class="ovcard"><span class="eyebrow">${C.time?"Time's up":'Full time'}</span><h2>${C.time?"Sorry, that's your minute.":`${st.score} ${key==='penalty'?(st.score===1?'goal':'goals'):'points'}`}</h2><p>${C.time?`You scored <b>${st.score}</b>. `:''}${nb?'New personal best.':`Best: ${Math.max(b,st.score)}`} · Difficulty now: ${diffName(st.d)}</p><div class="row center" style="margin-top:18px"><button class="btn pri lg" id="toRead">Back to reading</button><a class="btn lg" href="#arcade">Arcade</a></div></div>`;
+    $('#toRead').onclick=()=>{go('train');setTimeout(()=>mission(),60)};if(nb)setTimeout(()=>burst($('#gov h2')),200)}
 
   // ---------- draw loop ----------
-  const trailPts=[];function trail(x,y,r){trailPts.push({x,y,r});if(trailPts.length>8)trailPts.shift();g.save();trailPts.forEach((p,i)=>{g.globalAlpha=(i+1)/trailPts.length*.22;g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,p.r*.85,0,7);g.fill()});g.restore()}
   let raf=0,prev=performance.now();
-  function frame(t){raf=requestAnimationFrame(frame);if(!S2.cv.isConnected){stop();return}const dt=Math.min(.05,(t-prev)/1000);prev=t;
-    if(C.time&&st.running&&st.phase!=='over'){st.time-=dt;if(st.time<=0){st.time=0;hudUp();end()}else if(Math.floor(st.time+dt)!==Math.floor(st.time))hudUp()}
-    if(key==='hoops'){const tz=st.deep?.86:1;S2.zoom+=(tz-S2.zoom)*.05}
-    S2.drawBg();const U=S2.unit();
-    // keeper
-    if(key==='penalty'&&SP){const G=C.goal,K=SP.keeper,k=st.keeper;const[gx,gy]=S2.map(.5,G.line);const gh=(G.line-G.bar)*U;
-      if(k.state==='stand'){const h=gh*.82,w=h*K.stand.w/K.stand.h;const sway=Math.sin(t/420)*w*.06;g.drawImage(K.c,K.stand.x,K.stand.y,K.stand.w,K.stand.h,gx-w/2+sway,gy-h,w,h)}
-      else{k.t=Math.min(1,k.t+dt/.45);const e=1-Math.pow(1-k.t,3);
-        if(k.side===0){const h=gh*.82,w=h*K.stand.w/K.stand.h;g.drawImage(K.c,K.stand.x,K.stand.y,K.stand.w,K.stand.h,gx-w/2,gy-h-gh*.25*Math.sin(e*Math.PI),w,h)}
-        else{const w=gh*1.25,h=w*K.dive.h/K.dive.w;const[tx]=S2.map(.5+k.side*.2,0);const cx=gx+(tx-gx)*e,cy=gy-gh*(.2+.35*Math.sin(e*Math.PI*.8));g.save();g.translate(cx,cy);if(k.side<0)g.scale(-1,1);g.rotate(-.15*e);g.drawImage(K.c,K.dive.x,K.dive.y,K.dive.w,K.dive.h,-w*.5,-h*.5,w,h);g.restore()}}}
+  function drawKeeper(t){if(key!=='penalty'||!SP)return;const K=SP.keeper,k=st.keeper,c=C.cam;const base=P(0,0,c.D-.25);
+    if(k.state==='stand'){const p=P(Math.sin(t/420)*.12,0,c.D-.25),h=1.9*p.k,w=h*K.stand.w/K.stand.h;g.drawImage(K.c,K.stand.x,K.stand.y,K.stand.w,K.stand.h,p.x-w/2,p.y-h,w,h);return}
+    const e=1-Math.pow(1-Math.min(1,Math.max(0,(k.t-.12)/.42)),3);
+    if(k.side===0){const lift=.45*Math.sin(e*Math.PI),p=P(0,lift,c.D-.25),h=1.9*p.k,w=h*K.stand.w/K.stand.h;g.drawImage(K.c,K.stand.x,K.stand.y,K.stand.w,K.stand.h,p.x-w/2,p.y-h,w,h);return}
+    const X=k.side*k.reach*e,lift=.55*Math.sin(e*Math.PI*.85),p=P(X,.85+lift,c.D-.25),w=2.3*p.k,h=w*K.dive.h/K.dive.w;g.save();g.translate(p.x,p.y);if(k.side<0)g.scale(-1,1);g.rotate(-.12*e);g.drawImage(K.c,K.dive.x,K.dive.y,K.dive.w,K.dive.h,-w*.5,-h*.5,w,h);g.restore()}
+  function drawBallAt(b,t){const p=P(b.X,b.Y,b.Z),r=Math.max(2,b.R*p.k),sh=P(b.X,0,b.Z);
+    g.fillStyle='rgba(0,0,0,.32)';g.beginPath();g.ellipse(sh.x,sh.y,r*1.15,r*.3,0,0,7);g.fill();
+    if(b.trail){b.trail.push({x:p.x,y:p.y,r});if(b.trail.length>9)b.trail.shift();g.save();b.trail.forEach((q,i)=>{g.globalAlpha=(i+1)/b.trail.length*.2;g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,q.r*.85,0,7);g.fill()});g.restore()}
+    g.save();if(key==='hoops'&&b.res&&b.Y<C.rim.Y)g.globalAlpha=Math.max(.15,(b.Y-1.6)/1.45);
+    if(key==='footy')drawFooty(g,p.x,p.y,r*1.25,b.rot);else if(key==='penalty')drawSoccer(g,p.x,p.y,r,b.rot);else drawBball(g,p.x,p.y,r,b.rot);g.restore()}
+  function frame(t){raf=requestAnimationFrame(frame);if(!S2.cv.isConnected){stop();return}const dt=window.WB_OPEN?0:Math.min(.05,(t-prev)/1000);prev=t;
+    if(C.time&&st.running&&st.phase!=='over'){st.time-=dt;if(st.time<=0){st.time=0;hudUp();end(true)}else if(Math.floor(st.time+dt)!==Math.floor(st.time))hudUp()}
+    if(key==='hoops'){const tz=st.deep?.88:1;S2.zoom+=(tz-S2.zoom)*.05}
+    S2.drawBg();
+    if(key==='penalty'&&st.keeper.state==='dive')st.keeper.t+=dt;
+    const ballBehindKeeper=key==='penalty'&&st.ball&&st.ball.Z>C.cam.D-.25;
+    if(!ballBehindKeeper)drawKeeper(t);
     // aim marker
-    if(st.phase==='aim'){const[b0,b1]=C.aim,mid=(b0+b1)/2,half=(b1-b0)/2*(.72+.28*st.d);const a0=mid-half,a1=mid+half;st.aimX=M.aim(t-st.t0,a0,a1,speedAim());
+    if(st.phase==='aim'){const[b0,b1]=C.aim,mid=(b0+b1)/2,half=(b1-b0)/2*(.72+.28*st.d);st.aimX=M.aim(t-st.t0,mid-half,mid+half,speedAim());
       const yTop=key==='footy'?.20:key==='penalty'?C.goal.bar:C.rim.y-.06,yBot=key==='footy'?C.line:key==='penalty'?C.goal.line:C.rim.y+.1;const[x1,y1]=S2.map(st.aimX,yTop),[,y2]=S2.map(st.aimX,yBot);
-      g.save();g.shadowColor='#0a84ff';g.shadowBlur=18;g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=3;g.setLineDash([10,8]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1,y2);g.stroke();g.setLineDash([]);
-      const cy=key==='hoops'?S2.map(0,C.rim.y)[1]:(y1+y2)/2;g.beginPath();g.arc(x1,cy,14,0,7);g.stroke();g.fillStyle='#0a84ff';g.beginPath();g.arc(x1,cy,4,0,7);g.fill();g.restore()}
-    if(st.phase==='power'){st.pow=M.power(t-st.t0,speedPow());$('#pmFill').style.height=(st.pow*100)+'%';
-      const[x1,y1]=S2.map(st.aimX,key==='footy'?.2:key==='penalty'?C.goal.bar:C.rim.y);g.save();g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=2;g.beginPath();g.arc(x1,key==='penalty'?S2.map(0,(C.goal.bar+C.goal.line)/2)[1]:y1,12,0,7);g.stroke();g.restore()}
-    // ball
-    const R0=Math.min(U*(key==='penalty'?.075:key==='footy'?.085:.1),S2.H*.09);const ballStart=[S2.W/2,S2.H-(S2.W<560?235:168)-R0*.55];
-    if(st.anim){const A=st.anim,res=A.res;A.t+=dt/res.dur;const k=Math.min(1,A.t);
-      if(key==='footy'){const[tx,ty]=S2.map(res.x,res.ty);const cxp=(ballStart[0]+tx)/2,cyp=Math.min(ballStart[1],ty)-U*.45;const x=bez(ballStart[0],cxp,tx,k),y=bez(ballStart[1],cyp,ty,k);const r=R0*(1-k*.86);
-        const[,gy]=S2.map(res.x,C.line);shadowAt(g,bez(ballStart[0],ballStart[0],tx,k),ballStart[1]+(gy-ballStart[1])*k,r*.9);trail(x,y,r);drawFooty(g,x,y,r,k*14)}
-      else if(key==='penalty'){const[tx,ty]=S2.map(res.x,res.ty);let x=ballStart[0]+(tx-ballStart[0])*k,y=ballStart[1]+(ty-ballStart[1])*k-Math.sin(k*Math.PI)*U*.04;let r=R0*(1-k*.8);
-        if(A.t>1){const e=Math.min(1,(A.t-1)/.5);if(res.kind==='save'){x+=(res.x<.5?-1:1)*e*U*.4;y+=e*U*.12}else if(res.kind==='goal'){r*=1-e*.15;g.save();g.globalAlpha=1-e;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(tx,ty,r*(1.5+e*4),0,7);g.stroke();g.restore()}else{y-=e*U*.05;r*=1-e*.3}}
-        trail(x,y,r);drawSoccer(g,x,y,r,k*10)}
-      else{const R=C.rim;const[rx,ry]=S2.map(res.kind==='miss'||res.kind==='short'?res.x:R.x+(res.x-R.x)*.4,R.y);const[ax2]=S2.map(res.x,0);const apexY=S2.map(0,-.05)[1];
-        let x,y,r;if(k<1){x=bez(ballStart[0],(ballStart[0]+ax2)/2,rx,k);y=bez(ballStart[1],apexY,ry-(res.kind==='short'?-U*.05:U*.02),k);r=R0*(1-k*.7)}
-        else{const e=Math.min(1,(A.t-1)/.6);r=R0*.3;x=rx;y=ry;
-          if(['swish','bank','rattle'].includes(res.kind)){y=ry+e*U*.12;if(res.kind==='rattle')x+=Math.sin(e*20)*U*.01*(1-e);r*=1-e*.1}
-          else if(res.kind==='rimout'){x=rx+(res.x<R.x?-1:1)*e*U*.12;y=ry-Math.sin(e*Math.PI)*U*.05+e*U*.25}else{y=ry+e*U*.4}}
-        if(k<1)trail(x,y,r);g.save();if(k>=1&&['swish','bank','rattle'].includes(res.kind))g.globalAlpha=Math.max(0,1-(A.t-1)*1.5);drawBball(g,x,y,r,k*8);g.restore()}
-      if(A.t>=1+(key==='penalty'?.5:.6)&&!A.done){A.done=true;finish(res);setTimeout(()=>{st.anim=null},400)}}
-    else if(st.phase!=='intro'&&st.phase!=='over'){const bob=Math.sin(t/300)*R0*.04;shadowAt(g,ballStart[0],ballStart[1]+R0*.6,R0*.9);(key==='footy'?(x,y,r)=>drawFooty(g,x,y,r,.3):key==='penalty'?(x,y,r)=>drawSoccer(g,x,y,r,0):(x,y,r)=>drawBball(g,x,y,r,0))(ballStart[0],ballStart[1]-R0*.5+bob,R0)}
-    // vignette
+      g.save();g.shadowColor='#f2ec7c';g.shadowBlur=18;g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=3;g.setLineDash([10,8]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1,y2);g.stroke();g.setLineDash([]);
+      const cy=key==='hoops'?S2.map(0,C.rim.y)[1]:(y1+y2)/2;g.beginPath();g.arc(x1,cy,15,0,7);g.stroke();g.fillStyle='#f2ec7c';g.beginPath();g.arc(x1,cy,4.5,0,7);g.fill();g.restore()}
+    if(st.phase==='power'){st.pow=M.power(t-st.t0,speedPow());$('#pmFill').style.height=(st.pow*100)+'%'}
+    // ball: idle on the tee/spot/hands, or flying with real physics
+    if(st.ball){const b=st.ball;for(let i=0;i<8;i++)physics(b,dt/8);drawBallAt(b,t);if(!b.done&&settled(b)){b.done=true;finishBall(b)}}
+    else if(st.phase!=='intro'&&st.phase!=='over'){const B=C.ball;drawBallAt({X:B.X,Y:B.Y+Math.sin(t/300)*.015,Z:B.Z,R:B.R,rot:key==='footy'?.3:0},t)}
+    if(ballBehindKeeper)drawKeeper(t);
     const vg=g.createRadialGradient(S2.W/2,S2.H*.45,Math.min(S2.W,S2.H)*.4,S2.W/2,S2.H*.5,Math.max(S2.W,S2.H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(0,0,S2.W,S2.H)}
   raf=requestAnimationFrame(frame);
   function stop(){cancelAnimationFrame(raf);S2.ro.disconnect();removeEventListener('keydown',onKey)}
   ACTIVE_GAME={stop};hudUp();
-  $('#gstart').onclick=()=>{ac();$('#gov').hidden=true;st.running=true;next()}}
+  $('#gstart').onclick=()=>{ac();$('#gov').hidden=true;st.running=true;if(!C.time&&typeof startGameClock==='function')startGameClock();next()}}
 function hoops(){sport('hoops')}
 function kick(mode){sport(mode==='soccer'?'penalty':'footy')}

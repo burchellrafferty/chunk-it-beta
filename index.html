@@ -14,7 +14,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Acme&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: Apple product-page language. Light #f5f5f7 site with white rounded tiles, centred two-line headlines, pill buttons, frosted nav.
    The Arcade and every game switch the whole page to black (like Apple Arcade). Deliberate single light look + dark game mode. */
@@ -462,19 +462,62 @@ body.dark .g{background:none;color:var(--hl)}
 .links a.on{background:var(--fill2)}
 .foot .brandline{display:flex;align-items:center;gap:10px}
 .foot .mark{width:24px;height:24px;border-radius:7px}.foot .mark img{width:19px;height:19px}
+.shc{border-radius:6px;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.shc.tion{background:#f2ec7c;color:#161616} .shc.ssion{background:#a9d4ff;color:#0b2a4a} .shc.sion{background:#ffb8d6;color:#4a0b26} .shc.cian{background:#aee8bb;color:#0b3a17}
+.tw .shc{font-weight:700} .shunkey{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}.shunkey .shc{font-weight:700;padding:3px 10px;border-radius:999px;font-size:.9rem}
+.tl{font-family:"Acme",var(--sans);font-size:1.08em;letter-spacing:.01em;color:var(--fg)} .rhq{font-weight:700;color:var(--fg)}
+/* BIGGER WORDS everywhere: easy for Raff to read without zooming */
+.prompt{font-size:1.6rem}
+.drillword{font-size:clamp(3.4rem,17cqi,6.2rem)}
+.slword{font-size:clamp(3rem,14cqi,5rem)}
+.chword{font-size:clamp(2.6rem,10cqi,4rem)}
+.gw2{font-size:clamp(2.4rem,6.5vw,3.6rem)}
+.story-text{font-size:clamp(1.35rem,2.8vw,1.7rem)}
+.sound.sm{font-size:1.8rem} .big{font-size:4.6rem}
+/* PENCIL-STYLE CHUNKING: one big word you draw lines through, no fiddly boxes */
+.word{--t:clamp(22px,calc((100cqi - 8px) / (var(--n,8) * 1.3)),80px);margin:26px 0 28px}
+.word .tile{background:transparent!important;border:0;box-shadow:none;font-size:calc(var(--t) * 1.02);height:calc(var(--t) * 1.3);border-radius:10px;position:relative;letter-spacing:0}
+.word .tile.k0{background:rgba(242,236,124,.6)!important} .word .tile.k1{background:rgba(60,50,8,.07)!important}
+.word .tile.sh.k0,.word .tile.sh.k1{background:rgba(255,149,0,.15)!important}
+.chal .word .tile.k0{background:rgba(242,236,124,.22)!important} .chal .word .tile.k1{background:rgba(255,255,255,.08)!important}
+.gap{width:calc(var(--t) * .2)}
+.gap::before{width:0;background:none!important;border-left:2px dotted var(--fill2);top:28%;bottom:28%}
+.gap.cut::before{border-left:0;width:4px;background:var(--ink)!important;box-shadow:none;border-radius:3px;top:-8px;bottom:-8px;transform:translateX(-50%) rotate(4deg)}
+.chal .gap.cut::before{background:#f2ec7c!important}
+.gap.cut.ok::before{background:var(--green)!important}
+.gap.split{width:calc(var(--t) * .5)}
+.word .tile[data-mark]:not([data-mark=""])::after{content:"●";position:absolute;left:50%;top:-.34em;transform:translateX(-50%);font-size:.4em;color:var(--purple)}
+.word .tile[data-mark="short"]:not([data-mark=""])::after{content:"˘";font-size:.95em;top:-.62em}
+.word .tile[data-mark="long"]:not([data-mark=""])::after{content:"¯";font-size:.95em;top:-.66em}
+/* CHUNK-AND-FLIP TOOLKIT */
+.wbfab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:44;border:0;border-radius:999px;padding:13px 20px;font-weight:700;font-size:.98rem;background:#f2ec7c;color:#111;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.wbfab:hover{transform:translateY(-2px)}
+.wb{position:fixed;inset:0;z-index:58;background:rgba(10,10,8,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;animation:enter .4s var(--spring)}
+.wbcard{position:relative;width:min(860px,100%);max-height:calc(100% - 8px);overflow:auto;background:#fffdf4;color:#161616;border-radius:30px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);container-type:inline-size;--card:#fffdf4;--fg:#161616;--fg2:#5c594d;--fg3:#8a8677;--fill:rgba(60,50,8,.06);--fill2:rgba(60,50,8,.12);--ink:#161616;--onink:#faf6e3;--purple:#8e3bd6;--orange:#c85a00;--green:#1d8f47}
+.wbcard h3{font-family:var(--serif);font-size:1.7rem;margin:4px 0 12px}
+.wbcard .x{position:absolute;right:16px;top:16px;border:0;background:var(--fill);width:34px;height:34px;border-radius:50%}
+.word.big{--t:clamp(26px,calc((100cqi - 16px) / (var(--n,8) * 1.34)),100px);margin:34px 0 26px}
+#wbw{background:#fff;border:1px dashed var(--fill2);margin-top:14px}
+#wbw.dotmode canvas{pointer-events:none}
+.wbread{font-size:clamp(2.6rem,11cqi,4.4rem);font-weight:700;text-align:center;letter-spacing:.01em;margin:6px 0}
+.wbflips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.wbf{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:16px;padding:8px 12px}.wbf b{font-size:1.6rem;margin-right:4px}
+.gclock{position:fixed;left:50%;top:calc(62px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:40;background:rgba(20,20,18,.85);color:#fff;border-radius:999px;padding:7px 16px;font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.gclock b{color:#f2ec7c} .gclock.low b{color:#ff6961}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <canvas id="fx"></canvas>
 <div id="alarm"></div>
 <header class="nav"><div class="in">
-  <a class="logo" href="#home" id="homeBtn"><span class="mark"><img src="img/brand_mark.png" alt="Transcend Learning"></span>Chunk It<span class="beta">Beta</span><small>Powered by Transcend Learning and Raff HQ</small></a>
+  <a class="logo" href="#home" id="homeBtn"><span class="mark"><img src="img/brand_mark.png" alt="Transcend Learning"></span>Chunk It<span class="beta">Beta</span><small>Powered by <span class="tl">Transcend Learning</span> and <span class="rhq">Raff HQ</span></small></a>
   <nav class="links" aria-label="Sections"><a href="#train">Train</a><a href="#stories">Stories</a><a href="#arcade">Arcade</a><a href="#progress">Progress</a></nav>
   <span class="navstat">Level <b id="navLv">1</b> · XP <b id="xp">0</b></span>
   <button class="navcta" id="navGo">Start</button>
 </div></header>
 <main id="view"></main>
-<footer class="foot"><div class="in"><span class="brandline"><span class="mark"><img src="img/brand_mark.png" alt=""></span>Chunk It · Powered by Transcend Learning and Raff HQ</span><span>Don't guess. Chunk it. Flip it.</span><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
+<button class="wbfab" id="wbfab" hidden aria-label="Open the chunk and flip toolkit for this word">✎ Chunk it · Flip it</button>
+<footer class="foot"><div class="in"><span class="brandline"><span class="mark"><img src="img/brand_mark.png" alt=""></span>Chunk It · Powered by <span class="tl">Transcend Learning</span> and <span class="rhq">Raff HQ</span></span><span>Don't guess. Chunk it. Flip it.</span><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
 
 <script src="shots.js"></script>
 <script src="rush.js"></script>
@@ -518,6 +561,10 @@ const shunStart=W=>W.w.length-W.c[W.c.length-1].length;
 const cutsOf=W=>{let p=0,out=[];W.c.slice(0,-1).forEach(ch=>{p+=ch.length;out.push(p)});return out};
 const markV=(W,c,start)=>[...c].map((x,j)=>start+j===W.v?`<span class="v">${x}</span>`:x).join('');
 const chunkStarts=W=>{let s=0;return W.c.map(c=>{const r=s;s+=c.length;return r})};
+// SHUN COLOUR CODE for every reading: tion = yellow, ssion = blue, sion = pink, cian = green
+const SHUN_RE=/\b([A-Za-z]*?)(tion|ssion|sion|cian)(s?)\b/gi;
+function shunHL(s){return String(s).replace(SHUN_RE,(m,base,end,pl)=>`${base}<span class="shc ${end.toLowerCase()}">${end}</span>${pl}`)}
+const SHUN_KEY='<div class="shunkey"><span class="shc tion">tion</span><span class="shc ssion">ssion</span><span class="shc sion">sion</span><span class="shc cian">cian</span><span class="sub">All say "shun"</span></div>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- STATE ----------
@@ -561,10 +608,18 @@ function tone(f,d=.12,type='sine',g=.12,t0=0){if(S.muted)return;const a=ac();if(
 function swish(){if(S.muted)return;const a=ac();if(!a)return;const n=a.sampleRate*.16,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(4200,a.currentTime);f.frequency.exponentialRampToValueAtTime(700,a.currentTime+.16);const g=a.createGain();g.gain.value=.3;s.connect(f).connect(g).connect(a.destination);s.start()}
 function siren(){if(S.muted)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';const t=a.currentTime;for(let k=0;k<4;k++){o.frequency.setValueAtTime(620,t+k*.3);o.frequency.linearRampToValueAtTime(940,t+k*.3+.15);o.frequency.linearRampToValueAtTime(620,t+k*.3+.3)}g.gain.setValueAtTime(.07,t);g.gain.linearRampToValueAtTime(.0001,t+1.25);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.25)}
 const sfx={good(){tone(660,.14);tone(990,.18,'sine',.12,.08);tone(1320,.26,'sine',.1,.16)},bad(){tone(180,.18,'triangle',.12);tone(150,.24,'triangle',.1,.1)},flip(){tone(1200,.04,'sine',.06);tone(1800,.05,'sine',.05,.05)},click(){tone(1000,.03,'sine',.05)}};
-function voice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/en-AU/i.test(v.lang))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
-function say(text,rate=.85){if(S.muted||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=voice();u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+// VOICE: Claude's natural voice inside Claude; elsewhere the most natural voice the device has (Australian first).
+const TTS={t:null,onLine:null};
+if(window.claude&&window.claude.use)(async()=>{try{const t=await window.claude.use('tts');if(t){TTS.t=t;if(t.onLine)t.onLine(e=>TTS.onLine&&TTS.onLine(e))}}catch(e){}})();
+let BEST_VOICE=null;
+function rankVoice(v){if(!/^en/i.test(v.lang))return -1;let s=/en-AU/i.test(v.lang)?30:/en-GB/i.test(v.lang)?18:/en-US/i.test(v.lang)?12:8;if(/natural|neural|premium|enhanced|online/i.test(v.name))s+=40;if(/google/i.test(v.name))s+=20;if(/karen|lee|catherine|natasha|william|matilda|daniel|serena|kate|samantha/i.test(v.name))s+=10;if(/compact|novelty|bad news|bells|whisper|zarvox|trinoids|albert|bubbles|cellos|organ|boing|jester|superstar|wobble|grandma|grandpa|junior|ralph|fred|kathy|rocko|sandy|shelley|flo|eddy|reed/i.test(v.name))s-=60;return s}
+function voice(){if(!('speechSynthesis' in window))return null;if(!BEST_VOICE){const vs=speechSynthesis.getVoices();if(vs.length)BEST_VOICE=vs.slice().sort((a,b)=>rankVoice(b)-rankVoice(a))[0]}return BEST_VOICE}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{BEST_VOICE=null;voice()};
+function say(text,rate=.85){if(S.muted)return;if(TTS.t){TTS.t.speak(text,{rate:Math.max(.75,Math.min(1.2,rate+.1))}).catch(()=>{});return}if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=voice();if(u.voice)u.lang=u.voice.lang;u.rate=rate;u.pitch=1;speechSynthesis.speak(u)}catch(e){}}
 function speakSeq(items,rate,onEach,done){const fallback=()=>{items.forEach((_,i)=>setTimeout(()=>onEach(i),i*750));setTimeout(()=>done&&done(),items.length*750)};
-  if(S.muted||!('speechSynthesis' in window))return fallback();
+  if(S.muted)return fallback();
+  if(TTS.t){try{TTS.onLine=e=>{const i=+String(e&&e.id||'').slice(1);if(!isNaN(i))onEach(i)};TTS.t.speak(items.map((text,i)=>({text,id:'l'+i})),{rate:Math.max(.7,rate)}).then(()=>{TTS.onLine=null;done&&done()}).catch(()=>{TTS.onLine=null;fallback()});return}catch(e){}}
+  if(!('speechSynthesis' in window))return fallback();
   try{speechSynthesis.cancel();let fired=false;items.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=voice();u.rate=rate;u.onstart=()=>{fired=true;onEach(i)};if(i===items.length-1)u.onend=()=>done&&done();speechSynthesis.speak(u)});setTimeout(()=>{if(!fired){speechSynthesis.cancel();fallback()}},1500)}catch(e){fallback()}}
 
 // ---------- SPEAKING: Raff says the word, GuardBot checks it ----------
@@ -596,22 +651,22 @@ function bindMic(btn,W,out,cb){if(!btn)return;btn.onclick=()=>{const d=SAY.d;if(
   if(d.active()){d.stop();return}
   // Patient listening: up to 1 minute. Waits 20 s for him to start, 6 s of quiet after he speaks,
   // stops straight away once the right word is heard, or when he taps the mic again.
-  let text='',done=false;const MAXMS=60000,START_WAIT=20000,QUIET=6000;
+  let text='',done=false,maxed=false;const MAXMS=60000,START_WAIT=60000,QUIET=6000;
   const quiet=ms=>{clearTimeout(SAY.h.tm);SAY.h.tm=setTimeout(()=>{try{d.stop()}catch(e){}},ms)};
   SAY.h.partial=t=>{if(t){out.className='heard';out.innerHTML=`Hearing <b>“${esc((text+' '+t).trim())}”</b>`;quiet(QUIET)}};
   SAY.h.final=t=>{text+=t;out.className='heard';out.innerHTML=`Hearing <b>“${esc(text.trim())}”</b>`;if(judgeSpeech(text,W).kind==='ok'){clearTimeout(SAY.h.tm);try{d.stop()}catch(e){}}else quiet(QUIET)};
   SAY.h.state=e=>{btn.classList.toggle('on',e.state!=='idle');btn.querySelector('span').textContent=e.state==='idle'?'Tap and say the word':'Listening… tap again when you’re done';
     if(e.state==='idle'&&!done){done=true;clearTimeout(SAY.h.tm);clearTimeout(SAY.h.max);SAY.h={};const res=judgeSpeech(text.trim(),W);
-      if(res.kind==='none'){out.className='heard';out.textContent=e.reason&&!['stopped','viewer_stopped'].includes(e.reason)?micReason(e.reason):'Didn\'t catch that. Tap the mic and say it again.';cb(res);return}
+      if(res.kind==='none'){out.className='heard';out.textContent=maxed?'Sorry, a minute went by and I didn’t hear the word. Tap the mic to try again.':e.reason&&!['stopped','viewer_stopped'].includes(e.reason)?micReason(e.reason):'Didn\'t catch that. Tap the mic and say it again.';cb(res);return}
       out.className='heard '+(res.kind==='ok'?'ok':'bad');out.innerHTML=res.kind==='ok'?`✓ I heard <b>“${esc(res.heard)}”</b>`:`I heard <b>“${esc(res.heard)}”</b>`;cb(res)}};
   d.start().catch(err=>{if(!done){done=true;clearTimeout(SAY.h.tm);clearTimeout(SAY.h.max);SAY.h={};btn.classList.remove('on');out.textContent=micReason(err.code)}});
-  quiet(START_WAIT);SAY.h.max=setTimeout(()=>{if(!done&&d.active())d.stop()},MAXMS)}}
+  quiet(START_WAIT);SAY.h.max=setTimeout(()=>{maxed=!text.trim();if(!done&&d.active())d.stop()},MAXMS)}}
 
 // ---------- RANDOM-TAPPING DETECTOR ----------
 const GUARD={taps:[],until:0,ctx:null};
 const ANS_SEL='.ans,.word .tile.tap,.gap,.opt,.bank .btn,[data-k],[data-e],[data-o],[data-a]';
 addEventListener('click',e=>{if(Date.now()<GUARD.until&&e.target.closest(ANS_SEL)){e.preventDefault();e.stopImmediatePropagation()}},true);
-addEventListener('pointerdown',e=>{const el=e.target.closest(ANS_SEL);if(!el)return;const now=Date.now();if(now<GUARD.until)return;
+addEventListener('pointerdown',e=>{const el=e.target.closest(ANS_SEL);if(!el||e.target.closest('.wb'))return;const now=Date.now();if(now<GUARD.until)return;
   GUARD.taps=GUARD.taps.filter(t=>now-t.t<1500);GUARD.taps.push({t:now,gap:el.classList.contains('gap')});const n=GUARD.taps.length,ng=GUARD.taps.filter(t=>!t.gap).length;
   if(ng>=4||n>=9){GUARD.taps=[];randomTapping()}},true);
 function randomTapping(){GUARD.until=Date.now()+4000;siren();coachFlag('random');BOT_STAMP('RANDOM TAPPING');if(GUARD.ctx&&!GUARD.ctx.locked)GUARD.ctx.strike('guess','Random tapping detected. That is guessing. Hands off for a few seconds, then read it properly.');
@@ -685,7 +740,7 @@ function soundOut(W,kind){const ch=W.w[W.v];const mark=(kind==='long'?LONG:SHORT
 function head(title,q){return `<div class="gamehead"><button class="back" id="bk">‹ Back</button><h2>${title}</h2><span class="count">Word ${Math.min(q.i+1,q.n)} of ${q.n} · ${S.set==='auto'?'Level '+levelOf(adapt().r)+' (auto)':SETS[S.set].name}</span></div><div class="bar"><i style="width:${q.i/q.n*100}%"></i></div>`}
 function afterBox(W,label,fn,tip=true){$('#after').innerHTML=`${tip?`<div class="tip">${tipFor(W)}</div>`:''}<div class="row" style="margin-top:16px"><button class="btn pri" id="nx">${label}</button></div>`;$('#nx').onclick=fn}
 function runQueue(title,list,render){list=list||pool();const total=list.length;let q=list.slice(),done=0;const again=new Set();newSession(title);
-  const next=()=>{scrollTo({top:0,behavior:'smooth'});GUARD.ctx=null;if(!q.length)return finish(title,total);const W=q[0];
+  const next=()=>{scrollTo({top:0,behavior:'smooth'});GUARD.ctx=null;if(!q.length)return finish(title,total);const W=q[0];setCurWord(W);
     render(W,{i:done,n:total,next(){q.shift();done++;next()},requeue(){q.shift();if(!again.has(W.w)){again.add(W.w);q.push(W)}else done++;next()}});
     const b=$('#bk');if(b)b.onclick=()=>{saveReport();route()}};next()}
 function finish(title,n){saveReport();sfx.good();GUARD.ctx=null;const words=Object.values(SESSION.words),clean=words.filter(r=>r.done&&!r.strikes).length,guesses=words.reduce((a,r)=>a+r.guesses,0);
@@ -697,7 +752,7 @@ const GAMES={mission,gym,chop,draw,stretch,flip,spell,cards,readIt};
 // ---------- STEP PIECES ----------
 function vowelStep(W,host,ctx,onDone){
   host.innerHTML=`<div class="prompt">Find the <span class="v">vowel</span> that sits right before <span class="s">shun</span>.</div><p class="sub">Tap it. No guessing.</p><div class="word nogaps" id="vw"></div><div class="msg" id="vm"></div>`;
-  chopper($('#vw'),W,{hint:true});$('#vw').dataset.locked=1;let found=false,miss=0;COACH.ask();BOT.watch('Which vowel is touching the shun chunk?');
+  chopper($('#vw'),W,{hint:true});$('#vw').dataset.locked=1;let found=false,miss=0;COACH.ask(W);BOT.watch('Which vowel is touching the shun chunk?');
   $('#vw').querySelectorAll('.tile').forEach(t=>{t.classList.add('tap');t.onclick=()=>{if(found||ctx.locked)return;const k=+t.dataset.i;
     if(k===W.v){found=true;t.classList.add('pick');sfx.good();burst(t);$('#vm').className='msg good';$('#vm').innerHTML=`Yes. <b>${W.w[k]}</b> is the vowel.`;adaptRecord(W,true,'vowel');BOT.good('Vowel found. Now flip it: short or long?');setTimeout(onDone,800)}
     else{miss++;shake(t);sfx.bad();$('#vm').className='msg bad';$('#vm').innerHTML=(isV(W.w[k])?`That's a vowel, but not the one touching shun. `:`"${W.w[k]}" is a consonant. `)+hintFor(W,'vowel',miss);adaptRecord(W,false,'vowel');
@@ -709,7 +764,7 @@ function slStep(W,host,ctx,onDone){const ch=W.w[W.v],other=W.s==='long'?'short':
    <p class="sub center">Read the word out loud with a <b>short ${ch}</b> (${SAYS[ch].short.split(', ')[1]}). Now read it with a <b>long ${ch}</b> (${SAYS[ch].long.split(', ')[1]}). Which one is a real word?</p>
    <div class="flipzone"><div class="flipcard" id="fc"><div class="face front"><div><div class="facelabel">Flip it</div><div class="sound sm">${soundOut(W,'short')}</div><div class="facelabel">or</div><div class="sound sm">${soundOut(W,'long')}</div></div></div><div class="face back"><div><div class="facelabel" id="bl"></div><div class="sound" id="bs"></div></div></div></div></div>
    <div class="row center" id="pick"><button class="btn ans" data-k="short">Read it short ${SHORT[ch]}</button><button class="btn ans" data-k="long">Read it long ${LONG[ch]}</button></div><div class="msg" id="sm"></div>`;
-  COACH.ask();BOT.watch(`Flip it. Read it short ${SHORT[ch]}, then long ${LONG[ch]}.`);let miss=0;
+  COACH.ask(W);BOT.watch(`Flip it. Read it short ${SHORT[ch]}, then long ${LONG[ch]}.`);let miss=0;
   const fc=$('#fc');const show=k=>{$('#bl').textContent=(k==='long'?'Long ':'Short ')+(k==='long'?LONG[ch]:SHORT[ch]);$('#bs').innerHTML=soundOut(W,k);fc.classList.add('flipped');sfx.flip()};
   const win=k=>{setTimeout(()=>{sfx.good();burst(fc);say(W.w)},450);$('#sm').className='msg good';$('#sm').innerHTML=`Bam. The ${k} ${k==='long'?LONG[ch]:SHORT[ch]} lands it: <b>${W.w}</b>.`;$('#pick').innerHTML=`<button class="btn pri" id="slnext">Next</button>`;$('#slnext').onclick=onDone;BOT.good('Flipped it. That one lands.')};
   $('#pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ctx.locked)return;const k=b.dataset.k;show(k);
@@ -728,7 +783,7 @@ function chunkStep(W,host,ctx,onDone,{pen=true}={}){
    <div class="${pen?'drawwrap':''}" id="dw">${pen?'<span class="penhint">✎ Draw here</span>':''}<div class="word" id="cw"></div></div>
    <div class="preview" id="pv"></div>
    <div class="row" style="margin-top:14px"><button class="btn pri" id="ck">Chunk it</button><button class="btn" id="hs">Show me shun</button><button class="btn" id="cl">Start again</button></div><div class="msg" id="cm"></div>`;
-  const C=chopper($('#cw'),W);const pl=pen?penLayer($('#dw'),$('#cw'),C):null;COACH.ask();
+  const C=chopper($('#cw'),W);const pl=pen?penLayer($('#dw'),$('#cw'),C):null;COACH.ask(W);
   BOT.watch('Explore. Cut before shun, then group the rest in 2s and 3s.');
   const paint=()=>{const cs=[...C.cuts].sort((a,b)=>a-b),b=[0,...cs,W.w.length];const parts=[];for(let i=1;i<b.length;i++)parts.push(W.w.slice(b[i-1],b[i]));$('#pv').innerHTML=cs.length?`Your chunks: ${parts.map(p=>`<span>${p}</span>`).join('')}`:''};
   $('#cw').addEventListener('click',()=>setTimeout(paint,20));$('#dw').addEventListener('pointerup',()=>setTimeout(paint,60));
@@ -774,10 +829,10 @@ function spellStep(W,host,ctx,onDone){const end=W.c[W.c.length-1],front=W.c.slic
   stage0()}
 // READING ALOUD is where guessing is caught: saying the wrong word = a guess.
 function readStep(W,host,ctx,{cold=false,prove=false,onOk,onGuess}){
-  host.innerHTML=`<div class="prompt">${cold?'Read this word out loud. No help yet.':'Now read the whole word again.'}</div><p class="sub">${SAY.d?'Tap the mic and say it. GuardBot is listening. Saying the wrong word is a guess.':'Say it out loud to Lisa. Saying the wrong word is a guess.'}</p><div class="drillword">${W.w}</div>
+  host.innerHTML=`<div class="prompt">${cold?'Read this word out loud. No help yet.':'Now read the whole word again.'}</div><p class="sub">${SAY.d?'Tap the mic and say it. GuardBot is listening. Saying the wrong word is a guess.':'Say it out loud to Lisa. Saying the wrong word is a guess.'}</p><div class="drillword">${shunHL(W.w)}</div>
    ${SAY.d?`<div class="row center">${micHTML('rmic')}</div><div class="heard" id="rheard"></div>`:''}<div class="msg" id="rmsg"></div>
    <div class="row lisa"><span class="sub">Lisa:</span><button class="btn ok" id="rok">Read it right</button><button class="btn no" id="rno">Guessed it</button>${cold?'':'<button class="btn" id="rh">Hear it</button>'}</div>`;
-  COACH.ask();BOT.watch(cold?'Read it cold. Say the wrong word and I catch the guess.':'Read it again. Chunk it and flip it in your head first.');
+  COACH.ask(W);BOT.watch(cold?'Read it cold. Say the wrong word and I catch the guess.':'Read it again. Chunk it and flip it in your head first.');
   if($('#rh'))$('#rh').onclick=()=>say(W.w);
   let done=false;
   const ok=heard=>{if(done)return;done=true;adaptRecord(W,true,'read');sfx.good();
@@ -846,10 +901,10 @@ function gym(){newSession('Vowel Gym');
 
 // ---------- FLASHCARDS ----------
 function cards(){let q=pool(10),total=q.length,got=0;newSession('Flashcards');
-  const render=()=>{if(!q.length)return finish('Flashcards',total);const W=q[0];const st=chunkStarts(W);
+  const render=()=>{if(!q.length)return finish('Flashcards',total);const W=q[0];setCurWord(W);const st=chunkStarts(W);
     view.innerHTML=`<div class="enter">${head('Flashcards',{i:got,n:total})}
     <div class="deck"><div class="card3d" id="card">
-      <div class="face front">${monitor(W)}<div class="center" style="margin-top:8px"><div class="prompt" style="font-size:2.2rem">${W.w}</div><div class="sub">${SAY.d?'Say it, then mark where you would chunk it.':'Where would you chunk it? Tap the gaps.'}</div></div>
+      <div class="face front">${monitor(W)}<div class="center" style="margin-top:8px"><div class="prompt" style="font-size:2.4rem">${shunHL(W.w)}</div><div class="sub">${SAY.d?'Say it, then mark where you would chunk it.':'Where would you chunk it? Tap the gaps.'}</div></div>
         ${SAY.d?`<div class="row center">${micHTML('fmic')}</div><div class="heard" id="fheard"></div>`:''}
         <div class="word" id="w"></div><div class="row center" style="margin-top:auto"><button class="btn pri" id="fl">Flip card</button><button class="btn" id="hear">Hear it</button></div></div>
       <div class="face back"><span class="facelabel center" style="margin-top:8px">The chunks</span><div class="chunks">${W.c.map((c,k)=>`<span class="chunk ${k===W.c.length-1?'s':''}" style="animation-delay:${.55+k*.12}s">${k===W.c.length-1?c:markV(W,c,st[k])}</span>`).join('')}</div>
@@ -913,7 +968,7 @@ function homePage(){
     <div class="tiles">${STORIES.slice(0,3).map(s=>`<a class="tile" href="#story-${s.id}"><div class="timg"><img src="img/${s.pic}.jpg" alt="" loading="lazy"></div><div class="tbody"><span class="eyebrow">Level ${s.lv}</span><h3>${s.title}</h3><span class="more">Read the story ›</span></div></a>`).join('')}</div>
     <div class="row center" style="margin-top:24px"><a class="btn" href="#stories">All stories</a></div></section>
   <section class="section"><div class="sechead"><h2>Every word.</h2><p>Tap any word to run a mission on just that one.</p></div>
-    <div class="gallery">${WORDS.map(W=>`<button class="gw" data-w="${W.w}"><img src="${img(W.w)}" alt="" loading="lazy"><div><b>${W.w} ${S.gotIt.includes(W.w)?'<span class="chk">✓</span>':''}</b><span>${W.c.join(' | ')}</span></div></button>`).join('')}</div></section>
+    <div class="gallery">${WORDS.map(W=>`<button class="gw" data-w="${W.w}"><img src="${img(W.w)}" alt="" loading="lazy"><div><b>${shunHL(W.w)} ${S.gotIt.includes(W.w)?'<span class="chk">✓</span>':''}</b><span>${W.c.join(' | ')}</span></div></button>`).join('')}</div></section>
   <div class="note"><div class="ico">L</div><p><b>Lisa's rule.</b> Get off the guess train. Find the vowel, try it long, try it short: which one lands you there? Then chunk it, chunk it, chunk it. If you hear a guess, hit <b>Caught a guess</b> (or press G).</p></div></div>`;
   bindTrain(view);bindPlan(view);view.querySelectorAll('.gw').forEach(b=>b.onclick=()=>{ac();mission([WORDS.find(x=>x.w===b.dataset.w)])})}
 function trainPage(){view.innerHTML=`<div class="enter"><section class="section" style="margin-top:50px">${levelCard()}</section>${trainSection()}</div>`;bindTrain(view)}
@@ -928,9 +983,43 @@ function progressPage(){const A=adapt();const sk=(k,label)=>{const s=A.skills[k]
    <div class="row center" style="margin-top:30px"><button class="btn" id="reset">Reset all progress</button></div></div>`;
   report($('#rep'));bindTrain(view);bindPlan(view);$('#reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to reset everything';b.classList.add('no');return}['adapt','gotit','report','xp','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>store.set(k,k==='gotit'?[]:k==='xp'?0:null));try{['adapt','report','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>localStorage.removeItem('chunkit_'+k))}catch(_){}S.gotIt=[];S.xp=0;saveXP();progressPage();toast('Progress reset.')}}
 
+// ---------- CHUNK-AND-FLIP TOOLKIT: available in every game for the current word ----------
+let CUR_W=null;
+function setCurWord(W){CUR_W=W||null;const f=$('#wbfab');if(f)f.hidden=!CUR_W}
+function openWorkbench(W){W=W||CUR_W;if(!W||document.querySelector('.wb'))return;window.WB_OPEN=true;ac();
+  const ov=document.createElement('div');ov.className='wb';ov.innerHTML=`<div class="wbcard" role="dialog" aria-label="Chunk and flip toolkit"><button class="x" id="wbx" aria-label="Close">✕</button>
+   <span class="eyebrow">Chunk-and-Flip toolkit · the game is paused</span><h3>Chunk it. Dot the vowel. Flip it.</h3>
+   <div class="seg wbmode"><button data-m="chunk" aria-pressed="true">✎ Draw chunk lines</button><button data-m="dot" aria-pressed="false">● Dot the vowels</button></div>
+   <div class="drawwrap" id="wbw"><span class="penhint" id="wbhint">✎ Draw lines through the word</span><div class="word big" id="wbword"></div></div>
+   <div class="wbflip" id="wbflip"></div>
+   <div class="row center" style="margin-top:14px"><button class="btn" id="wbclr">Start again</button><button class="btn" id="wbhear">Hear it</button><button class="btn pri" id="wbdone">Back to it</button></div></div>`;
+  document.body.appendChild(ov);
+  const C=chopper($('#wbword'),W);penLayer($('#wbw'),$('#wbword'),C);const marks={};
+  const paint=()=>{$('#wbword').querySelectorAll('.tile').forEach(t=>{t.dataset.mark=marks[+t.dataset.i]||''});const idx=Object.keys(marks).map(Number).sort((a,b)=>a-b),fl=$('#wbflip');
+    if(!idx.length){fl.innerHTML='<p class="sub center">Draw your chunk lines, then switch to <b>Dot the vowels</b>. Dot a vowel and flip it short or long.</p>';return}
+    const reading=[...W.w].map((ch,i)=>marks[i]==='short'&&SHORT[ch]?`<span class="v">${SHORT[ch]}</span>`:marks[i]==='long'&&LONG[ch]?`<span class="v">${LONG[ch]}</span>`:marks[i]?`<span class="v">${ch}</span>`:ch).join('');
+    fl.innerHTML=`<div class="wbread">${reading}</div><div class="wbflips">${idx.map(i=>{const ch=W.w[i];return `<div class="wbf"><b class="v">${ch}</b>${isV(ch)?`<button class="btn ${marks[i]==='short'?'pri':''}" data-i="${i}" data-k="short">Short ${SHORT[ch]}</button><button class="btn ${marks[i]==='long'?'pri':''}" data-i="${i}" data-k="long">Long ${LONG[ch]}</button>`:'<span class="sub">That one is a consonant, not a vowel.</span>'}</div>`}).join('')}</div><p class="sub center">Read the word with each sound. Which one makes a real word?</p>`;
+    fl.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{marks[+b.dataset.i]=b.dataset.k;sfx.flip();paint()})};
+  const setMode=m=>{ov.querySelectorAll('.wbmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#wbw').classList.toggle('dotmode',m==='dot');$('#wbhint').textContent=m==='dot'?'● Tap a vowel to dot it':'✎ Draw lines through the word';
+    $('#wbword').querySelectorAll('.tile').forEach(t=>{t.classList.toggle('tap',m==='dot');t.onclick=m==='dot'?()=>{const i=+t.dataset.i;if(marks[i])delete marks[i];else marks[i]='dot';sfx.click();paint()}:null})};
+  ov.querySelectorAll('.wbmode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));setMode('chunk');paint();
+  $('#wbclr').onclick=()=>{C.clear();Object.keys(marks).forEach(k=>delete marks[k]);paint()};$('#wbhear').onclick=()=>say(W.w);
+  const close=()=>{ov.remove();window.WB_OPEN=false};$('#wbx').onclick=close;$('#wbdone').onclick=close;ov.addEventListener('pointerdown',e=>{if(e.target===ov)close()})}
+$('#wbfab').onclick=()=>openWorkbench();
+
+// ---------- ONE MINUTE OF GAME TIME ----------
+let GCLOCK=null;
+function startGameClock(){stopGameClock();let left=60;const pill=document.createElement('div');pill.className='gclock';document.body.appendChild(pill);
+  const paint=()=>{const c=Math.max(0,Math.ceil(left));pill.innerHTML=`Game time <b>${Math.floor(c/60)}:${String(c%60).padStart(2,'0')}</b>`;pill.classList.toggle('low',left<=10)};paint();
+  GCLOCK={pill,iv:setInterval(()=>{if(window.WB_OPEN)return;left-=.25;paint();if(left<=0){stopGameClock();timesUp()}},250)}}
+function stopGameClock(){if(GCLOCK){clearInterval(GCLOCK.iv);GCLOCK.pill.remove();GCLOCK=null}}
+function timesUp(){const a=$('#arena');stopGames();hsfx.buzzer();if(!a)return;a.querySelectorAll('.chal,.ctl,.gatecard,.pm,.overlay').forEach(x=>x.hidden=true);setCurWord(null);
+  a.insertAdjacentHTML('beforeend',`<div class="overlay"><div class="ovcard"><span class="eyebrow">Time's up</span><h2>Sorry, that's your minute.</h2><p>Game time is one minute at a go. Head back to reading to earn the next one.</p><div class="row center" style="margin-top:18px"><button class="btn pri lg" id="tuRead">Back to reading</button><a class="btn lg" href="#arcade">Arcade</a></div></div></div>`);
+  $('#tuRead').onclick=()=>{go('train');setTimeout(()=>mission(),60)}}
+
 // ---------- ROUTER ----------
 const DARK=new Set(['arcade','hoops','rush','penalty','footy','slice','runner']);
-function route(){stopGames();document.querySelectorAll('body > .sheet').forEach(s=>s.remove());BOT.onFlag=null;GUARD.ctx=null;if('speechSynthesis' in window)speechSynthesis.cancel();if(SAY.d&&SAY.d.active())SAY.d.stop();
+function route(){stopGames();stopGameClock();document.querySelectorAll('.wb').forEach(x=>x.remove());window.WB_OPEN=false;setCurWord(null);document.querySelectorAll('body > .sheet').forEach(s=>s.remove());BOT.onFlag=null;GUARD.ctx=null;if('speechSynthesis' in window)speechSynthesis.cancel();if(SAY.d&&SAY.d.active())SAY.d.stop();
   const h=location.hash.slice(1);document.body.classList.toggle('dark',DARK.has(h));
   if(h.startsWith('story-'))storyView(h.slice(6));else({home:homePage,train:trainPage,stories:storiesPage,arcade:arcadePage,hoops,rush,penalty:()=>kick('soccer'),footy:()=>kick('footy'),slice,runner,progress:progressPage}[h]||homePage)();
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h.startsWith('story-')&&a.getAttribute('href')==='#stories')));scrollTo({top:0})}

@@ -24,23 +24,23 @@ const wordFromToken=t=>{const low=t.toLowerCase();return WORDS.find(W=>W.w===low
 function storiesPage(){
   const r=adapt().r,lv=levelOf(r);
   view.innerHTML=`<div class="enter"><section class="hero center-hero"><div class="kicker">Stories</div><h1>Read it. <span class="g">Own it.</span></h1><p>Short reads packed with -tion and -ssion words. Tap any highlighted word to chunk it and hear it. Then answer three questions.</p></section>
-   <div class="tiles stories-grid">${STORIES.map(s=>`<a class="tile story ${s.lv===lv?'rec':''}" href="#story-${s.id}"><div class="timg"><img src="img/${s.pic}.jpg" alt="" loading="lazy">${s.lv===lv?'<span class="tag">Recommended for you</span>':''}</div><div class="tbody"><span class="eyebrow">Level ${s.lv} · ${s.lv===1?'2':s.lv===2?'3':'4+'} syllables</span><h3>${s.title}</h3><p>${s.text.replace(/\[\[|\]\]/g,'').slice(0,96)}…</p><span class="more">Read the story ›</span></div></a>`).join('')}</div></div>`}
+   <div class="tiles stories-grid">${STORIES.map(s=>`<a class="tile story ${s.lv===lv?'rec':''}" href="#story-${s.id}"><div class="timg"><img src="img/${s.pic}.jpg" alt="" loading="lazy">${s.lv===lv?'<span class="tag">Recommended for you</span>':''}</div><div class="tbody"><span class="eyebrow">Level ${s.lv} · ${s.lv===1?'2':s.lv===2?'3':'4+'} syllables</span><h3>${s.title}</h3><p>${shunHL(s.text.replace(/\[\[|\]\]/g,'').slice(0,96))}…</p><span class="more">Read the story ›</span></div></a>`).join('')}</div></div>`}
 
 function storyView(id){
   const s=STORIES.find(x=>x.id===id);if(!s)return storiesPage();
   const targets=[...s.text.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1]);const found=new Set();
   const sentences=s.text.split(/(?<=[.!?])\s+/);
-  const html=sentences.map((sen,i)=>`<span class="sen" data-i="${i}">${sen.replace(/\[\[(.+?)\]\]/g,(m,w)=>`<button class="tw" data-w="${w}">${w}</button>`)}</span>`).join(' ');
+  const html=sentences.map((sen,i)=>`<span class="sen" data-i="${i}">${sen.split(/(\[\[.+?\]\])/).map(part=>{const m=part.match(/^\[\[(.+?)\]\]$/);return m?`<button class="tw" data-w="${m[1]}">${shunHL(m[1])}</button>`:shunHL(part)}).join('')}</span>`).join(' ');
   view.innerHTML=`<div class="enter story-view"><div class="gamehead"><a class="back" href="#stories">‹ Stories</a><h2>${s.title}</h2><span class="count">Level ${s.lv}</span></div>
    <div class="story-photo"><img src="img/${s.pic}.jpg" alt=""></div>
    <div class="story-tools"><button class="btn pri" id="readme">Read it to me</button><span class="hunt" id="hunt">Shun words found: <b>0</b> of ${new Set(targets.map(t=>t.toLowerCase())).size}</span></div>
-   <article class="story-text" id="stext">${html}</article>
+   ${SHUN_KEY}<article class="story-text" id="stext">${html}</article>
    <div class="sheet" id="sheet" hidden></div>
    <section class="quiz card" id="quiz"><span class="eyebrow">After you read</span><h3>Three quick questions.</h3><div id="qs"></div></section></div>`;
   document.body.appendChild($('#sheet'));
   const total=new Set(targets.map(t=>t.toLowerCase())).size;
   view.querySelectorAll('.tw').forEach(b=>b.onclick=()=>{const W=wordFromToken(b.dataset.w);const key=b.dataset.w.toLowerCase();if(!found.has(key)){found.add(key);document.querySelectorAll(`.tw[data-w="${b.dataset.w}"]`).forEach(x=>x.classList.add('got'));$('#hunt').innerHTML=`Shun words found: <b>${found.size}</b> of ${total}`;sfx.click();if(found.size===total){sfx.good();burst($('#hunt'));addXP(10);toast('<b>Word hunt complete.</b> You found every shun word.')}}openSheet(W,b.dataset.w)});
-  function openSheet(W,shown){if(!W)return;const sh=$('#sheet');const st=chunkStarts(W);sh.hidden=false;sh.className='sheet in';
+  function openSheet(W,shown){if(!W)return;setCurWord(W);const sh=$('#sheet');const st=chunkStarts(W);sh.hidden=false;sh.className='sheet in';
     sh.innerHTML=`<div class="sheet-card"><button class="x" id="shx" aria-label="Close">✕</button><span class="eyebrow">${W.syl} syllables · the <span class="v">${W.w[W.v]}</span> is ${W.s}</span><div class="chunks big">${W.c.map((c,k)=>`<span class="chunk ${k===W.c.length-1?'s':''}">${k===W.c.length-1?c:markV(W,c,st[k])}</span>`).join('')}</div><p class="sub center">${tipFor(W)}</p>${SAY.d?`<div class="row center" style="margin:12px 0 4px">${micHTML('shmic')}</div><div class="heard" id="shheard"></div>`:''}<div class="row center" style="margin-top:10px"><button class="btn" id="shs">Stretch it</button><button class="btn" id="shh">Hear it</button><a class="btn" href="#train" id="shm">Practise this word</a></div></div>`;
     if(SAY.d)bindMic($('#shmic'),W,$('#shheard'),res=>{if(res.kind==='ok'){sfx.good();adaptRecord(W,true,'read');addXP(2)}else if(res.kind!=='none'){adaptRecord(W,false,'read');BOT_STAMP('GUESS DETECTED');toast(`<b>GuardBot:</b> you said "${esc(res.heard)}". Look at the chunks above, stretch it, then try again.`)}});
     $('#shx').onclick=()=>{sh.className='sheet out';setTimeout(()=>sh.hidden=true,250)};

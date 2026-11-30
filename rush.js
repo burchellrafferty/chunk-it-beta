@@ -59,7 +59,7 @@ function rush(){
     if(st.buf){const b=st.buf;st.buf=null;move(...b)}}
 
   // ---------- CHUNK CHECK ----------
-  function checkpoint(){st.paused=true;const Wd=pickWord();const{correct,options}=splitsFor(Wd);const tc=Date.now();
+  function checkpoint(){st.paused=true;const Wd=pickWord();setCurWord(Wd);const{correct,options}=splitsFor(Wd);const tc=Date.now();
     const ch=$('#chal');ch.hidden=false;ch.className='chal glass in';
     ch.innerHTML=`<div class="mono chl">Chunk check · which one is chunked right?</div><div class="chword">${Wd.w}</div><div class="choices">${options.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div><div class="row center" style="margin-top:10px"><button class="btn" id="rhear">Hear it</button></div>`;
     $('#rhear').onclick=()=>say(Wd.w);setTimeout(()=>say(Wd.w),200);
@@ -77,7 +77,7 @@ function rush(){
     st.lives--;noiseBurst(.25,'lowpass',600,.35);tone(110,.25,'sawtooth',.06);msg(why||'Splat.','bad');hud();
     if(st.lives<=0){setTimeout(gameOver,500);st.over=true;return}
     const back=Math.max(st.lastSafe,Math.ceil(st.camR+1));let rr=back;while(row(rr).type==='road')rr++;P.r=P.fr=rr;P.c=P.fc=Math.max(0,Math.min(COLS-1,P.c));if(blocked(P.c,P.r))P.c=P.fc=[4,3,5,2,6,1,7,0,8].find(c=>!blocked(c,rr));P.t=1;P.inv=1.8;st.floor=rr-2}
-  function gameOver(){st.over=true;st.running=false;const b=store.get('best_rush',0),nb=st.score>b;if(nb)store.set('best_rush',st.score);
+  function gameOver(){stopGameClock();st.over=true;st.running=false;const b=store.get('best_rush',0),nb=st.score>b;if(nb)store.set('best_rush',st.score);
     $('#rov').hidden=false;$('#rov').innerHTML=`<div class="glass ovcard"><span class="mono" style="color:var(--orange)">Game over</span><h2>${st.score} points</h2><p>${st.maxR} rows crossed. ${nb?'New personal best.':`Best: ${Math.max(b,st.score)}`}</p><div class="row center" style="margin-top:18px"><button class="btn pri lg" id="ragain">Go again</button><a class="btn lg" href="#arcade">Arcade</a></div></div>`;
     $('#ragain').onclick=rush;if(nb)setTimeout(()=>burst($('#rov h2')),200)}
 
@@ -149,7 +149,7 @@ function rush(){
 
   // ---------- LOOP ----------
   let raf=0,prev=performance.now();
-  function frame(t){raf=requestAnimationFrame(frame);if(!cv.isConnected){stop();return}const dt=Math.min(.05,(t-prev)/1000);prev=t;
+  function frame(t){raf=requestAnimationFrame(frame);if(!cv.isConnected){stop();return}const dt=window.WB_OPEN?0:Math.min(.05,(t-prev)/1000);prev=t;
     const live=st.running&&!st.paused&&!st.over;
     for(let r=Math.floor(st.camR)-2;r<=Math.ceil(st.camR+H/cell)+2;r++){if(r<0)continue;const R=row(r);if(R.type==='road'&&(live||!st.running))R.cars.forEach(c=>{c.x+=R.dir*R.speed*dt;if(R.dir>0&&c.x>COLS+3)c.x-=R.L;if(R.dir<0&&c.x+c.len<-3)c.x+=R.L})}
     if(live){if(P.t<1){P.t+=dt/.13;if(P.t>=1){P.t=1;landed()}}
@@ -165,5 +165,5 @@ function rush(){
   function stop(){cancelAnimationFrame(raf);ro.disconnect();removeEventListener('keydown',onKey)}
   ACTIVE_GAME={stop};
   hud();
-  $('#rgo').onclick=()=>{ac();$('#rov').hidden=true;st.running=true;msg('Go. Up arrow, W, or swipe up.','ready');cv.focus&&cv.focus()};
+  $('#rgo').onclick=()=>{ac();startGameClock();$('#rov').hidden=true;st.running=true;msg('Go. Up arrow, W, or swipe up.','ready');cv.focus&&cv.focus()};
 }
