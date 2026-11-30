@@ -5,9 +5,10 @@ function stopGames(){if(ACTIVE_GAME){try{ACTIVE_GAME.stop()}catch(e){}ACTIVE_GAM
 function noiseBurst(dur=.3,type='bandpass',freq=2000,gain=.25,q=1){if(S.muted)return;const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=a.createGain();const t=a.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(gain,t+Math.min(.08,dur/4));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start()}
 const hsfx={swish(){noiseBurst(.35,'highpass',3500,.35)},rim(){tone(1750,.18,'triangle',.08);tone(2630,.12,'triangle',.05)},thud(){tone(85,.16,'sine',.25);noiseBurst(.08,'lowpass',500,.3)},cheer(){noiseBurst(1.8,'bandpass',1100,.25,.5)},groan(){noiseBurst(1,'lowpass',500,.18)},buzzer(){tone(196,.9,'square',.07);tone(207,.9,'square',.05)},kick(){noiseBurst(.1,'lowpass',600,.5);tone(95,.12,'sine',.3)}};
 function BOT_STAMP(text){siren();const a=$('#alarm');a.classList.remove('on');void a.offsetWidth;a.classList.add('on');const s=document.createElement('div');s.className='stamp';s.textContent=text;document.body.appendChild(s);setTimeout(()=>s.remove(),1700)}
-function splitsFor(W){const ans=cutsOf(W);const correct=W.c.join(' | ');const set=new Set([correct]);let tries=0;
-  while(set.size<3&&tries<80){tries++;const cuts=ans.map(p=>p+(Math.random()<.5?-1:1)*(1+(Math.random()*2|0))).filter(p=>p>0&&p<W.w.length);const u=[...new Set(cuts)].sort((a,b)=>a-b);if(!u.length)continue;let s='',prev=0;u.forEach(p=>{s+=W.w.slice(prev,p)+' | ';prev=p});s+=W.w.slice(prev);set.add(s)}
-  return{correct,options:shuffle([...set])}}
+// distractors are always broken chunkings (cut inside shun, or all single letters), never another valid way
+function splitsFor(W){const correct=W.c.join(' | '),end=W.c[W.c.length-1],front=W.c.slice(0,-1),pre=front.length?front.slice(0,-1).concat([front[front.length-1]]).join(' | '):'';
+  const bad=[`${pre}${end[0]} | ${end.slice(1)}`,`${pre} | ${end.slice(0,2)} | ${end.slice(2)}`,`${W.w.slice(0,shunStart(W)).split('').join(' | ')} | ${end}`].filter(s=>s!==correct);
+  return{correct,options:shuffle([correct,...shuffle([...new Set(bad)]).slice(0,2)])}}
 
 // ---------- images ----------
 const IMG_CACHE={};
@@ -26,19 +27,19 @@ async function sprites(){if(SPRITES)return SPRITES;const[k,s]=await Promise.all(
 // ---------- the word challenge before every shot ----------
 function readChallenge(el,done,{game}={}){
   const W=pickWord();const kinds=['chunk','sl','end','split'];if(SAY.d)kinds.push('say','say');const kind=kinds[Math.random()*kinds.length|0];
-  el.hidden=false;el.className='chal in';let answered=false;const t0=Date.now();
-  const fin=(ok,why)=>{if(answered)return;answered=true;adaptRecord(W,ok,kind);
+  el.hidden=false;el.className='chal in';let answered=false;const t0=Date.now();COACH.ask();
+  const fin=(ok,why,choice)=>{if(answered)return;answered=true;adaptRecord(W,ok,kind==='say'?'read':kind,{choice,firstLetter:!!(why&&why.startsWith('guess:'))});
     setTimeout(()=>{el.className='chal out';setTimeout(()=>{el.hidden=true;done(ok,W,why)},260)},ok?380:1100)};
   const tooFast=()=>Date.now()-t0<900;
   const head=(t)=>`<div class="chhead"><span class="chstep">Step 1 of 3</span><span class="chtitle">${t}</span></div>`;
-  if(kind==='chunk'){el.innerHTML=`${head('Chunk the word to earn your shot')}<p class="chsub">Tap between the letters to cut it into chunks. Find the shun first.</p><div class="word" id="kw"></div><div class="row center"><button class="btn pri" id="klock">Lock it in</button><button class="btn" id="khear">Hear it</button></div>`;
-    const C=chopper($('#kw'),W);$('#khear').onclick=()=>say(W.w);$('#klock').onclick=()=>{if(!C.cuts.size){toast('Make your cuts first. Tap between the letters.');return}const r=C.check();C.solve(!r.ok);fin(r.ok)}}
-  else if(kind==='sl'){const ch=W.w[W.v],s0=chunkStarts(W);el.innerHTML=`${head('Short or long vowel?')}<p class="chsub">Say the purple vowel both ways in your head. Which one makes the real word?</p><div class="chword">${W.c.map((c,k)=>k===W.c.length-1?`<span class="s">${c}</span>`:markV(W,c,s0[k])).join('<span class="c">|</span>')}</div><div class="row center"><button class="btn ans" data-k="short">Short ${SHORT[ch]}</button><button class="btn ans" data-k="long">Long ${LONG[ch]}</button><button class="btn" id="khear">Hear it</button></div>`;
-    $('#khear').onclick=()=>say(W.w);el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(tooFast()){fin(false,'fast');return}b.classList.add(b.dataset.k===W.s?'right':'wrong');fin(b.dataset.k===W.s)})}
+  if(kind==='chunk'){el.innerHTML=`${head('Chunk it to earn your shot')}<p class="chsub">Drop a line just before shun, then group the rest in 2s and 3s. Any sensible chunking works.</p><div class="word" id="kw"></div><div class="row center"><button class="btn pri" id="klock">Chunk it</button></div>`;
+    const C=chopper($('#kw'),W);$('#klock').onclick=()=>{if(!C.cuts.size){toast('Drop some chunk lines first. Start just before shun.');return}const v=chunkValid(W,C.cuts);if(v.ok)C.solveMine();else{C.solve(true);toast(chunkNudge(W,v))}fin(v.ok)}}
+  else if(kind==='sl'){const ch=W.w[W.v],s0=chunkStarts(W);el.innerHTML=`${head(`Is it a short ${SHORT[ch]} or a long ${LONG[ch]} in this word?`)}<p class="chsub">Flip it: read the word with a short ${ch}, then a long ${ch}. Which one is a real word?</p><div class="chword">${W.c.map((c,k)=>k===W.c.length-1?`<span class="s">${c}</span>`:markV(W,c,s0[k])).join('<span class="c">|</span>')}</div><div class="row center"><button class="btn ans" data-k="short">Short ${SHORT[ch]}</button><button class="btn ans" data-k="long">Long ${LONG[ch]}</button></div>`;
+    el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.k===W.s?'right':'wrong');fin(b.dataset.k===W.s,null,b.dataset.k)})}
   else if(kind==='end'){const end=W.c[W.c.length-1];el.innerHTML=`${head('Which "shun" ending?')}<p class="chsub">Listen to the word. Is it spelled -tion or -ssion?</p><div class="chword">${W.w.slice(0,shunStart(W))}<span class="s">_____</span></div><div class="row center"><button class="btn ans" data-e="tion">-tion</button><button class="btn ans" data-e="ssion">-ssion</button><button class="btn" id="khear">Hear it again</button></div>`;
     setTimeout(()=>say(W.w),250);$('#khear').onclick=()=>say(W.w);el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.e===end?'right':'wrong');fin(b.dataset.e===end)})}
   else if(kind==='split'){const{correct,options}=splitsFor(W);el.innerHTML=`${head('Which one is chunked right?')}<p class="chsub">Only one of these has the cuts in the right places.</p><div class="chword">${W.w}</div><div class="choices">${options.map(o=>`<button class="btn ans" data-o="${o}">${o}</button>`).join('')}</div>`;
-    el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(tooFast()){fin(false,'fast');return}el.querySelectorAll('[data-o]').forEach(x=>{if(x.dataset.o===correct)x.classList.add('right')});if(b.dataset.o!==correct)b.classList.add('wrong');fin(b.dataset.o===correct)})}
+    el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-o]').forEach(x=>{if(x.dataset.o===correct)x.classList.add('right')});if(b.dataset.o!==correct)b.classList.add('wrong');fin(b.dataset.o===correct)})}
   else{el.innerHTML=`${head('Read this word out loud')}<p class="chsub">Tap the mic and say the whole word. Chunk it in your head first. GuardBot is listening for guesses.</p><div class="chword">${W.w}</div><div class="row center">${micHTML('kmic')}</div><div class="heard" id="kheard"></div>`;
     bindMic($('#kmic'),W,$('#kheard'),res=>{if(res.kind==='ok')fin(true);else if(res.kind==='guess')fin(false,'guess:'+res.heard);else if(res.kind==='wrong')fin(false,'wrong:'+res.heard)})}}
 
@@ -54,13 +55,17 @@ function stageHTML(o){return `<div class="enter"><div class="gamehead"><a class=
     <div class="overlay" id="gov"><div class="ovcard"><span class="eyebrow">${o.tag}</span><h2>${o.title}</h2>${o.howto}<div class="row center" style="margin-top:20px"><button class="btn pri lg" id="gstart">Play</button></div></div></div>
   </div></div>`}
 function makeStage(arena,bg){const cv=document.createElement('canvas');cv.className='arena-canvas';arena.prepend(cv);const g=cv.getContext('2d');
-  const S2={cv,g,W:0,H:0,dpr:1,img:null,zoom:1,
+  const S2={cv,g,W:0,H:0,dpr:1,img:null,zoom:1,bz:1,pan:0,shake:0,fl:[],
     fit(){S2.W=arena.clientWidth;S2.H=arena.clientHeight;S2.dpr=Math.min(devicePixelRatio,2);cv.width=S2.W*S2.dpr;cv.height=S2.H*S2.dpr},
     // map normalised image coords to the screen (photo is drawn "cover", centred, with zoom)
-    map(nx,ny){const im=S2.img;if(!im)return[nx*S2.W,ny*S2.H];const sc=Math.max(S2.W/im.width,S2.H/im.height)*S2.zoom;const dw=im.width*sc,dh=im.height*sc;return[(S2.W-dw)/2+nx*dw,(S2.H-dh)*.5+ny*dh]},
-    unit(){const im=S2.img;if(!im)return S2.H;return Math.max(S2.W/im.width,S2.H/im.height)*S2.zoom*im.height},
-    drawBg(){const g2=S2.g;g2.setTransform(S2.dpr,0,0,S2.dpr,0,0);g2.fillStyle='#000';g2.fillRect(0,0,S2.W,S2.H);const im=S2.img;if(!im)return;const[a,b]=S2.map(0,0),[c,d]=S2.map(1,1);g2.drawImage(im,a,b,c-a,d-b)}};
+    map(nx,ny){const im=S2.img;if(!im)return[nx*S2.W,ny*S2.H];const sc=Math.max(S2.W/im.width,S2.H/im.height)*S2.zoom*S2.bz;const dw=im.width*sc,dh=im.height*sc;return[(S2.W-dw)/2+nx*dw+S2.pan,(S2.H-dh)*.5+ny*dh]},
+    unit(){const im=S2.img;if(!im)return S2.H;return Math.max(S2.W/im.width,S2.H/im.height)*S2.zoom*S2.bz*im.height},
+    // living camera: slow breathing zoom + drift, shake on big moments, crowd camera flashes
+    drawBg(){const g2=S2.g,k=performance.now();S2.bz=1.02+.014*Math.sin(k/3300);S2.pan=Math.sin(k/4700)*S2.W*.007;const sx=(Math.random()-.5)*S2.shake,sy=(Math.random()-.5)*S2.shake;S2.shake*=.88;
+      g2.setTransform(S2.dpr,0,0,S2.dpr,sx*S2.dpr,sy*S2.dpr);g2.fillStyle='#000';g2.fillRect(-20,-20,S2.W+40,S2.H+40);const im=S2.img;if(!im)return;const[a,b]=S2.map(0,0),[c,d]=S2.map(1,1);g2.drawImage(im,a,b,c-a,d-b);
+      if(Math.random()<.05)S2.fl.push(crowdFlash(S2));g2.save();g2.globalCompositeOperation='lighter';S2.fl.forEach(f=>{f.l-=.06;const gr=g2.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);gr.addColorStop(0,`rgba(255,255,255,${Math.max(0,f.l)})`);gr.addColorStop(1,'rgba(255,255,255,0)');g2.fillStyle=gr;g2.beginPath();g2.arc(f.x,f.y,f.r,0,7);g2.fill()});g2.restore();S2.fl=S2.fl.filter(f=>f.l>0)}};
   const ro=new ResizeObserver(()=>S2.fit());ro.observe(arena);S2.fit();S2.ro=ro;loadImg(bg).then(i=>S2.img=i);return S2}
+const crowdFlash=S2=>({x:Math.random()*S2.W,y:S2.H*(.12+Math.random()*.42),r:4+Math.random()*9,l:1});
 // two-tap meter controller
 function meters(st){return{
   aim(t,a0,a1,speed){const k=(Math.sin(t/1000*Math.PI*speed)+1)/2;return a0+(a1-a0)*k},
@@ -68,7 +73,7 @@ function meters(st){return{
 function showCtl(step,text,btn){$('#ctl').hidden=false;$('#ctlText').innerHTML=text;$('#ctlBtn').textContent=btn;$('#ctl').querySelectorAll('[data-s]').forEach(s=>s.className=+s.dataset.s<step?'done':+s.dataset.s===step?'now':'')}
 const hideCtl=()=>$('#ctl').hidden=true;
 function gmsg(t,cls=''){const m=$('#shotmsg');if(!m)return;m.className='shotmsg '+cls;m.innerHTML=t;void m.offsetWidth;m.classList.add('show');clearTimeout(gmsg.t);gmsg.t=setTimeout(()=>m.classList.remove('show'),2600)}
-function blockedMsg(why){if(why&&why.startsWith('guess:'))return `GuardBot: GUESS DETECTED. You said "${why.slice(6)}". No shot.`;if(why==='fast')return 'GuardBot: way too fast. That was a guess. No shot.';if(why&&why.startsWith('wrong:'))return `I heard "${why.slice(6)}". Not the word. No shot.`;return 'Wrong answer. GuardBot blocked the shot.'}
+function blockedMsg(why){if(why&&why.startsWith('guess:'))return `GuardBot: GUESS DETECTED. You said "${why.slice(6)}". No shot.`;if(why==='fast')return 'GuardBot: way too fast. That was a guess. No shot.';if(why&&why.startsWith('wrong:'))return `GuardBot: GUESS DETECTED. You said "${why.slice(6)}". No shot.`;return 'Not this time. No shot, but have another go.'}
 
 // ---------- ball drawings ----------
 function drawFooty(g,x,y,r,rot){g.save();g.translate(x,y);g.rotate(.25);const ry=Math.max(.32,Math.abs(Math.cos(rot)));g.scale(1,ry);
@@ -116,7 +121,7 @@ function sport(key){
     st.phase='chal';if(key==='footy')st.wind=+((Math.random()*2-1)*(.6+st.d*3)).toFixed(1);hudUp();$('#pm').hidden=true;$('#ctl').hidden=true;
     st.keeper={state:'stand',x:.5,side:0,t:0};
     readChallenge($('#chal'),(ok,W,why)=>{if(st.phase==='over')return;
-      if(!ok){BOT_STAMP(why&&why.startsWith('guess')?'GUESS DETECTED':'BLOCKED');gmsg(blockedMsg(why),'bad');if(!C.time)st.n++;st.streak=0;st.d=gdResult(gkey,false);hudUp();setTimeout(next,1500);return}
+      if(!ok){if(why&&why.startsWith('guess'))BOT_STAMP('GUESS DETECTED');gmsg(blockedMsg(why),'bad');if(!C.time)st.n++;st.streak=0;st.d=gdResult(gkey,false);hudUp();setTimeout(next,1500);return}
       sfx.good();st.phase='aim';st.t0=performance.now();$('#ctlBtn').disabled=false;showCtl(2,key==='footy'?`Tap when the marker is between the tall posts. Wind ${st.wind>0?'→':'←'} ${Math.abs(st.wind).toFixed(1)}`:key==='penalty'?'Tap to aim. Corners are hardest to save.':'Tap when the marker is on the rim.','Lock aim')})}
   function lock(){if(st.phase==='aim'){st.phase='power';st.t0=performance.now();setupPM();sfx.click();showCtl(3,key==='penalty'?'Tap to set the height. Stay out of the red.':'Tap when the bar is in the green.','Lock power')}
     else if(st.phase==='power'){sfx.click();hideCtl();shoot()}}
@@ -137,9 +142,10 @@ function sport(key){
     else{const R=C.rim;const[z0,z1]=zone();const aErr=Math.abs(ax-R.x)/R.hw;const pErr=p<z0?(z0-p)/.1:p>z1?(p-z1)/.1:0;let kind;
       if(aErr<.6&&pErr===0)kind='swish';else if(aErr<.6&&p>z1&&pErr<.9)kind='bank';else if(aErr<1.25&&pErr<.7)kind=Math.random()<.45?'rattle':'rimout';else kind=p<z0?'short':'miss';
       const pts=['swish','bank','rattle'].includes(kind)?(st.deep?3:2):0;res={kind,pts,x:ax,dur:1.2}}
-    st.anim={t:0,res};}
+    trailPts.length=0;st.anim={t:0,res};}
   function finish(res){const ok=res.pts>0;st.score+=res.pts;
     const T={goal:key==='footy'?'<b>GOAL.</b> Six points.':'<b>GOAL.</b> Top bins.',behind:'<b>Behind.</b> 1 point.',post:'<b>Hit the post.</b> Behind, 1 point.',out:'Out on the full.',short:'Fell short. More power next time.',save:'Saved. The keeper read it.',over:'Over the bar.',wide:'Wide of the post.',swish:`<b>Swish.</b> +${res.pts}`,bank:`<b>Off the glass.</b> +${res.pts}`,rattle:`<b>Rattled in.</b> +${res.pts}`,rimout:'Rimmed out.',miss:'Brick.'};
+    if(ok){S2.shake=12;for(let i=0;i<36;i++)S2.fl.push(crowdFlash(S2))}else if(['post','rimout'].includes(res.kind)){S2.shake=7;hsfx.rim()}
     gmsg(T[res.kind]||'',ok?'good':'bad');if(ok){hsfx.cheer();addXP(res.pts*(key==='penalty'?3:1));burst($('#gS'));st.streak++}else{hsfx.groan();st.streak=0}
     const before=st.d;st.d=gdResult(gkey,ok);if(st.d>before+.01)setTimeout(()=>toast(`<b>Getting harder.</b> You're on fire, so the difficulty just went up to ${diffName(st.d)}.`),900);
     if(key==='hoops'){const wasDeep=st.deep;st.deep=st.streak>=2;if(st.deep&&!wasDeep)setTimeout(()=>gmsg('<b>Deep range.</b> Three points a shot now.','good'),1200)}
@@ -149,6 +155,7 @@ function sport(key){
     $('#again').onclick=()=>sport(key);if(nb)setTimeout(()=>burst($('#gov h2')),200)}
 
   // ---------- draw loop ----------
+  const trailPts=[];function trail(x,y,r){trailPts.push({x,y,r});if(trailPts.length>8)trailPts.shift();g.save();trailPts.forEach((p,i)=>{g.globalAlpha=(i+1)/trailPts.length*.22;g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,p.r*.85,0,7);g.fill()});g.restore()}
   let raf=0,prev=performance.now();
   function frame(t){raf=requestAnimationFrame(frame);if(!S2.cv.isConnected){stop();return}const dt=Math.min(.05,(t-prev)/1000);prev=t;
     if(C.time&&st.running&&st.phase!=='over'){st.time-=dt;if(st.time<=0){st.time=0;hudUp();end()}else if(Math.floor(st.time+dt)!==Math.floor(st.time))hudUp()}
@@ -171,16 +178,16 @@ function sport(key){
     const R0=Math.min(U*(key==='penalty'?.075:key==='footy'?.085:.1),S2.H*.09);const ballStart=[S2.W/2,S2.H-(S2.W<560?235:168)-R0*.55];
     if(st.anim){const A=st.anim,res=A.res;A.t+=dt/res.dur;const k=Math.min(1,A.t);
       if(key==='footy'){const[tx,ty]=S2.map(res.x,res.ty);const cxp=(ballStart[0]+tx)/2,cyp=Math.min(ballStart[1],ty)-U*.45;const x=bez(ballStart[0],cxp,tx,k),y=bez(ballStart[1],cyp,ty,k);const r=R0*(1-k*.86);
-        const[,gy]=S2.map(res.x,C.line);shadowAt(g,bez(ballStart[0],ballStart[0],tx,k),ballStart[1]+(gy-ballStart[1])*k,r*.9);drawFooty(g,x,y,r,k*14)}
+        const[,gy]=S2.map(res.x,C.line);shadowAt(g,bez(ballStart[0],ballStart[0],tx,k),ballStart[1]+(gy-ballStart[1])*k,r*.9);trail(x,y,r);drawFooty(g,x,y,r,k*14)}
       else if(key==='penalty'){const[tx,ty]=S2.map(res.x,res.ty);let x=ballStart[0]+(tx-ballStart[0])*k,y=ballStart[1]+(ty-ballStart[1])*k-Math.sin(k*Math.PI)*U*.04;let r=R0*(1-k*.8);
         if(A.t>1){const e=Math.min(1,(A.t-1)/.5);if(res.kind==='save'){x+=(res.x<.5?-1:1)*e*U*.4;y+=e*U*.12}else if(res.kind==='goal'){r*=1-e*.15;g.save();g.globalAlpha=1-e;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(tx,ty,r*(1.5+e*4),0,7);g.stroke();g.restore()}else{y-=e*U*.05;r*=1-e*.3}}
-        drawSoccer(g,x,y,r,k*10)}
+        trail(x,y,r);drawSoccer(g,x,y,r,k*10)}
       else{const R=C.rim;const[rx,ry]=S2.map(res.kind==='miss'||res.kind==='short'?res.x:R.x+(res.x-R.x)*.4,R.y);const[ax2]=S2.map(res.x,0);const apexY=S2.map(0,-.05)[1];
         let x,y,r;if(k<1){x=bez(ballStart[0],(ballStart[0]+ax2)/2,rx,k);y=bez(ballStart[1],apexY,ry-(res.kind==='short'?-U*.05:U*.02),k);r=R0*(1-k*.7)}
         else{const e=Math.min(1,(A.t-1)/.6);r=R0*.3;x=rx;y=ry;
           if(['swish','bank','rattle'].includes(res.kind)){y=ry+e*U*.12;if(res.kind==='rattle')x+=Math.sin(e*20)*U*.01*(1-e);r*=1-e*.1}
           else if(res.kind==='rimout'){x=rx+(res.x<R.x?-1:1)*e*U*.12;y=ry-Math.sin(e*Math.PI)*U*.05+e*U*.25}else{y=ry+e*U*.4}}
-        g.save();if(k>=1&&['swish','bank','rattle'].includes(res.kind))g.globalAlpha=Math.max(0,1-(A.t-1)*1.5);drawBball(g,x,y,r,k*8);g.restore()}
+        if(k<1)trail(x,y,r);g.save();if(k>=1&&['swish','bank','rattle'].includes(res.kind))g.globalAlpha=Math.max(0,1-(A.t-1)*1.5);drawBball(g,x,y,r,k*8);g.restore()}
       if(A.t>=1+(key==='penalty'?.5:.6)&&!A.done){A.done=true;finish(res);setTimeout(()=>{st.anim=null},400)}}
     else if(st.phase!=='intro'&&st.phase!=='over'){const bob=Math.sin(t/300)*R0*.04;shadowAt(g,ballStart[0],ballStart[1]+R0*.6,R0*.9);(key==='footy'?(x,y,r)=>drawFooty(g,x,y,r,.3):key==='penalty'?(x,y,r)=>drawSoccer(g,x,y,r,0):(x,y,r)=>drawBball(g,x,y,r,0))(ballStart[0],ballStart[1]-R0*.5+bob,R0)}
     // vignette

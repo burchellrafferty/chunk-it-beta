@@ -64,7 +64,7 @@ function rush(){
     ch.innerHTML=`<div class="mono chl">Chunk check · which one is chunked right?</div><div class="chword">${Wd.w}</div><div class="choices">${options.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div><div class="row center" style="margin-top:10px"><button class="btn" id="rhear">Hear it</button></div>`;
     $('#rhear').onclick=()=>say(Wd.w);setTimeout(()=>say(Wd.w),200);
     ch.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ch.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===correct)x.classList.add('ok')});
-      const fast=Date.now()-tc<900;const ok=b.dataset.o===correct&&!fast;adaptRecord(Wd,ok,'split');gdResult('rush',ok);
+      const fast=false;const ok=b.dataset.o===correct&&!fast;adaptRecord(Wd,ok,'split');gdResult('rush',ok);
       if(fast){b.classList.add('no');BOT_STAMP('TOO FAST');st.lives--;msg('GuardBot: you tapped before you could read it. That is a guess. Life lost.','bad')}
       else if(b.dataset.o===correct){sfx.good();burst(b);st.bonus+=120;P.shield=true;st.score=st.maxR*10+st.bonus;addXP(5);msg('<b>+120</b> Clean chunks. Shield on.','good')}
       else{b.classList.add('no');BOT_STAMP('GUESS DETECTED');st.lives--;msg(`It's <b>${correct}</b>. Life lost.`,'bad')}

@@ -211,7 +211,43 @@ main{position:relative;z-index:1;max-width:1024px;margin:0 auto;padding-left:max
 .lisa{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);justify-content:center}
 
 /* STEP RAIL */
-.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:18px}
+.rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:18px}
+/* coach: guess-o-meter, slow-down pill, plan, badges */
+.gm{--v:0;display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.68rem;font-weight:600;color:var(--fg3);text-transform:uppercase;letter-spacing:.04em}
+.gm i{flex:1;max-width:140px;height:6px;border-radius:99px;background:linear-gradient(90deg,#34c759 0%,#ffcc00 50%,#ff3b30 100%);position:relative;opacity:.9}
+.gm i::after{content:"";position:absolute;top:50%;left:calc(var(--v) * 1%);width:12px;height:12px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--fg);transform:translate(-50%,-50%);transition:left .6s var(--spring)}
+.gm b{color:var(--green)} .gm[data-hot="1"] b{color:var(--yellow)} .gm[data-hot="2"] b{color:var(--red)}
+.think{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;background:rgba(29,29,31,.92);color:#fff;border-radius:999px;padding:10px 18px 10px 12px;font-size:.88rem;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.think i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#ffcc00;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plan .planhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.plan h3{margin:4px 0 14px;font-size:1.6rem;letter-spacing:-.025em}
+.streak{text-align:center;background:var(--fill);border-radius:18px;padding:10px 16px;flex:none}.streak b{display:block;font-size:1.8rem;line-height:1}.streak span{font-size:.72rem;color:var(--fg2)}
+.plan ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.plan li{display:flex;align-items:center;gap:14px;background:var(--fill);border-radius:18px;padding:12px 14px}
+.plan li div{flex:1;min-width:0}.plan li b{display:block}.plan li span{color:var(--fg2);font-size:.9rem}
+.pn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.plan .gm{font-size:.72rem}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.badge2{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);opacity:.55}
+.badge2.on{opacity:1;box-shadow:var(--shadow),inset 0 0 0 2px var(--yellow)}
+.badge2 i{font-style:normal;font-size:1.6rem;color:var(--yellow)}.badge2 b{display:block;margin:4px 0 2px}.badge2 span{font-size:.82rem;color:var(--fg2)}
+/* chunk it + flip it */
+.buzz{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.buzz span{background:rgba(0,113,227,.1);color:var(--blue);font-weight:600;font-size:.8rem;padding:5px 11px;border-radius:999px}
+.buzz span:first-child{background:rgba(255,149,0,.14);color:var(--orange)}
+.preview{min-height:2em;text-align:center;color:var(--fg2);font-size:.95rem}
+.preview span{display:inline-block;margin:0 3px;padding:2px 10px;border-radius:10px;background:rgba(0,113,227,.1);color:var(--fg);font-weight:600}
+.slword{font-size:clamp(2.2rem,11cqi,3.6rem);font-weight:700;letter-spacing:-.02em;text-align:center;margin:14px 0 8px}
+.word .tile.glow{box-shadow:0 0 0 3px var(--purple),0 0 24px rgba(142,59,214,.5);animation:pop .6s var(--spring) infinite alternate}
+/* Vowel Run gate card + two-button pad */
+.gatecard{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:6;text-align:center;background:rgba(28,28,30,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px;padding:12px 22px;color:#fff;animation:chalIn .4s var(--spring);--purple:#c77dff;--orange:#ff9f0a;--blue:#0a84ff}
+.gatecard .eyebrow{color:#a1a1a6}
+.gw2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;margin:4px 0}
+.lanes2{display:flex;justify-content:space-between;gap:30px;font-weight:600;font-size:.9rem;color:#c7c7cc}
+.gatecard ~ .shotmsg{top:178px}
+.pad.two{grid-template-columns:repeat(2,64px);grid-template-rows:64px}
+.pad.two .l{grid-column:1;grid-row:1}.pad.two .r{grid-column:2;grid-row:1}
 .rail span{font-size:.62rem;font-weight:600;color:var(--fg3);text-align:center;padding-top:8px;border-top:3px solid var(--fill2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .3s,border-color .3s}
 .rail span.done{border-color:var(--green);color:var(--fg2)} .rail span.now{border-color:var(--blue);color:var(--fg)}
 
@@ -255,6 +291,7 @@ main{position:relative;z-index:1;max-width:1024px;margin:0 auto;padding-left:max
 .big{font-weight:700;font-size:4rem;line-height:1;letter-spacing:-.03em}
 .big.v{color:var(--vowel)}
 .sound{font-size:2rem;font-weight:700}
+.sound.sm{font-size:1.45rem;line-height:1.2}
 .facelabel{color:var(--fg3);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 
 /* STRETCH */
@@ -407,11 +444,14 @@ tr:last-child td{border-bottom:0}
   <button class="navcta" id="navGo">Start</button>
 </div></header>
 <main id="view"></main>
-<footer class="foot"><div class="in"><span>Chunk It · built for Raff and Lisa</span><span>Find the vowel. Try it short, try it long. Chunk it.</span><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
+<footer class="foot"><div class="in"><span>Chunk It · built for Raff and Lisa</span><span>Don't guess. Chunk it. Flip it.</span><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
 
 <script src="shots.js"></script>
 <script src="rush.js"></script>
 <script src="stories.js"></script>
+<script src="coach.js"></script>
+<script src="slice.js"></script>
+<script src="runner.js"></script>
 <script>
 // ---------- WORDS ----------
 // c = chunks (Lisa's style), p = how each chunk is said when stretching, v = key vowel index (right before "shun"), s = short/long
@@ -465,7 +505,7 @@ const img=w=>`img/${w}.jpg`;
 function wordDiff(W){let d=W.syl<=2?18:W.syl===3?48:76;if(W.c.includes('str'))d+=8;if(W.tip)d+=8;if(W.s==='long')d+=3;d+=Math.max(0,W.w.length-7)*1.5;return Math.min(100,d)}
 function adapt(){return store.get('adapt',{r:20,words:{},skills:{},n:0})}
 const levelOf=r=>r<36?1:r<64?2:3;
-function adaptRecord(W,ok,skill='read'){if(!W)return;const A=adapt();const before=levelOf(A.r);const d=wordDiff(W);const exp=1/(1+Math.pow(10,(d-A.r)/22));
+function adaptRecord(W,ok,skill='read',meta={}){if(!W)return;try{coachLog(W,ok,skill,meta)}catch(e){}const A=adapt();const before=levelOf(A.r);const d=wordDiff(W);const exp=1/(1+Math.pow(10,(d-A.r)/22));
   A.r=Math.max(0,Math.min(100,A.r+(ok?(1-exp):-exp)*4.2));const w=A.words[W.w]||{ok:0,bad:0,last:0};ok?w.ok++:w.bad++;w.last=Date.now();A.words[W.w]=w;
   const sk=A.skills[skill]||{ok:0,n:0};sk.n++;if(ok)sk.ok++;A.skills[skill]=sk;A.n++;store.set('adapt',A);const after=levelOf(A.r);
   if(after>before)setTimeout(()=>toast(`<b>Level up.</b> You're reading well, so you'll now get ${after===2?'3-syllable':'4-syllable'} words.`),600);
@@ -541,7 +581,7 @@ addEventListener('click',e=>{if(Date.now()<GUARD.until&&e.target.closest(ANS_SEL
 addEventListener('pointerdown',e=>{const el=e.target.closest(ANS_SEL);if(!el)return;const now=Date.now();if(now<GUARD.until)return;
   GUARD.taps=GUARD.taps.filter(t=>now-t.t<1500);GUARD.taps.push({t:now,gap:el.classList.contains('gap')});const n=GUARD.taps.length,ng=GUARD.taps.filter(t=>!t.gap).length;
   if(ng>=4||n>=9){GUARD.taps=[];randomTapping()}},true);
-function randomTapping(){GUARD.until=Date.now()+4000;siren();BOT_STAMP('RANDOM TAPPING');if(GUARD.ctx&&!GUARD.ctx.locked)GUARD.ctx.strike('guess','Random tapping detected. That is guessing. Hands off for a few seconds, then read it properly.');
+function randomTapping(){GUARD.until=Date.now()+4000;siren();coachFlag('random');BOT_STAMP('RANDOM TAPPING');if(GUARD.ctx&&!GUARD.ctx.locked)GUARD.ctx.strike('guess','Random tapping detected. That is guessing. Hands off for a few seconds, then read it properly.');
   const ov=document.createElement('div');ov.className='cooldown';ov.innerHTML=`<div><span class="eyebrow" style="color:var(--red)">GuardBot</span><h2 style="margin:6px 0 4px">Random tapping detected.</h2><p class="sub">Hands off. Read the word. Find the vowel. Then try again.</p><b id="cd">4</b></div>`;document.body.appendChild(ov);
   let n=4;const iv=setInterval(()=>{n--;const c=ov.querySelector('#cd');if(c)c.textContent=n;if(n<=0){clearInterval(iv);ov.remove()}},1000)}
 
@@ -557,7 +597,7 @@ function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());con
 const GUESS_LINES=['GUESS DETECTED. Not allowed. Go back. Find the vowel. Chunk it. Sound it out.','Nope. That was a guess. Get off the guess train and chunk it.','Guess detected. Slow down. Vowel first, then chunks.'];
 function botHTML(){return `<div class="bot" id="bot" role="status" aria-live="polite">
   <svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="10" x2="32" y2="3" stroke="#8e8e93" stroke-width="2"/><circle class="ant" cx="32" cy="3" r="3"/><rect class="head" x="6" y="10" width="52" height="46" rx="15"/><circle class="lens" cx="32" cy="33" r="14"/><circle class="iris" cx="32" cy="33" r="6"/><circle cx="35" cy="30" r="1.8" fill="#fff" opacity=".8"/></svg>
-  <div class="botmsg"><div class="botlbl" id="botlbl">GuardBot · Watching</div><div class="bottxt" id="bottxt"></div></div>
+  <div class="botmsg"><div class="botlbl" id="botlbl">GuardBot · Watching</div><div class="bottxt" id="bottxt"></div>${gmHTML()}</div>
   <div class="lives" id="lives" title="Attempts left"><i></i><i></i><i></i></div>
   <button class="flag" id="flag" title="Lisa: press if he guessed (or press G)">Caught a guess</button></div>`}
 const BOT={onFlag:null,
@@ -565,12 +605,12 @@ const BOT={onFlag:null,
   show(cls,lbl,txt){const b=$('#bot');if(!b)return;b.className='bot '+cls;$('#botlbl').textContent='GuardBot · '+lbl;$('#bottxt').textContent=txt},
   watch(t){this.show('','Watching',t)},good(t){this.show('happy','Approved',t)},
   warn(t){this.show('warn','Strike',t);shake($('#bot'))},
-  alarm(t){this.show('alarm','Guess detected',t);shake($('#bot'));BOT_STAMP('NO GUESSING')},
+  alarm(t){this.show('alarm','Guess detected',t);shake($('#bot'));BOT_STAMP('GUESS DETECTED')},
   lock(t){this.show('alarm','Lockdown',t)},
   set(n){const l=$('#lives');if(!l)return;l.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('off',k>=n))}};
 addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&BOT.onFlag){e.preventDefault();BOT.onFlag()}});
 function wordCtx(W,onLock){const r=rec(W),ctx={lives:3,locked:false,r};GUARD.ctx=ctx;
-  ctx.strike=(kind,msg)=>{if(ctx.locked)return true;ctx.lives--;r.strikes++;BOT.set(ctx.lives);breakStreak();adaptRecord(W,false,kind==='guess'?'read':kind);
+  ctx.strike=(kind,msg,meta={})=>{if(ctx.locked)return true;ctx.lives--;r.strikes++;BOT.set(ctx.lives);breakStreak();adaptRecord(W,false,kind==='guess'?'read':kind,meta);
     if(kind==='guess'){r.guesses++;BOT.alarm(msg||GUESS_LINES[Math.random()*GUESS_LINES.length|0])}else{r[kind]=(r[kind]||0)+1;sfx.bad();BOT.warn(msg)}
     if(ctx.lives<=0){ctx.locked=true;r.failed=true;setTimeout(()=>{BOT.lock('LOCKDOWN. Three strikes. This word goes to the back of the queue. Chunk it properly next time.');onLock&&onLock()},900);return true}
     return false};
@@ -587,6 +627,8 @@ function chopper(host,W,{hint=false}={}){const cuts=new Set();host.innerHTML='';
     markWrong(ps){ps.forEach(p=>{const g=host.querySelector(`.gap[data-pos="${p}"]`);g.classList.add('wrong');setTimeout(()=>{g.classList.remove('cut','wrong');cuts.delete(p)},460)})},
     solve(showGhost){host.dataset.locked=1;const ans=cutsOf(W);host.querySelectorAll('.gap').forEach(g=>{const p=+g.dataset.pos;g.classList.add('static');if(ans.includes(p)){if(cuts.has(p))g.classList.add('cut','ok');else g.classList.add(showGhost?'ghost':'cut','ok');setTimeout(()=>g.classList.add('split'),140)}else g.classList.remove('cut')});
       let k=0;const b=ans.concat([W.w.length]);host.querySelectorAll('.tile').forEach(t=>{const i=+t.dataset.i;while(i>=b[k])k++;t.classList.add('k'+(k%2))});api.showShun()}};
+  api.solveMine=()=>{host.dataset.locked=1;const cs=[...cuts].sort((a,b)=>a-b);host.querySelectorAll('.gap').forEach(g=>{g.classList.add('static');if(cuts.has(+g.dataset.pos)){g.classList.add('ok');setTimeout(()=>g.classList.add('split'),140)}});
+    let k=0;const b=cs.concat([W.w.length]);host.querySelectorAll('.tile').forEach(t=>{const i=+t.dataset.i;while(i>=b[k])k++;t.classList.add('k'+(k%2))});api.showShun()};
   if(hint)api.showShun();return api}
 function penLayer(wrap,host,C){const cv=document.createElement('canvas');wrap.appendChild(cv);const g=cv.getContext('2d');let pts=null,fade;
   const fit=()=>{const r=wrap.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio};fit();
@@ -617,42 +659,55 @@ function finish(title,n){saveReport();sfx.good();GUARD.ctx=null;const words=Obje
   view.innerHTML=`<div class="finish card enter"><span class="eyebrow">${title} complete</span><h2>${n} word${n>1?'s':''} done.</h2><p>${clean} clean with zero strikes. GuardBot caught ${guesses} guess${guesses===1?'':'es'}. You're now at Level ${levelOf(adapt().r)}.</p>
   <div class="row center" style="margin-top:24px"><button class="btn pri lg" id="rp">See the report</button><button class="btn lg" id="hm">Back to training</button></div></div>`;
   setTimeout(()=>burst($('.finish h2')),150);$('#hm').onclick=()=>go('train');$('#rp').onclick=()=>go('progress')}
-const GAMES={mission,gym,chop,draw,stretch,flip,spell,cards};
+const GAMES={mission,gym,chop,draw,stretch,flip,spell,cards,readIt};
 
 // ---------- STEP PIECES ----------
 function vowelStep(W,host,ctx,onDone){
   host.innerHTML=`<div class="prompt">Find the <span class="v">vowel</span> that sits right before <span class="s">shun</span>.</div><p class="sub">Tap it. No guessing.</p><div class="word nogaps" id="vw"></div><div class="msg" id="vm"></div>`;
-  chopper($('#vw'),W,{hint:true});$('#vw').dataset.locked=1;let found=false;const t0=Date.now();BOT.watch('Vowel first. Which vowel is touching the shun chunk?');
+  chopper($('#vw'),W,{hint:true});$('#vw').dataset.locked=1;let found=false,miss=0;COACH.ask();BOT.watch('Which vowel is touching the shun chunk?');
   $('#vw').querySelectorAll('.tile').forEach(t=>{t.classList.add('tap');t.onclick=()=>{if(found||ctx.locked)return;const k=+t.dataset.i;
-    if(k===W.v){found=true;t.classList.add('pick');sfx.good();burst(t);$('#vm').className='msg good';$('#vm').innerHTML=`Yes. <b>${W.w[k]}</b> is the vowel.`;BOT.good('Vowel found. Now: short or long?');setTimeout(onDone,800)}
-    else{shake(t);$('#vm').className='msg bad';$('#vm').textContent=isV(W.w[k])?`That's a vowel, but not the one touching shun. Look just before the orange letters.`:`"${W.w[k]}" is a consonant. The vowels are a, e, i, o, u.`;
-      ctx.strike(Date.now()-t0<700?'guess':'vowel',Date.now()-t0<700?'Too fast. That was a guess. Look first.':'Strike. Wrong letter. Look for the vowel right before shun.')}}})}
-function slStep(W,host,ctx,onDone){const ch=W.w[W.v],other=W.s==='long'?'short':'long';const t0=Date.now();
-  host.innerHTML=`<div class="prompt">Try <span class="v">${ch}</span> short. Try it long. Which one lands you on a real word?</div>
-   <div class="flipzone"><div class="flipcard" id="fc"><div class="face front"><div><div class="facelabel">Short or long?</div><div class="big v">${ch}</div></div></div><div class="face back"><div><div class="facelabel" id="bl"></div><div class="sound" id="bs"></div></div></div></div></div>
-   <div class="row center" id="pick"><button class="btn ans" data-k="short">Try short ${SHORT[ch]}</button><button class="btn ans" data-k="long">Try long ${LONG[ch]}</button></div><div class="msg" id="sm"></div>`;
-  BOT.watch(`Say it both ways out loud. Short ${SHORT[ch]}, then long ${LONG[ch]}.`);
-  const fc=$('#fc');const show=k=>{$('#bl').textContent=k+' '+(k==='long'?LONG[ch]:SHORT[ch]);$('#bs').innerHTML=soundOut(W,k);fc.classList.add('flipped');sfx.flip()};
-  const win=k=>{setTimeout(()=>{sfx.good();burst(fc);say(W.w)},450);$('#sm').className='msg good';$('#sm').innerHTML=`Bam. The ${k} sound lands it: <b>${W.w}</b>.`;$('#pick').innerHTML=`<button class="btn pri" id="slnext">Next</button>`;$('#slnext').onclick=onDone;BOT.good('That one lands. Nice.')};
-  $('#pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ctx.locked)return;const k=b.dataset.k;
-    if(Date.now()-t0<1200){ctx.strike('guess','GUESS DETECTED. You picked before you even tried it. Say it short, say it long, then choose.');return}
-    show(k);if(k===W.s)return win(k);
-    $('#sm').className='msg bad';$('#sm').innerHTML=`Hmm, that doesn't sound like a real word. <b>Flip it</b> to the ${other} sound.`;if(ctx.strike('sl',`Strike. ${k} doesn't land. Flip it.`))return;
+    if(k===W.v){found=true;t.classList.add('pick');sfx.good();burst(t);$('#vm').className='msg good';$('#vm').innerHTML=`Yes. <b>${W.w[k]}</b> is the vowel.`;adaptRecord(W,true,'vowel');BOT.good('Vowel found. Now flip it: short or long?');setTimeout(onDone,800)}
+    else{miss++;shake(t);sfx.bad();$('#vm').className='msg bad';$('#vm').innerHTML=(isV(W.w[k])?`That's a vowel, but not the one touching shun. `:`"${W.w[k]}" is a consonant. `)+hintFor(W,'vowel',miss);adaptRecord(W,false,'vowel');
+      if(miss>=2){const v=$('#vw').querySelector(`.tile[data-i="${W.v}"]`);v&&v.classList.add('glow')}BOT.watch('Not that one. Have another look.')}}})}
+// FLIP IT: the whole word stays on screen so Raff can read it with the short sound and the long sound.
+function slStep(W,host,ctx,onDone){const ch=W.w[W.v],other=W.s==='long'?'short':'long';const s0=chunkStarts(W);
+  host.innerHTML=`<div class="prompt">Is it a short <span class="v">${SHORT[ch]}</span> or a long <span class="v">${LONG[ch]}</span> in this word?</div>
+   <div class="slword">${W.c.map((c,k)=>k===W.c.length-1?`<span class="s">${c}</span>`:markV(W,c,s0[k])).join('<span class="c">|</span>')}</div>
+   <p class="sub center">Read the word out loud with a <b>short ${ch}</b> (${SAYS[ch].short.split(', ')[1]}). Now read it with a <b>long ${ch}</b> (${SAYS[ch].long.split(', ')[1]}). Which one is a real word?</p>
+   <div class="flipzone"><div class="flipcard" id="fc"><div class="face front"><div><div class="facelabel">Flip it</div><div class="sound sm">${soundOut(W,'short')}</div><div class="facelabel">or</div><div class="sound sm">${soundOut(W,'long')}</div></div></div><div class="face back"><div><div class="facelabel" id="bl"></div><div class="sound" id="bs"></div></div></div></div></div>
+   <div class="row center" id="pick"><button class="btn ans" data-k="short">Read it short ${SHORT[ch]}</button><button class="btn ans" data-k="long">Read it long ${LONG[ch]}</button></div><div class="msg" id="sm"></div>`;
+  COACH.ask();BOT.watch(`Flip it. Read it short ${SHORT[ch]}, then long ${LONG[ch]}.`);let miss=0;
+  const fc=$('#fc');const show=k=>{$('#bl').textContent=(k==='long'?'Long ':'Short ')+(k==='long'?LONG[ch]:SHORT[ch]);$('#bs').innerHTML=soundOut(W,k);fc.classList.add('flipped');sfx.flip()};
+  const win=k=>{setTimeout(()=>{sfx.good();burst(fc);say(W.w)},450);$('#sm').className='msg good';$('#sm').innerHTML=`Bam. The ${k} ${k==='long'?LONG[ch]:SHORT[ch]} lands it: <b>${W.w}</b>.`;$('#pick').innerHTML=`<button class="btn pri" id="slnext">Next</button>`;$('#slnext').onclick=onDone;BOT.good('Flipped it. That one lands.')};
+  $('#pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ctx.locked)return;const k=b.dataset.k;show(k);
+    if(k===W.s){adaptRecord(W,miss===0,'sl',{choice:k});return win(k)}
+    miss++;sfx.bad();adaptRecord(W,false,'sl',{choice:k});$('#sm').className='msg bad';$('#sm').innerHTML=`<b>${soundOut(W,k)}</b> doesn't sound like a real word. ${hintFor(W,'sl',miss)} <b>Flip it</b> to the ${other} sound.`;
     $('#pick').innerHTML=`<button class="btn pri" id="flipit">Flip it to ${other} ${other==='long'?LONG[ch]:SHORT[ch]}</button>`;$('#flipit').onclick=()=>{fc.classList.remove('flipped');sfx.flip();setTimeout(()=>{show(other);win(other)},420)}})}
+// CHUNK IT: exploring, not testing. Any sensible chunking works: a line right before shun, the rest in groups of 2 or 3.
+function chunkValid(W,cuts){const ss=shunStart(W),cs=[...cuts].sort((a,b)=>a-b);if(cs.some(p=>p>ss))return{ok:false,why:'inside'};if(!cs.includes(ss))return{ok:false,why:'shun'};
+  const b=[0,...cs,ss].filter((v,i,a)=>a.indexOf(v)===i).sort((a,c)=>a-c);const parts=[];for(let i=1;i<b.length;i++)parts.push(W.w.slice(b[i-1],b[i]));
+  const long=parts.find(p=>p.length>4);if(long)return{ok:false,why:'long',part:long,parts};if(parts.filter(p=>p.length===1).length>1)return{ok:false,why:'tiny',parts};return{ok:true,parts}}
+const chunkNudge=(W,v)=>({inside:`Shun stays together. Don't cut inside <b class="s">${W.c[W.c.length-1]}</b>.`,shun:`Put a chunk line <b>just before shun</b>: ${W.w.slice(0,shunStart(W))} <span class="c">|</span> <b class="s">${W.c[W.c.length-1]}</b>.`,long:`<b>${v.part}</b> is a long chunk. Split it into groups of 2 or 3 letters.`,tiny:'Lots of single letters there. Try grouping them in 2s and 3s.'})[v.why];
 function chunkStep(W,host,ctx,onDone,{pen=true}={}){
-  host.innerHTML=`<div class="prompt">${pen?'Grab the pen. Draw a line between each chunk.':'Tap the gaps to slice it into chunks.'}</div><p class="sub">${pen?'Draw straight down through each gap, like on paper. You can also tap a gap.':'Tap again to remove a cut.'}</p>
+  host.innerHTML=`<div class="prompt">Chunk it. Play around and explore.</div>
+   <div class="buzz"><span>✂︎ Cut just before shun</span><span>Groups of 2 or 3 letters</span><span>Try it a few ways</span><span>Say each chunk</span></div>
+   <p class="sub">${pen?'Draw lines through the word with the pen, or tap a gap.':'Tap between letters to drop a chunk line. Tap again to move it.'} There's no single right answer: <b>fun | c | tion</b>, <b>fu | nc | tion</b> and <b>func | tion</b> all work.</p>
    <div class="${pen?'drawwrap':''}" id="dw">${pen?'<span class="penhint">✎ Draw here</span>':''}<div class="word" id="cw"></div></div>
-   <div class="row" style="margin-top:16px"><button class="btn pri" id="ck">Check my chunks</button><button class="btn" id="hs">Find the shun</button><button class="btn" id="cl">Clear</button></div><div class="msg" id="cm"></div>`;
-  const C=chopper($('#cw'),W);const pl=pen?penLayer($('#dw'),$('#cw'),C):null;const t0=Date.now();
-  BOT.watch('Find the shun first. Then chunk the rest. con / str / uc / shun style.');
-  $('#hs').onclick=()=>{C.showShun();$('#cm').className='msg';$('#cm').innerHTML=`The orange letters say <b class="s">shun</b>. Shun is always its own chunk. Cut right before it.`};
-  $('#cl').onclick=()=>C.clear();
-  ctx.reveal=()=>{pl&&pl.remove();C.solve(true);unlockFeed();say(W.w);$('#cm').className='msg bad';$('#cm').innerHTML=`Here's how it chunks: <b>${W.c.join(' | ')}</b>. Dashed lines are the cuts you missed.`};
-  $('#ck').onclick=()=>{if(ctx.locked)return;const r=C.check();
-    if(r.ok){pl&&pl.remove();C.solve();sfx.good();burst($('#cw'));unlockFeed();say(W.w);$('#cm').className='msg good';$('#cm').innerHTML=`Clean cut. <b>${W.c.join(' | ')}</b>`;BOT.good('Chunked properly. That is how you read a big word.');['ck','hs','cl'].forEach(id=>$('#'+id).disabled=true);setTimeout(onDone,300);return}
-    shake($('#cw'));C.markWrong(r.wrong);C.showShun();const fast=Date.now()-t0<2500||C.cuts.size===0;
-    $('#cm').className='msg bad';$('#cm').innerHTML=`Not quite. This word has <b>${r.need+1} chunks</b>, so you need <b>${r.need} cut${r.need>1?'s':''}</b>. Shun is lit up in orange.`;
-    if(fast)ctx.strike('guess','GUESS DETECTED. You checked without chunking. Find the shun, find the vowel, then cut.');else ctx.strike('chunk',`Strike. Wrong chunks. You need ${r.need} cut${r.need>1?'s':''}.`)}}
+   <div class="preview" id="pv"></div>
+   <div class="row" style="margin-top:14px"><button class="btn pri" id="ck">Chunk it</button><button class="btn" id="hs">Show me shun</button><button class="btn" id="cl">Start again</button></div><div class="msg" id="cm"></div>`;
+  const C=chopper($('#cw'),W);const pl=pen?penLayer($('#dw'),$('#cw'),C):null;COACH.ask();
+  BOT.watch('Explore. Cut before shun, then group the rest in 2s and 3s.');
+  const paint=()=>{const cs=[...C.cuts].sort((a,b)=>a-b),b=[0,...cs,W.w.length];const parts=[];for(let i=1;i<b.length;i++)parts.push(W.w.slice(b[i-1],b[i]));$('#pv').innerHTML=cs.length?`Your chunks: ${parts.map(p=>`<span>${p}</span>`).join('')}`:''};
+  $('#cw').addEventListener('click',()=>setTimeout(paint,20));$('#dw').addEventListener('pointerup',()=>setTimeout(paint,60));
+  $('#hs').onclick=()=>{C.showShun();$('#cm').className='msg';$('#cm').innerHTML=`The orange letters say <b class="s">shun</b>. Put a line right before them.`};
+  $('#cl').onclick=()=>{C.clear();paint()};
+  ctx.reveal=()=>{pl&&pl.remove();C.solve(true);unlockFeed();say(W.w)};
+  $('#ck').onclick=()=>{if(ctx.locked)return;if(!C.cuts.size){$('#cm').className='msg';$('#cm').innerHTML='Drop some chunk lines first. Start with one just before shun.';return}
+    const v=chunkValid(W,C.cuts);
+    if(v.ok){pl&&pl.remove();const mine=v.parts.concat([W.c[W.c.length-1]]);C.solveMine();sfx.good();burst($('#cw'));unlockFeed();say(W.w);adaptRecord(W,true,'chunk');
+      const same=mine.join('|')===W.c.join('|');$('#cm').className='msg good';$('#cm').innerHTML=`Nice chunking: <b>${mine.join(' | ')}</b>.${same?'':` Lisa might chunk it <b>${W.c.join(' | ')}</b>. Both work.`}`;
+      BOT.good('Chunked. Now you can read a big word piece by piece.');['ck','hs','cl'].forEach(id=>$('#'+id).disabled=true);setTimeout(onDone,600);return}
+    $('#cm').className='msg';$('#cm').innerHTML=`Keep exploring. ${chunkNudge(W,v)}`;if(v.why==='shun'||v.why==='inside')C.showShun();BOT.watch('Close. Have another play with it.')}}
 function sqMarkup(W){const st=chunkStarts(W);return `<div class="sq" id="sq">${W.c.map((c,k)=>`<span class="ck ${k===W.c.length-1?'s':''}" data-k2="${k}">${k===W.c.length-1?c:markV(W,c,st[k])}</span>`).join('')}</div>
   <input type="range" class="slider" id="sl" min="0" max="44" value="0" aria-label="Stretch or squish the word"><div class="sliderlbl"><span>Squish</span><span>Stretch</span></div>`}
 function sqSet(px){const s=$('#sq');s.style.setProperty('--g',px+'px');s.classList.toggle('stretched',px>6);$('#sl').value=px}
@@ -678,34 +733,49 @@ function spellStep(W,host,ctx,onDone){const end=W.c[W.c.length-1],front=W.c.slic
       if(b.dataset.c===want){built.push(want);b.disabled=true;sfx.click();drawBuilt();if(built.length===front.length){sfx.good();setTimeout(stage2,400)}}
       else{shake(b);$('#spm').className='msg bad';$('#spm').textContent=`"${b.dataset.c}" isn't the next chunk. Stretch it out loud and listen.`;ctx.strike('spell','Strike. Wrong chunk. Stretch it out and listen.')}})};
   const stage2=()=>{$('#spp').innerHTML='Now type the whole word.';$('#bu').innerHTML='';
-    $('#spa').innerHTML=`<input class="spellin" id="si" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><div class="row center"><button class="btn pri" id="sc">Check spelling</button></div><div class="cmp" id="cmp"></div>`;
+    $('#spa').innerHTML=`<input class="spellin" id="si" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><div class="row center"><button class="btn pri" id="sc">Spell it</button></div><div class="cmp" id="cmp"></div>`;
     const si=$('#si');si.focus();si.onkeydown=e=>{if(e.key==='Enter')check()};$('#sc').onclick=check;
     function check(){if(ctx.locked)return;const v=si.value.trim().toLowerCase();if(!v)return;
       if(v===W.w){sfx.good();burst(si);unlockFeed();$('#spm').className='msg good';$('#spm').innerHTML=`Spelled it: <b>${W.c.join(' | ')}</b>.`;BOT.good('Spelled correctly. No guessing.');$('#sc').disabled=true;si.disabled=true;onDone();return}
-      $('#cmp').innerHTML=[...W.w].map((c,k)=>`<span class="${v[k]===c?'y':'n'}">${v[k]===c?c:(v[k]||'_')}</span>`).join('');$('#spm').className='msg bad';$('#spm').innerHTML=`Close. Green letters are right. Fix the red ones chunk by chunk.`;shake(si);ctx.strike('spell','Strike. Spelling is off. Say it in chunks and type each chunk.')}};
+      $('#cmp').innerHTML=[...W.w].map((c,k)=>`<span class="${v[k]===c?'y':'n'}">${v[k]===c?c:(v[k]||'_')}</span>`).join('');$('#spm').className='msg bad';$('#spm').innerHTML=`Close. Green letters are right. ${hintFor(W,'spell',1,{typed:v})}`;shake(si);ctx.strike('spell','Strike. Spelling is off. Say it in chunks and type each chunk.')}};
   stage0()}
-function readStep(W,host,ctx,onOk,onGuess){
-  host.innerHTML=`<div class="prompt">Read the whole word out loud.</div><p class="sub">${SAY.d?'Tap the mic and say it. GuardBot is listening for guesses.':'Say it out loud to Lisa.'}</p><div class="drillword">${W.w}</div>
-   ${SAY.d?`<div class="row center">${micHTML('rmic')}</div><div class="heard" id="rheard"></div>`:''}
-   <div class="row lisa"><span class="sub">Lisa:</span><button class="btn ok" id="rok">Sounded it out</button><button class="btn no" id="rno">Guessed it</button><button class="btn" id="rh">Hear it</button></div>`;
-  BOT.watch(SAY.d?'Say it. I am listening for guessing.':'Read it. Lisa is listening for guessing.');
-  $('#rh').onclick=()=>say(W.w);
-  const ok=()=>{adaptRecord(W,true,'read');sfx.good();onOk()};
-  const guess=msg=>{if(!ctx.strike('guess',msg))setTimeout(onGuess,1600)};
-  $('#rok').onclick=ok;$('#rno').onclick=()=>guess('GUESS DETECTED. Back to stretching. Say every chunk, then squish it.');
-  if(SAY.d)bindMic($('#rmic'),W,$('#rheard'),res=>{if(res.kind==='ok'){BOT.good(`I heard "${res.heard}". That's it. Approved.`);setTimeout(ok,700)}else if(res.kind==='guess'||res.kind==='wrong')guess(`GUESS DETECTED. You said "${res.heard}". That is not the word. Back to stretching.`);else BOT.watch("I didn't catch that. Tap the mic and say it again.")})}
+// READING ALOUD is where guessing is caught: saying the wrong word = a guess.
+function readStep(W,host,ctx,{cold=false,prove=false,onOk,onGuess}){
+  host.innerHTML=`<div class="prompt">${cold?'Read this word out loud. No help yet.':'Now read the whole word again.'}</div><p class="sub">${SAY.d?'Tap the mic and say it. GuardBot is listening. Saying the wrong word is a guess.':'Say it out loud to Lisa. Saying the wrong word is a guess.'}</p><div class="drillword">${W.w}</div>
+   ${SAY.d?`<div class="row center">${micHTML('rmic')}</div><div class="heard" id="rheard"></div>`:''}<div class="msg" id="rmsg"></div>
+   <div class="row lisa"><span class="sub">Lisa:</span><button class="btn ok" id="rok">Read it right</button><button class="btn no" id="rno">Guessed it</button>${cold?'':'<button class="btn" id="rh">Hear it</button>'}</div>`;
+  COACH.ask();BOT.watch(cold?'Read it cold. Say the wrong word and I catch the guess.':'Read it again. Chunk it and flip it in your head first.');
+  if($('#rh'))$('#rh').onclick=()=>say(W.w);
+  let done=false;
+  const ok=heard=>{if(done)return;done=true;adaptRecord(W,true,'read');sfx.good();
+    BOT.good(`${heard?`I heard "${heard}". `:''}${cold&&prove?'Read it right first go. Now prove it: chunk it, flip it.':'That is the word. Approved.'}`);
+    $('#rmsg').className='msg good';$('#rmsg').innerHTML=cold&&prove?'Nice read. Now show how: <b>chunk it, flip it.</b>':`Read it right: <b>${W.c.join(' · ')}</b>.`;setTimeout(onOk,1100)};
+  const guess=(heard,meta={})=>{if(done)return;done=true;
+    $('#rmsg').className='msg bad';$('#rmsg').innerHTML=`<b>Guess caught.</b> ${heard?`You said "${esc(heard)}", but that isn't the word. `:''}${cold?'Now chunk it and flip it, then read it again.':hintFor(W,'read',2,meta)}`;
+    if(!ctx.strike('guess',`GUESS DETECTED. ${heard?`You said "${heard}". `:''}You read it without chunking and without flipping the vowel. We caught your guess.`,meta))setTimeout(onGuess,2400)};
+  $('#rok').onclick=()=>ok('');$('#rno').onclick=()=>guess('');
+  if(SAY.d)bindMic($('#rmic'),W,$('#rheard'),res=>{if(res.kind==='ok')ok(res.heard);else if(res.kind==='guess'||res.kind==='wrong')guess(res.heard,speechMeta(res,W));else BOT.watch("I didn't catch that. Tap the mic and say it again.")})}
+// READ IT: quick-fire reading. A caught guess sends you through chunk it + flip it, then read again.
+function readIt(list){runQueue('Read It',list,(W,q)=>{
+  view.innerHTML=`<div class="enter">${head('Read It',q)}<div class="stage">${monitor(W,{locked:true})}<div class="panel">${botHTML()}<div id="sa"></div><div id="after"></div></div></div></div>`;
+  BOT.mount();const sa=$('#sa');const ctx=wordCtx(W,()=>{unlockFeed();sa.insertAdjacentHTML('beforeend',`<div class="msg bad">The word is <b>${W.c.join(' · ')}</b>.</div>`);afterBox(W,'Back of the queue →',q.requeue)});
+  const fin=clean=>{unlockFeed();rec(W).done=true;addXP(clean?8:4);say(W.w);afterBox(W,q.i+1<q.n?'Next word →':'Finish',q.next)};
+  const fix=()=>chunkStep(W,sa,ctx,()=>setTimeout(()=>vowelStep(W,sa,ctx,()=>slStep(W,sa,ctx,()=>readStep(W,sa,ctx,{onOk:()=>fin(false),onGuess:fix}))),800),{pen:false});
+  readStep(W,sa,ctx,{cold:true,onOk:()=>fin(true),onGuess:fix})})}
 
 // ---------- MISSION ----------
-const STEPS=['Vowel','Short/long','Chunk','Stretch','Squish','Read','Spell'];
+const STEPS=['Read it','Chunk it','Vowel','Flip it','Stretch','Squish','Read again','Spell'];
 function mission(list){runQueue('Mission',list,(W,q)=>{
   view.innerHTML=`<div class="enter">${head('Mission',q)}<div class="stage">${monitor(W,{locked:true})}<div class="panel">${botHTML()}<div class="rail" id="rail">${STEPS.map(s=>`<span>${s}</span>`).join('')}</div><div id="sa"></div><div id="after"></div></div></div></div>`;
   BOT.mount();const sa=$('#sa');
   const ctx=wordCtx(W,()=>{if(ctx.reveal)ctx.reveal();else{unlockFeed();sa.insertAdjacentHTML('beforeend',`<div class="msg bad">The word was <b>${W.c.join(' | ')}</b>.</div>`)}afterBox(W,'Back of the queue →',q.requeue)});
   const rail=k=>$('#rail').querySelectorAll('span').forEach((s,j)=>s.className=j<k?'done':j===k?'now':'');
   const go2=k=>{if(ctx.locked)return;rail(k);ctx.reveal=null;
-    [()=>vowelStep(W,sa,ctx,()=>go2(1)),()=>slStep(W,sa,ctx,()=>go2(2)),()=>chunkStep(W,sa,ctx,()=>setTimeout(()=>go2(3),900)),
-     ()=>stretchStep(W,sa,'stretch',()=>go2(4)),()=>stretchStep(W,sa,'squish',()=>go2(5)),()=>readStep(W,sa,ctx,()=>go2(6),()=>go2(3)),()=>spellStep(W,sa,ctx,win)][k]()};
-  function win(){rail(7);ctx.r.done=true;adaptRecord(W,ctx.lives===3,'mission');addXP(10+ctx.lives*5);burst($('#mon'));say(W.w);
+    [()=>readStep(W,sa,ctx,{cold:true,prove:true,onOk:()=>go2(1),onGuess:()=>go2(1)}),
+     ()=>chunkStep(W,sa,ctx,()=>setTimeout(()=>go2(2),900)),()=>vowelStep(W,sa,ctx,()=>go2(3)),()=>slStep(W,sa,ctx,()=>go2(4)),
+     ()=>stretchStep(W,sa,'stretch',()=>go2(5)),()=>stretchStep(W,sa,'squish',()=>go2(6)),
+     ()=>readStep(W,sa,ctx,{onOk:()=>go2(7),onGuess:()=>go2(1)}),()=>spellStep(W,sa,ctx,win)][k]()};
+  function win(){rail(8);ctx.r.done=true;adaptRecord(W,ctx.lives===3,'mission');addXP(10+ctx.lives*5);burst($('#mon'));say(W.w);
     BOT.good(ctx.lives===3?'Perfect mission. Zero strikes. Zero guesses.':`Mission done with ${3-ctx.lives} strike${3-ctx.lives>1?'s':''}.`);
     if(!S.gotIt.includes(W.w)&&ctx.lives===3){S.gotIt.push(W.w);store.set('gotit',S.gotIt)}afterBox(W,q.i+1<q.n?'Next word →':'Finish',q.next)}
   go2(0)})}
@@ -755,7 +825,7 @@ function cards(){let q=pool(10),total=q.length,got=0;newSession('Flashcards');
     </div></div></div>`;
     $('#bk').onclick=()=>{saveReport();route()};const C=chopper($('#w'),W);const r=rec(W);$('#hear').onclick=()=>say(W.w);
     if(SAY.d)bindMic($('#fmic'),W,$('#fheard'),res=>{if(res.kind==='ok'){sfx.good();adaptRecord(W,true,'read');addXP(3)}else if(res.kind!=='none'){r.guesses++;adaptRecord(W,false,'read');BOT_STAMP('GUESS DETECTED');toast(`<b>GuardBot:</b> you said "${esc(res.heard)}". Chunk it first, then say it again.`)}});
-    $('#fl').onclick=()=>{const c=C.check();$('#card').classList.add('flipped');sfx.flip();say(W.w);$('#cmp').className='msg center '+(c.ok?'good':'bad');$('#cmp').textContent=C.cuts.size===0?`You didn't mark any cuts. Chop it before you flip next time.`:c.ok?`Your cuts match exactly.`:`Your cuts were a bit off. Compare them with the chunks above.`;if(c.ok){addXP(5);adaptRecord(W,true,'chunk');setTimeout(()=>burst($('.chunks')),550)}else{r.chunk++;adaptRecord(W,false,'chunk')}};
+    $('#fl').onclick=()=>{const c=chunkValid(W,C.cuts);$('#card').classList.add('flipped');sfx.flip();say(W.w);$('#cmp').className='msg center '+(c.ok?'good':'bad');$('#cmp').textContent=C.cuts.size===0?`You didn't mark any cuts. Chop it before you flip next time.`:c.ok?`Your cuts match exactly.`:`Your cuts were a bit off. Compare them with the chunks above.`;if(c.ok){addXP(5);adaptRecord(W,true,'chunk');setTimeout(()=>burst($('.chunks')),550)}else{r.chunk++;adaptRecord(W,false,'chunk')}};
     $('#ok').onclick=()=>{got++;r.done=true;sfx.good();burst($('#ok'));if(!S.gotIt.includes(W.w)){S.gotIt.push(W.w);store.set('gotit',S.gotIt)}q.shift();setTimeout(render,280)};
     $('#ag').onclick=()=>{sfx.click();r.strikes++;q.push(q.shift());render()}};render()}
 
@@ -774,13 +844,16 @@ function report(target){const R=(SESSION&&Object.keys(SESSION.words).length)?SES
 const ARCADE=[{h:'hoops',pic:'cover_hoops',tag:'Basketball',name:'Hoops',desc:'75 seconds. Answer the word, lock your aim, lock your power. Two in a row moves you to the three-point line.',best:'best_hoops'},
   {h:'rush',pic:'cover_rush',tag:'Road crossing',name:'Rush Hour',desc:'Get the chicken across the city at night. A chunk check every 12 rows.',best:'best_rush'},
   {h:'penalty',pic:'cover_penalty',tag:'Soccer',name:'Penalty Shootout',desc:'Ten penalties against a keeper who gets smarter as you get better.',best:'best_penalty'},
-  {h:'footy',pic:'cover_footy',tag:'Aussie rules',name:'Set Shot',desc:'Ten kicks through the big sticks, with real wind. Goal is 6, behind is 1.',best:'best_footy'}];
+  {h:'footy',pic:'cover_footy',tag:'Aussie rules',name:'Set Shot',desc:'Ten kicks through the big sticks, with real wind. Goal is 6, behind is 1.',best:'best_footy'},
+  {h:'slice',pic:'hero',tag:'Real time · chunking',name:'Chunk Slice',desc:'Words fly up the screen. Swipe through them at the chunk lines before they fall.',best:'best_slice'},
+  {h:'runner',pic:'motion',tag:'Real time · vowels',name:'Vowel Run',desc:'A night road at speed. Steer into the short or long gate for each word.',best:'best_runner'}];
 const arcadeCards=()=>`<div class="arcade-grid">${ARCADE.map(g=>`<a class="acard" href="#${g.h}"><img src="img/${g.pic}.jpg" alt="" onerror="this.remove()"><div class="txt"><span class="eyebrow">${g.tag} · ${diffName(gd(g.h==='hoops'?'hoops':g.h==='rush'?'rush':g.h).d)}</span><h3>${g.name}</h3><p>${g.desc}</p><div class="row"><span class="btn pri">Play</span><span class="best">Best ${store.get(g.best,0)}</span></div></div></a>`).join('')}</div>`;
 function modeTile(go,pic,eyebrow,title,desc,demo,feature){return `<button class="tile ${feature?'feature':''}" data-go="${go}"><div class="timg"><img src="img/${pic}.jpg" alt="" loading="lazy"></div><div class="tbody"><span class="eyebrow">${eyebrow}</span><h3>${title}</h3><p>${desc}</p><div class="demo">${demo}</div><span class="more">${feature?'Start a mission':'Play'} ›</span></div></button>`}
 function segHTML(){return `<div class="seg" role="group" aria-label="Word level">${Object.entries(SETS).map(([k,v])=>`<button data-set="${k}" aria-pressed="${S.set===k}">${v.name}<small>${v.sub}</small></button>`).join('')}</div>`}
 function trainSection(){return `<section class="section"><div class="sechead"><h2>Train.</h2><p>Every game makes you chunk. On Auto, the words get harder as you get better.</p>${segHTML()}</div>
   <div class="tiles">
-   ${modeTile('mission','mission','The full routine',`Mission<span class="badge">GuardBot on</span>`,'Every word, every step: find the vowel, short or long, chunk it, stretch it, squish it, say it, spell it. Three attempts per word. Guess and the alarm goes off.','vowel → short/long → chunk → stretch → squish → say → spell',true)}
+   ${modeTile('mission','mission','The full routine',`Mission<span class="badge">GuardBot on</span>`,'Read it cold. Say the wrong word and GuardBot catches the guess. Then chunk it, flip the vowel, stretch it, squish it, read it again and spell it.','read → chunk it → flip it → stretch → squish → read again → spell',true)}
+   ${modeTile('readIt','information','Reading aloud',`Read It<span class="badge">Catches guesses</span>`,'Quick-fire reading. Say each word out loud. A wrong word is a caught guess, and you chunk it and flip it before you try again.','say it → caught? → chunk it, flip it → say it again')}
    ${modeTile('gym','expression','Warm-up','Vowel Gym','A, e, i, o, u, short and long, then a quick-fire round.','g<span class="v">ō</span> or g<span class="v">ŏ</span>t?')}
    ${modeTile('chop','construction','Chunking','Chunk Chop','Tap between letters to slice the word. Find the shun first.','in<span class="c">|</span>spec<span class="c">|</span><span class="s">tion</span>')}
    ${modeTile('draw','invention','Chunking','Draw It','Grab the pen and draw your own lines through the word.','con <span class="c">/</span> str <span class="c">/</span> uc <span class="c">/</span> <span class="s">tion</span>')}
@@ -795,11 +868,12 @@ function levelCard(){const A=adapt(),lv=levelOf(A.r),next=lv===1?36:lv===2?64:10
   return `<div class="card levelcard"><div class="ring" style="--p:${pct}"><b>${lv}</b></div><div><span class="eyebrow">Your level, learned from ${A.n} answer${A.n===1?'':'s'}</span><h3>Level ${lv} · ${lv===1?'2 syllables':lv===2?'3 syllables':'4+ syllables'}</h3><p class="sub">${lv<3?`${pct}% of the way to Level ${lv+1}. Clean answers push you up. Guesses pull you back.`:'Top level. Big words, lots of chunks.'}</p></div><button class="btn pri" data-go="mission">Keep going</button></div>`}
 function homePage(){
   view.innerHTML=`<div class="enter">
-  <section class="hero"><div class="kicker">-tion and -ssion. Both say "shun".</div><h1>Stop guessing. <span class="g">Chunk it.</span></h1>
-    <p>Find the vowel. Try it short, try it long. Chunk it, stretch it, squish it, say it. GuardBot is listening, and guessing is not allowed.</p>
+  <section class="hero"><div class="kicker">-tion and -ssion. Both say "shun".</div><h1>Don't guess. <span class="g">Chunk it. Flip it.</span></h1>
+    <p>Chunk the word into pieces. Flip the vowel short or long until it lands. Then read it out loud. Say the wrong word and GuardBot catches the guess.</p>
     <div class="row"><button class="btn pri lg" data-go="mission">Start a mission</button><a class="btn lg" href="#arcade">Play the Arcade</a></div></section>
   <div class="heroimg"><img src="img/hero.jpg" alt=""><div class="cap">con <span style="color:#5ac8fa">|</span> str <span style="color:#5ac8fa">|</span> uc <span style="color:#5ac8fa">|</span> <span style="color:#ffb340">tion</span></div></div>
   <section class="section">${levelCard()}</section>
+  <section class="section" style="margin-top:22px">${planCard()}</section>
   ${trainSection()}
   <section class="band"><div class="sechead"><h2>The Arcade.</h2><p>Real stadiums. Real courts. Every shot is earned by reading, and the games get harder as you get better.</p></div>${arcadeCards()}</section>
   <section class="section"><div class="sechead"><h2>Stories.</h2><p>Short reads packed with shun words. Tap a word to chunk it. Say it. Answer three questions.</p></div>
@@ -808,23 +882,24 @@ function homePage(){
   <section class="section"><div class="sechead"><h2>Every word.</h2><p>Tap any word to run a mission on just that one.</p></div>
     <div class="gallery">${WORDS.map(W=>`<button class="gw" data-w="${W.w}"><img src="${img(W.w)}" alt="" loading="lazy"><div><b>${W.w} ${S.gotIt.includes(W.w)?'<span class="chk">✓</span>':''}</b><span>${W.c.join(' | ')}</span></div></button>`).join('')}</div></section>
   <div class="note"><div class="ico">L</div><p><b>Lisa's rule.</b> Get off the guess train. Find the vowel, try it long, try it short: which one lands you there? Then chunk it, chunk it, chunk it. If you hear a guess, hit <b>Caught a guess</b> (or press G).</p></div></div>`;
-  bindTrain(view);view.querySelectorAll('.gw').forEach(b=>b.onclick=()=>{ac();mission([WORDS.find(x=>x.w===b.dataset.w)])})}
+  bindTrain(view);bindPlan(view);view.querySelectorAll('.gw').forEach(b=>b.onclick=()=>{ac();mission([WORDS.find(x=>x.w===b.dataset.w)])})}
 function trainPage(){view.innerHTML=`<div class="enter"><section class="section" style="margin-top:50px">${levelCard()}</section>${trainSection()}</div>`;bindTrain(view)}
 function arcadePage(){view.innerHTML=`<div class="enter"><section class="hero"><div class="kicker">The Arcade</div><h1>Read to <span class="g">play.</span></h1><p>No free shots. Answer the word, then two taps: lock your aim, lock your power. Guess, and GuardBot blocks it.</p></section>${arcadeCards()}</div>`}
 function progressPage(){const A=adapt();const sk=(k,label)=>{const s=A.skills[k]||{ok:0,n:0};const p=s.n?Math.round(s.ok/s.n*100):0;return `<div class="skill"><span>${label}</span><b>${s.n?p+'%':'–'}</b><span>${s.ok} of ${s.n} right</span><div class="lbar"><i style="width:${p}%"></i></div></div>`};
   view.innerHTML=`<div class="enter"><section class="hero"><div class="kicker">Progress</div><h1>Level by <span class="g">level.</span></h1><p>Chunk It learns Raff's level from every answer and picks words to match. Games speed up when he's cruising and ease off when he's stuck.</p></section>
-   ${levelCard()}
+   ${levelCard()}<div style="margin-top:20px">${planCard()}</div>
+   <section class="section" style="margin-top:50px"><div class="sechead" style="margin-bottom:18px"><h2 style="font-size:2rem">Badges.</h2></div>${badgesHTML()}</section>
    <div class="skills">${sk('vowel','Finding the vowel')}${sk('sl','Short or long')}${sk('chunk','Chunking')}${sk('read','Reading aloud')}${sk('spell','Spelling')}${sk('split','Chunk checks')}</div>
    <div class="skills">${['hoops','rush','penalty','footy'].map(k=>`<div class="skill"><span>${{hoops:'Hoops',rush:'Rush Hour',penalty:'Penalty Shootout',footy:'Set Shot'}[k]}</span><b>${diffName(gd(k).d)}</b><span>Current difficulty</span><div class="lbar"><i style="width:${Math.round(gd(k).d*100)}%"></i></div></div>`).join('')}</div>
    <section class="section" id="rep"></section>
    <div class="row center" style="margin-top:30px"><button class="btn" id="reset">Reset all progress</button></div></div>`;
-  report($('#rep'));bindTrain(view);$('#reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to reset everything';b.classList.add('no');return}['adapt','gotit','report','xp','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>store.set(k,k==='gotit'?[]:k==='xp'?0:null));try{['adapt','report','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>localStorage.removeItem('chunkit_'+k))}catch(_){}S.gotIt=[];S.xp=0;saveXP();progressPage();toast('Progress reset.')}}
+  report($('#rep'));bindTrain(view);bindPlan(view);$('#reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to reset everything';b.classList.add('no');return}['adapt','gotit','report','xp','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>store.set(k,k==='gotit'?[]:k==='xp'?0:null));try{['adapt','report','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>localStorage.removeItem('chunkit_'+k))}catch(_){}S.gotIt=[];S.xp=0;saveXP();progressPage();toast('Progress reset.')}}
 
 // ---------- ROUTER ----------
-const DARK=new Set(['arcade','hoops','rush','penalty','footy']);
+const DARK=new Set(['arcade','hoops','rush','penalty','footy','slice','runner']);
 function route(){stopGames();document.querySelectorAll('body > .sheet').forEach(s=>s.remove());BOT.onFlag=null;GUARD.ctx=null;if('speechSynthesis' in window)speechSynthesis.cancel();if(SAY.d&&SAY.d.active())SAY.d.stop();
   const h=location.hash.slice(1);document.body.classList.toggle('dark',DARK.has(h));
-  if(h.startsWith('story-'))storyView(h.slice(6));else({home:homePage,train:trainPage,stories:storiesPage,arcade:arcadePage,hoops,rush,penalty:()=>kick('soccer'),footy:()=>kick('footy'),progress:progressPage}[h]||homePage)();
+  if(h.startsWith('story-'))storyView(h.slice(6));else({home:homePage,train:trainPage,stories:storiesPage,arcade:arcadePage,hoops,rush,penalty:()=>kick('soccer'),footy:()=>kick('footy'),slice,runner,progress:progressPage}[h]||homePage)();
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h.startsWith('story-')&&a.getAttribute('href')==='#stories')));scrollTo({top:0})}
 function home(){saveReport();route()}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
