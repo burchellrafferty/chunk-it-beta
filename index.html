@@ -455,7 +455,8 @@ body.dark .g{background:none;color:var(--hl)}
 .mark img{width:26px;height:26px;object-fit:contain;display:block}
 .logo{gap:10px}
 .logo small{font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--fg2);letter-spacing:0;margin-left:2px}
-@media (max-width:760px){.logo small{display:none}}
+@media (max-width:1240px){.logo small{display:none}}
+.logo{white-space:nowrap}
 .heroimg .cap{font-family:var(--serif)}
 .arena .btn.pri,.ctl .btn.pri,.chal .btn.pri,.ovcard .btn.pri,.acard .btn.pri{background:#f2ec7c;color:#111}
 .steps span.now{background:#f2ec7c;color:#111}
@@ -463,8 +464,44 @@ body.dark .g{background:none;color:var(--hl)}
 .foot .brandline{display:flex;align-items:center;gap:10px}
 .foot .mark{width:24px;height:24px;border-radius:7px}.foot .mark img{width:19px;height:19px}
 .shc{border-radius:6px;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.shc.tion{background:#f2ec7c;color:#161616} .shc.ssion{background:#a9d4ff;color:#0b2a4a} .shc.sion{background:#ffb8d6;color:#4a0b26} .shc.cian{background:#aee8bb;color:#0b3a17}
+.shc.tion{background:#f2ec7c;color:#161616} .shc.ssion{background:#a9d4ff;color:#0b2a4a} .shc.sion{background:#ffb8d6;color:#4a0b26} .shc.cian{background:#aee8bb;color:#0b3a17} .shc.cial{background:#ffd3a8;color:#4a2400} .shc.tial{background:#dccbff;color:#2a0f5a}
 .tw .shc{font-weight:700} .shunkey{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}.shunkey .shc{font-weight:700;padding:3px 10px;border-radius:999px;font-size:.9rem}
+.navhelp{border:0;background:var(--fill);border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:500;margin-left:8px}
+.pchip{display:inline-flex;align-items:center;gap:7px;border:0;background:var(--fill);border-radius:999px;padding:3px 10px 3px 3px;margin-left:6px;font-size:.8rem;font-weight:600}
+.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--onink);font-weight:700;font-size:.8rem}
+@media (max-width:700px){.pn2{display:none}.pchip{padding:3px}}
+.pmenu{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(58px + env(safe-area-inset-top,0px));z-index:62;width:250px;background:var(--card);color:var(--fg);border-radius:18px;padding:14px;box-shadow:var(--shadow2);display:flex;flex-direction:column;gap:2px}
+.pmenu b{font-size:1rem}.pmenu hr{border:0;border-top:1px solid var(--hair);margin:8px 0;width:100%}
+.pmenu a,.pmenu button{all:unset;cursor:pointer;padding:7px 8px;border-radius:10px;font-size:.92rem;color:var(--fg)}.pmenu a:hover,.pmenu button:hover{background:var(--fill)}
+.authgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.auth{display:flex;flex-direction:column;gap:12px}.auth h3{font-family:var(--serif);font-size:1.6rem;margin:0}
+.auth label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+.auth input,.auth select,.helppanel input,.helppanel textarea{font:inherit;font-weight:400;padding:11px 14px;border-radius:12px;border:1px solid var(--hair);background:var(--bg);color:var(--fg)}
+.auth label.chk{flex-direction:row;align-items:flex-start;font-weight:400;font-size:.88rem;color:var(--fg2)}.auth label.chk input{margin-top:3px}
+.auth hr{border:0;border-top:1px solid var(--hair);width:100%;margin:6px 0}
+.plist{display:flex;flex-direction:column;gap:8px}.pbtn{display:flex;align-items:center;gap:10px;border:1px solid var(--hair);background:var(--bg);border-radius:14px;padding:10px;text-align:left}
+.pbtn.on{box-shadow:inset 0 0 0 2px var(--ink)}.pbtn small{display:block;color:var(--fg2);font-size:.78rem}
+.helppanel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:63;width:min(400px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 100px));display:flex;flex-direction:column;gap:10px;background:#fffdf4;color:#161616;border-radius:24px;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.3);--fill:rgba(60,50,8,.06);--fill2:rgba(60,50,8,.12);--hair:rgba(40,34,8,.12);--bg:#faf6e3;--fg:#161616;--fg2:#5c594d;--card:#fffdf4}
+.helppanel label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.88rem;margin-bottom:8px}
+.hphead{display:flex;align-items:center;gap:10px}.hphead .sub{flex:1;font-size:.82rem}.hphead .x{border:0;background:var(--fill);width:30px;height:30px;border-radius:50%}
+.helppanel{overflow-y:auto}.helppanel>*{flex-shrink:0}
+.hplog{flex:1 1 auto;flex-shrink:1;min-height:160px;max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.hpmsg{max-width:86%;padding:9px 13px;border-radius:16px;font-size:.92rem;line-height:1.4}.hpmsg.bot{background:var(--fill)}.hpmsg.me{align-self:flex-end;background:#161616;color:#faf6e3}
+.hpform{display:flex;gap:8px}.hpform input{flex:1}
+.cookie{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:61;width:min(720px,calc(100vw - 32px));display:flex;align-items:center;gap:14px;background:#161616;color:#faf6e3;border-radius:20px;padding:14px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.cookie p{margin:0;font-size:.88rem;line-height:1.4}.cookie a{color:#f2ec7c}.cookie .btn.pri{background:#f2ec7c;color:#111;flex:none}
+.legal{max-width:760px;margin:0 auto;padding-top:40px}.legal h1{font-family:var(--serif);font-size:2.6rem;margin:0}.legal h2{font-family:var(--serif);font-size:1.3rem;margin:26px 0 6px}.legal p{color:var(--fg2);line-height:1.6}
+.draftnote{background:rgba(242,236,124,.5);border-radius:14px;padding:10px 14px;font-size:.88rem;font-weight:600;margin-bottom:20px}
+.mewrap{position:relative;margin:18px 0 8px;padding:34px 0 18px;border-radius:20px;background:#fff;border:1px dashed var(--fill2)}
+.mewrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:3}
+.mesvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.mecirc,.mearc,.mehead{fill:none;stroke:#8e3bd6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.mearc{stroke-dasharray:600;animation:draw .7s ease-out}
+@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mew{display:flex;justify-content:center;gap:.06em;font-size:clamp(3.4rem,15cqi,6rem);font-weight:700;letter-spacing:.02em;user-select:none;-webkit-user-select:none}
+.ml{display:inline-block;padding:0 .04em;border-radius:12px;transition:background .3s,transform .4s var(--spring)}.ml.vw{color:var(--purple)}.ml.long{color:var(--purple)}
+.ml.magic{color:var(--purple);animation:pop .6s var(--spring)}.ml.tap{cursor:pointer}.ml.tap:hover{background:var(--fill)}
+.ml.bossy{background:rgba(255,149,0,.2);color:var(--orange)}.ml.shpair{background:#dccbff}
+.tile.unit .tbody h3{font-family:var(--serif)}
 .tl{font-family:"Acme",var(--sans);font-size:1.08em;letter-spacing:.01em;color:var(--fg)} .rhq{font-weight:700;color:var(--fg)}
 /* BIGGER WORDS everywhere: easy for Raff to read without zooming */
 .prompt{font-size:1.6rem}
@@ -511,9 +548,9 @@ body.dark .g{background:none;color:var(--hl)}
 <div id="alarm"></div>
 <header class="nav"><div class="in">
   <a class="logo" href="#home" id="homeBtn"><span class="mark"><img src="img/brand_mark.png" alt="Transcend Learning"></span>Chunk It<span class="beta">Beta</span><small>Powered by <span class="tl">Transcend Learning</span> and <span class="rhq">Raff HQ</span></small></a>
-  <nav class="links" aria-label="Sections"><a href="#train">Train</a><a href="#stories">Stories</a><a href="#arcade">Arcade</a><a href="#progress">Progress</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#units">Units</a><a href="#train">Train</a><a href="#stories">Stories</a><a href="#arcade">Arcade</a><a href="#progress">Progress</a></nav>
   <span class="navstat">Level <b id="navLv">1</b> · XP <b id="xp">0</b></span>
-  <button class="navcta" id="navGo">Start</button>
+  <button class="navhelp" id="helpBtn">Help</button><span id="pslot"></span><button class="navcta" id="navGo">Start</button>
 </div></header>
 <main id="view"></main>
 <button class="wbfab" id="wbfab" hidden aria-label="Open the chunk and flip toolkit for this word">✎ Chunk it · Flip it</button>
@@ -525,6 +562,9 @@ body.dark .g{background:none;color:var(--hl)}
 <script src="coach.js"></script>
 <script src="slice.js"></script>
 <script src="runner.js"></script>
+<script src="account.js"></script>
+<script src="units.js"></script>
+<script src="help.js"></script>
 <script>
 // ---------- WORDS ----------
 // c = chunks (Lisa's style), p = how each chunk is said when stretching, v = key vowel index (right before "shun"), s = short/long
@@ -562,13 +602,15 @@ const cutsOf=W=>{let p=0,out=[];W.c.slice(0,-1).forEach(ch=>{p+=ch.length;out.pu
 const markV=(W,c,start)=>[...c].map((x,j)=>start+j===W.v?`<span class="v">${x}</span>`:x).join('');
 const chunkStarts=W=>{let s=0;return W.c.map(c=>{const r=s;s+=c.length;return r})};
 // SHUN COLOUR CODE for every reading: tion = yellow, ssion = blue, sion = pink, cian = green
-const SHUN_RE=/\b([A-Za-z]*?)(tion|ssion|sion|cian)(s?)\b/gi;
+const SHUN_RE=/\b([A-Za-z]*?)(tion|ssion|sion|cian|cial|tial)(s?)\b/gi;
 function shunHL(s){return String(s).replace(SHUN_RE,(m,base,end,pl)=>`${base}<span class="shc ${end.toLowerCase()}">${end}</span>${pl}`)}
 const SHUN_KEY='<div class="shunkey"><span class="shc tion">tion</span><span class="shc ssion">ssion</span><span class="shc sion">sion</span><span class="shc cian">cian</span><span class="sub">All say "shun"</span></div>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- STATE ----------
-const store={get(k,d){try{const v=localStorage.getItem('chunkit_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('chunkit_'+k,JSON.stringify(v))}catch(e){}}};
+// each account keeps its own progress under its own prefix
+const PREFIX=(()=>{try{const c=localStorage.getItem('chunkit_current');return c?'chunkit_p_'+c+'_':'chunkit_'}catch(e){return 'chunkit_'}})();
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}};
 let S={xp:store.get('xp',0),streak:0,set:store.get('set2','auto'),muted:store.get('muted',false),gotIt:store.get('gotit',[])};if(!SETS[S.set])S.set='auto';
 const $=s=>document.querySelector(s),view=$('#view');
 function saveXP(){store.set('xp',S.xp);$('#xp').textContent=S.xp;$('#navLv').textContent=levelOf(adapt().r)}
@@ -962,6 +1004,7 @@ function homePage(){
   <div class="heroimg"><img src="img/hero.jpg" alt=""><div class="cap">con <span style="color:#5ac8fa">|</span> str <span style="color:#5ac8fa">|</span> uc <span style="color:#5ac8fa">|</span> <span style="color:#ffb340">tion</span></div></div>
   <section class="section">${levelCard()}</section>
   <section class="section" style="margin-top:22px">${planCard()}</section>
+  ${unitsSection()}
   ${trainSection()}
   <section class="band"><div class="sechead"><h2>The Arcade.</h2><p>Real stadiums. Real courts. Every shot is earned by reading, and the games get harder as you get better.</p></div>${arcadeCards()}</section>
   <section class="section"><div class="sechead"><h2>Stories.</h2><p>Short reads packed with shun words. Tap a word to chunk it. Say it. Answer three questions.</p></div>
@@ -970,7 +1013,7 @@ function homePage(){
   <section class="section"><div class="sechead"><h2>Every word.</h2><p>Tap any word to run a mission on just that one.</p></div>
     <div class="gallery">${WORDS.map(W=>`<button class="gw" data-w="${W.w}"><img src="${img(W.w)}" alt="" loading="lazy"><div><b>${shunHL(W.w)} ${S.gotIt.includes(W.w)?'<span class="chk">✓</span>':''}</b><span>${W.c.join(' | ')}</span></div></button>`).join('')}</div></section>
   <div class="note"><div class="ico">L</div><p><b>Lisa's rule.</b> Get off the guess train. Find the vowel, try it long, try it short: which one lands you there? Then chunk it, chunk it, chunk it. If you hear a guess, hit <b>Caught a guess</b> (or press G).</p></div></div>`;
-  bindTrain(view);bindPlan(view);view.querySelectorAll('.gw').forEach(b=>b.onclick=()=>{ac();mission([WORDS.find(x=>x.w===b.dataset.w)])})}
+  bindTrain(view);bindPlan(view);bindUnits(view);view.querySelectorAll('.gw').forEach(b=>b.onclick=()=>{ac();mission([WORDS.find(x=>x.w===b.dataset.w)])})}
 function trainPage(){view.innerHTML=`<div class="enter"><section class="section" style="margin-top:50px">${levelCard()}</section>${trainSection()}</div>`;bindTrain(view)}
 function arcadePage(){view.innerHTML=`<div class="enter"><section class="hero"><div class="kicker">The Arcade</div><h1>Read to <span class="g">play.</span></h1><p>No free shots. Answer the word, then two taps: lock your aim, lock your power. Guess, and GuardBot blocks it.</p></section>${arcadeCards()}</div>`}
 function progressPage(){const A=adapt();const sk=(k,label)=>{const s=A.skills[k]||{ok:0,n:0};const p=s.n?Math.round(s.ok/s.n*100):0;return `<div class="skill"><span>${label}</span><b>${s.n?p+'%':'–'}</b><span>${s.ok} of ${s.n} right</span><div class="lbar"><i style="width:${p}%"></i></div></div>`};
@@ -981,7 +1024,7 @@ function progressPage(){const A=adapt();const sk=(k,label)=>{const s=A.skills[k]
    <div class="skills">${['hoops','rush','penalty','footy'].map(k=>`<div class="skill"><span>${{hoops:'Hoops',rush:'Rush Hour',penalty:'Penalty Shootout',footy:'Set Shot'}[k]}</span><b>${diffName(gd(k).d)}</b><span>Current difficulty</span><div class="lbar"><i style="width:${Math.round(gd(k).d*100)}%"></i></div></div>`).join('')}</div>
    <section class="section" id="rep"></section>
    <div class="row center" style="margin-top:30px"><button class="btn" id="reset">Reset all progress</button></div></div>`;
-  report($('#rep'));bindTrain(view);bindPlan(view);$('#reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to reset everything';b.classList.add('no');return}['adapt','gotit','report','xp','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>store.set(k,k==='gotit'?[]:k==='xp'?0:null));try{['adapt','report','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>localStorage.removeItem('chunkit_'+k))}catch(_){}S.gotIt=[];S.xp=0;saveXP();progressPage();toast('Progress reset.')}}
+  report($('#rep'));bindTrain(view);bindPlan(view);$('#reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to reset everything';b.classList.add('no');return}['adapt','gotit','report','xp','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>store.set(k,k==='gotit'?[]:k==='xp'?0:null));try{['adapt','report','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>localStorage.removeItem(PREFIX+k))}catch(_){}S.gotIt=[];S.xp=0;saveXP();progressPage();toast('Progress reset.')}}
 
 // ---------- CHUNK-AND-FLIP TOOLKIT: available in every game for the current word ----------
 let CUR_W=null;
@@ -1020,14 +1063,19 @@ function timesUp(){const a=$('#arena');stopGames();hsfx.buzzer();if(!a)return;a.
 // ---------- ROUTER ----------
 const DARK=new Set(['arcade','hoops','rush','penalty','footy','slice','runner']);
 function route(){stopGames();stopGameClock();document.querySelectorAll('.wb').forEach(x=>x.remove());window.WB_OPEN=false;setCurWord(null);document.querySelectorAll('body > .sheet').forEach(s=>s.remove());BOT.onFlag=null;GUARD.ctx=null;if('speechSynthesis' in window)speechSynthesis.cancel();if(SAY.d&&SAY.d.active())SAY.d.stop();
-  const h=location.hash.slice(1);document.body.classList.toggle('dark',DARK.has(h));
-  if(h.startsWith('story-'))storyView(h.slice(6));else({home:homePage,train:trainPage,stories:storiesPage,arcade:arcadePage,hoops,rush,penalty:()=>kick('soccer'),footy:()=>kick('footy'),slice,runner,progress:progressPage}[h]||homePage)();
+  const h=location.hash.slice(1);document.body.classList.toggle('dark',DARK.has(h));document.querySelectorAll('#pmenu').forEach(x=>x.remove());
+  if(h==='terms'||h==='privacy'){legalPage(h);scrollTo({top:0});return}
+  if(!ACCOUNT.current()||h==='login'){welcomePage();scrollTo({top:0});return}
+  if(h==='placement'){placementPage();scrollTo({top:0});return}
+  if(h.startsWith('story-'))storyView(h.slice(6));else({home:homePage,train:trainPage,stories:storiesPage,arcade:arcadePage,hoops,rush,penalty:()=>kick('soccer'),footy:()=>kick('footy'),slice,runner,units:unitsPage,progress:progressPage}[h]||homePage)();
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h.startsWith('story-')&&a.getAttribute('href')==='#stories')));scrollTo({top:0})}
 function home(){saveReport();route()}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 $('#navGo').onclick=()=>{ac();go('train');setTimeout(()=>mission(),50)};
 const mb=$('#muteBtn');const setMute=()=>{mb.textContent=S.muted?'Sound off':'Sound on'};setMute();mb.onclick=()=>{S.muted=!S.muted;store.set('muted',S.muted);setMute();if(S.muted&&'speechSynthesis' in window)speechSynthesis.cancel()};
-addEventListener('hashchange',route);saveXP();route();
+addEventListener('hashchange',route);saveXP();
+$('#pslot').innerHTML=profileChip();bindProfileChip();$('#helpBtn').onclick=()=>openHelp();cookieNotice();
+if(ACCOUNT.current()&&!ACCOUNT.profile())ACCOUNT.logout();else route();
 </script>
 </body>
 </html>
