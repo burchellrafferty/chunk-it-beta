@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Chunk It (beta): a -tion and -ssion reading trainer with games.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%221%22 y=%221%22 width=%2222%22 height=%2222%22 rx=%227%22 fill=%22%230071e3%22/%3E%3Cpath d=%22M13.6 5 10.4 19%22 stroke=%22white%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Chunk It</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: Apple product-page language. Light #f5f5f7 site with white rounded tiles, centred two-line headlines, pill buttons, frosted nav.
+   The Arcade and every game switch the whole page to black (like Apple Arcade). Deliberate single light look + dark game mode. */
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --fg:#1d1d1f; --fg2:#6e6e73; --fg3:#86868b; --hair:rgba(0,0,0,.1); --fill:rgba(0,0,0,.05); --fill2:rgba(0,0,0,.09);
+  --blue:#0071e3; --link:#0066cc; --purple:#8e3bd6; --orange:#c85a00; --green:#1d8f47; --red:#d70015; --yellow:#9a6700;
+  --cut:var(--blue); --vowel:var(--purple); --shun:var(--orange);
+  --navbg:rgba(251,251,253,.8); --shadow:0 2px 14px rgba(0,0,0,.05); --shadow2:0 18px 50px rgba(0,0,0,.12);
+  --grad:linear-gradient(90deg,#0071e3 0%,#6f42f5 55%,#c13bd4 100%);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
+  --spring:cubic-bezier(.32,1.2,.42,1);
+  color-scheme:light;
+}
+body.dark{--bg:#000;--card:#1c1c1e;--fg:#f5f5f7;--fg2:#a1a1a6;--fg3:#6e6e73;--hair:rgba(255,255,255,.14);--fill:rgba(255,255,255,.09);--fill2:rgba(255,255,255,.16);
+  --blue:#0a84ff;--link:#2997ff;--purple:#c77dff;--orange:#ff9f0a;--green:#30d158;--red:#ff453a;--yellow:#ffd60a;--navbg:rgba(22,22,23,.8);--shadow:none;--shadow2:0 24px 60px rgba(0,0,0,.6);
+  --grad:linear-gradient(90deg,#2997ff 0%,#a974ff 55%,#ff6bd6 100%);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navbg)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;letter-spacing:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(0,113,227,.6);outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--link)}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow{display:block;font-size:.8rem;font-weight:600;color:var(--fg2);letter-spacing:-.01em}
+.c{color:var(--cut)} .v{color:var(--vowel)} .s{color:var(--shun)}
+.sub{color:var(--fg2);margin:0}
+.center{text-align:center}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navbg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+.nav .in{max-width:1024px;margin:0 auto;height:52px;display:flex;align-items:center;gap:8px;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.logo{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font-weight:600;font-size:1.3rem;letter-spacing:-.02em;color:var(--fg);text-decoration:none}
+.beta{font-size:.62rem;font-weight:600;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:1px 7px;margin-left:2px;letter-spacing:0}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{color:var(--fg);opacity:.8;text-decoration:none;font-size:.8rem;padding:6px 10px;border-radius:999px;transition:opacity .2s,background .2s}
+.links a:hover{opacity:1} .links a.on{opacity:1;background:var(--fill)}
+.navcta{margin-left:6px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:5px 14px;font-size:.8rem;font-weight:500}
+.navstat{font-size:.75rem;color:var(--fg2);margin-left:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.navstat b{color:var(--fg)}
+@media (max-width:700px){.navstat,.navcta{display:none}.links a{padding:6px 7px}.logo{font-size:1.1rem}}
+main{position:relative;z-index:1;max-width:1024px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px));padding-block:0 80px}
+.enter{animation:enter .7s var(--spring) backwards}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* HERO */
+.hero{text-align:center;padding-block:72px 40px}
+.kicker{color:var(--orange);font-weight:600;font-size:1.05rem;margin-bottom:6px}
+.hero h1{font-size:clamp(2.8rem,7.2vw,5rem);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:0 auto 18px;max-width:14ch;text-wrap:balance}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--fg2);font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.4;max-width:34em;margin:0 auto}
+.hero .row{justify-content:center;margin-top:28px}
+.heroimg{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/9;max-width:100%;margin:8px 0 0;box-shadow:var(--shadow2)}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.heroimg .cap{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);color:#fff;font-weight:700;font-size:clamp(1.4rem,3.4vw,2.4rem);letter-spacing:-.02em}
+@media (max-width:600px){.heroimg{aspect-ratio:4/3}}
+
+/* SECTIONS + TILES */
+.section{margin-top:90px}
+.sechead{text-align:center;margin-bottom:34px}
+.sechead h2{font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:-.03em;font-weight:700;margin:0 0 10px;line-height:1.08}
+.sechead p{margin:0 auto;color:var(--fg2);font-size:1.15rem;max-width:36em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.tile{display:flex;flex-direction:column;text-align:left;background:var(--card);border:0;border-radius:28px;overflow:hidden;padding:0;box-shadow:var(--shadow);color:var(--fg);text-decoration:none;transition:transform .5s var(--spring),box-shadow .4s}
+.tile:hover{transform:translateY(-4px) scale(1.01);box-shadow:var(--shadow2)}
+.tile .timg{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111}
+.tile .timg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .timg img{transform:scale(1.05)}
+.tile .tbody{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tile h3{margin:0;font-size:1.45rem;letter-spacing:-.025em;line-height:1.15}
+.tile p{margin:0;color:var(--fg2);font-size:.95rem;line-height:1.42}
+.tile .demo{font-weight:600;font-size:.98rem;margin-top:6px}
+.tile.feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}
+.tile.feature .timg{aspect-ratio:auto;min-height:300px}
+.tile.feature .tbody{justify-content:center;padding:34px}
+.tile.feature h3{font-size:2.1rem}
+@media (max-width:700px){.tile.feature{grid-template-columns:1fr}.tile.feature .timg{min-height:200px}}
+.more{color:var(--link);font-weight:500;margin-top:auto;padding-top:8px}
+.tag{position:absolute;left:12px;top:12px;background:var(--blue);color:#fff;font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.badge{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px;font-size:.7rem;font-weight:600;margin-left:8px;vertical-align:middle;letter-spacing:0}
+.card{background:var(--card);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+.seg{display:inline-flex;background:var(--fill);border-radius:12px;padding:3px;gap:2px;max-width:100%;overflow-x:auto;margin-top:18px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:7px 16px;font-size:.88rem;font-weight:500;color:var(--fg2);white-space:nowrap;transition:background .25s,color .25s}
+.seg button small{display:block;font-size:.66rem;color:var(--fg3);font-weight:400}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.levelcard{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center}
+@media (max-width:700px){.levelcard{grid-template-columns:1fr;text-align:center}}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--fill2) 0);display:grid;place-items:center;margin:0 auto}
+.ring b{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--card);font-size:2.2rem;letter-spacing:-.03em}
+.levelcard h3{margin:0 0 6px;font-size:1.6rem;letter-spacing:-.025em}
+
+/* DARK BAND (Arcade on light pages) */
+.band{margin-top:90px;margin-inline:calc(50% - 50vw);background:#000;color:#f5f5f7;padding:90px max(22px,calc(50vw - 512px));}
+.band .sechead p{color:#a1a1a6}
+.arcade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.acard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:400px;border-radius:28px;overflow:hidden;background:#111;color:#f5f5f7;text-decoration:none;transition:transform .5s var(--spring)}
+.acard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.acard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.9) 88%)}
+.acard:hover{transform:translateY(-4px)} .acard:hover img{transform:scale(1.06)}
+.acard .txt{position:relative;z-index:1;padding:22px}
+.acard .eyebrow{color:#a1a1a6}
+.acard h3{font-size:1.7rem;letter-spacing:-.03em;margin:4px 0 6px}
+.acard p{margin:0;color:#c7c7cc;font-size:.92rem;line-height:1.4}
+.acard .row{margin-top:14px}
+.acard .best{color:#a1a1a6;font-size:.8rem}
+
+/* WORD GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gw{background:var(--card);border:0;border-radius:20px;overflow:hidden;padding:0;text-align:left;box-shadow:var(--shadow);transition:transform .4s var(--spring)}
+.gw:hover{transform:translateY(-3px)}
+.gw img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.gw div{padding:10px 12px 12px}
+.gw b{display:block;font-size:1rem;letter-spacing:-.01em}
+.gw span{font-size:.78rem;color:var(--fg2)}
+.gw .chk{color:var(--green);font-weight:700}
+
+/* BUTTONS */
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.center{justify-content:center}
+.btn{border:0;border-radius:999px;padding:11px 22px;font-weight:500;font-size:.98rem;background:var(--fill);color:var(--fg);transition:transform .3s var(--spring),background .2s,opacity .2s;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--fill2)}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ok{background:var(--green);color:#fff}
+.btn.no{background:var(--red);color:#fff}
+.btn.lg{padding:14px 28px;font-size:1.05rem}
+.btn.link{background:none;color:var(--link);padding:11px 6px}
+.btn.right{background:var(--green)!important;color:#fff!important}
+.btn.wrong{background:var(--red)!important;color:#fff!important}
+.btn[disabled]{opacity:.35;pointer-events:none}
+
+/* TRAINING SHELL */
+.gamehead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:34px;margin-bottom:18px}
+.back{background:none;border:0;color:var(--link);padding:0;font-size:1rem;text-decoration:none}
+.gamehead h2{margin:0;font-size:1.6rem;letter-spacing:-.03em}
+.gamehead .count{margin-left:auto;color:var(--fg2);font-size:.88rem}
+.bar{height:4px;border-radius:99px;background:var(--fill2);overflow:hidden;margin-bottom:24px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .6s var(--spring)}
+.stage{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:22px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1/1;background:#111;box-shadow:var(--shadow2);position:sticky;top:76px}
+@media (max-width:860px){.photo{position:relative;top:0;aspect-ratio:auto;height:clamp(150px,30vw,230px)}}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.photo.locked img{filter:blur(18px) saturate(.7);transform:scale(1.15)}
+.photo .pchip{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:.78rem;font-weight:500;padding:5px 11px;border-radius:999px}
+.photo .lockmsg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;font-size:1rem;text-shadow:0 2px 12px rgba(0,0,0,.5);transition:opacity .5s}
+.photo:not(.locked) .lockmsg{opacity:0}
+.panel{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow);min-width:0;container-type:inline-size}
+.prompt{font-size:1.4rem;font-weight:600;letter-spacing:-.025em;margin:4px 0 6px;line-height:1.25}
+.msg{min-height:2.9em;margin-top:14px;font-size:1rem;line-height:1.4;color:var(--fg2)}
+.msg.good{color:var(--green)} .msg.bad{color:var(--red)}
+.msg b{color:var(--fg)}
+.tip{margin-top:14px;font-size:.93rem;color:var(--fg2);background:var(--fill);border-radius:16px;padding:14px 16px}
+.tip b{color:var(--orange)}
+.drillword{font-size:clamp(2.6rem,14cqi,4.6rem);font-weight:700;letter-spacing:-.035em;text-align:center;margin:16px 0 10px}
+
+/* GUARDBOT */
+.bot{display:flex;align-items:center;gap:12px;background:var(--fill);border-radius:18px;padding:10px 12px;margin-bottom:20px;transition:background .3s,box-shadow .3s}
+.bot svg{flex:none;width:44px;height:44px;overflow:visible}
+.bot .head{fill:#1d1d1f} .bot .lens{fill:#000;stroke:#48484a;stroke-width:2}
+.bot .iris{fill:#0a84ff;animation:scan 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center} .bot .ant{fill:#0a84ff}
+@keyframes scan{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.botmsg{flex:1;min-width:0}
+.botlbl{font-size:.72rem;font-weight:600;color:var(--fg3);text-transform:uppercase;letter-spacing:.04em}
+.bottxt{font-size:.93rem;line-height:1.35;margin-top:1px}
+.lives{display:flex;gap:5px;flex:none}
+.lives i{width:10px;height:10px;border-radius:50%;background:var(--green);transition:background .3s}
+.lives i.off{background:var(--fill2)}
+.flag{flex:none;background:transparent;border:1px solid var(--red);color:var(--red);border-radius:999px;padding:5px 10px;font-size:.72rem;font-weight:600}
+.bot.happy{background:rgba(48,209,88,.12)} .bot.happy .iris,.bot.happy .ant{fill:#30d158;animation:none}
+.bot.warn{background:rgba(255,204,0,.16)} .bot.warn .iris,.bot.warn .ant{fill:#ffcc00;animation:none}
+.bot.alarm{background:rgba(255,59,48,.14);box-shadow:inset 0 0 0 2px var(--red)} .bot.alarm .iris{fill:#ff3b30;animation:pulse .35s infinite alternate} .bot.alarm .ant{fill:#ff3b30;animation:blink .3s infinite} .bot.alarm .botlbl{color:var(--red)}
+@keyframes pulse{from{transform:scale(.8)}to{transform:scale(1.25)}}
+@keyframes blink{50%{opacity:.25}}
+#alarm{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;box-shadow:inset 0 0 160px 40px rgba(255,40,40,.7)}
+#alarm.on{animation:alarm 1.4s ease-out}
+@keyframes alarm{0%,30%,60%{opacity:1}15%,45%{opacity:.25}100%{opacity:0}}
+.stamp{position:fixed;left:50%;top:42%;z-index:41;pointer-events:none;transform:translate(-50%,-50%) rotate(-6deg);font-weight:700;font-size:clamp(1.8rem,7vw,4rem);letter-spacing:-.02em;color:#fff;background:#ff3b30;padding:10px 26px;border-radius:18px;box-shadow:0 20px 60px rgba(255,59,48,.5);animation:stamp 1.6s var(--spring) forwards;white-space:nowrap}
+@keyframes stamp{0%{transform:translate(-50%,-50%) rotate(-6deg) scale(2);opacity:0}15%{transform:translate(-50%,-50%) rotate(-6deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+.cooldown{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cooldown div{background:var(--card);color:var(--fg);border-radius:28px;padding:30px 34px;text-align:center;max-width:min(90vw,420px);box-shadow:var(--shadow2)}
+.cooldown b{display:block;font-size:3.2rem;letter-spacing:-.03em;color:var(--red)}
+
+/* MIC */
+.mic{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 24px 13px 16px;background:var(--blue);color:#fff;font-weight:600;font-size:1.02rem;position:relative}
+.mic svg{width:22px;height:22px}
+.mic.on{background:var(--red)}
+.mic.on::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid var(--red);animation:ring 1.2s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.95)}to{opacity:0;transform:scale(1.15)}}
+.heard{min-height:1.6em;text-align:center;margin-top:10px;color:var(--fg2);font-size:.98rem}
+.heard b{color:var(--fg)} .heard.ok b{color:var(--green)} .heard.bad b{color:var(--red)}
+.lisa{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);justify-content:center}
+
+/* STEP RAIL */
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:18px}
+.rail span{font-size:.62rem;font-weight:600;color:var(--fg3);text-align:center;padding-top:8px;border-top:3px solid var(--fill2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .3s,border-color .3s}
+.rail span.done{border-color:var(--green);color:var(--fg2)} .rail span.now{border-color:var(--blue);color:var(--fg)}
+
+/* LETTER TILES + CUTS */
+.word{--t:clamp(17px,calc((100cqi - 4px) / (var(--n,8) * 1.34)),54px);display:flex;justify-content:center;flex-wrap:nowrap;margin:20px 0 22px;user-select:none;-webkit-user-select:none}
+.tile-l,.word .tile{flex:none;width:var(--t);height:calc(var(--t) * 1.36);display:grid;place-items:center;font-weight:600;font-size:calc(var(--t) * .7);background:var(--card);border:1px solid var(--hair);border-radius:calc(var(--t) * .24);box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .45s var(--spring),background .35s,color .35s,box-shadow .35s;padding:0;overflow:visible}
+.word .tile:hover{transform:none;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.word .tile.vw{color:var(--vowel)}
+.word .tile.sh{color:var(--shun);background:rgba(255,149,0,.1)}
+.word .tile.k0{background:rgba(0,113,227,.1)} .word .tile.k1{background:var(--card)}
+.word .tile.sh.k0,.word .tile.sh.k1{background:rgba(255,149,0,.12)}
+.word .tile.tap{cursor:pointer}
+.word .tile.pick{color:#fff;background:var(--purple);transform:translateY(-6px) scale(1.06);box-shadow:0 8px 24px rgba(142,59,214,.4)}
+.gap{flex:none;width:calc(var(--t) * .3);position:relative;background:none;border:0;padding:0;transition:width .45s var(--spring)}
+.gap::before{content:"";position:absolute;left:50%;top:22%;bottom:22%;width:2px;transform:translateX(-50%);background:var(--fill2);border-radius:2px}
+.gap::after{content:"";position:absolute;top:-10px;bottom:-10px;left:calc(var(--t) * -.32);right:calc(var(--t) * -.32);z-index:2}
+.gap:hover::before{background:rgba(0,113,227,.5)}
+.gap.cut::before{top:-8px;bottom:-8px;width:3px;background:var(--cut);box-shadow:0 0 10px rgba(0,113,227,.6);animation:slash .3s var(--spring)}
+.gap.cut.ok::before{background:var(--green);box-shadow:0 0 10px rgba(29,143,71,.5)}
+.gap.cut.wrong::before{background:var(--red)}
+.gap.ghost::before{top:-8px;bottom:-8px;width:0;background:none;border-left:3px dashed var(--green)}
+.gap.split{width:calc(var(--t) * .6)}
+.gap.static,.word.nogaps .gap{pointer-events:none}
+@keyframes slash{from{transform:translateX(-50%) scaleY(0);opacity:0}to{transform:translateX(-50%) scaleY(1);opacity:1}}
+@keyframes shakeX{0%,100%{translate:0}20%{translate:-7px}40%{translate:7px}60%{translate:-4px}80%{translate:4px}}
+.shake{animation:shakeX .42s}
+.pop{animation:pop .5s var(--spring)}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.drawwrap{position:relative;padding:14px 0;border-radius:18px;background:var(--fill);border:1px dashed var(--fill2)}
+.drawwrap .word{margin:8px 0}
+.drawwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:3}
+.penhint{position:absolute;right:12px;top:8px;z-index:2;color:var(--fg3);font-size:.75rem;font-weight:600}
+
+/* FLIP CARD */
+.flipzone{perspective:1100px;margin:6px auto 16px;width:min(100%,360px)}
+.flipcard{position:relative;height:160px;transform-style:preserve-3d;transition:transform .8s var(--spring)}
+.flipcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:grid;place-items:center;text-align:center;padding:14px}
+.face.front{background:var(--fill)}
+.face.back{transform:rotateY(180deg);background:rgba(142,59,214,.1)}
+.big{font-weight:700;font-size:4rem;line-height:1;letter-spacing:-.03em}
+.big.v{color:var(--vowel)}
+.sound{font-size:2rem;font-weight:700}
+.facelabel{color:var(--fg3);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+
+/* STRETCH */
+.sq{--g:0px;display:flex;justify-content:center;align-items:center;gap:var(--g);margin:26px 0 18px;min-height:84px;flex-wrap:nowrap}
+.sq .ck{font-weight:700;font-size:clamp(1.5rem,9cqi,3rem);padding:6px calc(var(--g) * .3);border-radius:14px;transition:background .3s,transform .35s var(--spring),box-shadow .3s}
+.sq.stretched .ck{background:rgba(0,113,227,.1)} .sq.stretched .ck.s{background:rgba(255,149,0,.12)}
+.sq .ck.s{color:var(--shun)}
+.sq .ck.on{transform:translateY(-8px) scale(1.12);background:rgba(0,113,227,.2);box-shadow:0 10px 30px rgba(0,113,227,.25)}
+.slider{width:100%;accent-color:var(--blue)}
+.sliderlbl{display:flex;justify-content:space-between;color:var(--fg3);font-size:.75rem;font-weight:600}
+
+/* VOWEL GYM, SPELL, FLASHCARDS */
+.vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (max-width:620px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vcard{background:var(--fill);border-radius:20px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vcard .big{font-size:2.8rem;color:var(--vowel)}
+.vcard .btn{padding:8px 10px;font-size:.82rem;width:100%;background:var(--card)}
+.vcard small{color:var(--fg3);font-size:.75rem}
+.spellin{width:100%;font:inherit;font-size:clamp(1.6rem,7cqi,2.4rem);font-weight:600;letter-spacing:.03em;text-align:center;background:var(--fill);border:1px solid var(--hair);border-radius:18px;color:var(--fg);padding:14px;margin:14px 0 8px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.bank .btn{font-size:1.2rem;padding:10px 18px}
+.built{display:flex;justify-content:center;gap:6px;min-height:58px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:1.8rem}
+.built span{padding:4px 12px;border-radius:12px;background:rgba(0,113,227,.1);animation:pop .4s var(--spring)}
+.built span.s{color:var(--shun);background:rgba(255,149,0,.12)}
+.built .slot{background:none;border:1px dashed var(--fg3);color:var(--fg3);min-width:56px;text-align:center;animation:none}
+.cmp{display:flex;justify-content:center;gap:3px;font-weight:700;font-size:1.5rem;flex-wrap:wrap}
+.cmp span{min-width:1ch;text-align:center;border-bottom:3px solid}
+.cmp .y{color:var(--green);border-color:var(--green)} .cmp .n{color:var(--red);border-color:var(--red)}
+.deck{perspective:1600px;width:min(100%,560px);margin:0 auto}
+.card3d{position:relative;transform-style:preserve-3d;transition:transform .85s var(--spring);min-height:640px}
+.card3d.flipped{transform:rotateY(180deg)}
+.card3d .face{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:18px;gap:8px;background:var(--card);box-shadow:var(--shadow2);container-type:inline-size}
+.card3d .face.back{background:var(--card)}
+.card3d .photo{aspect-ratio:16/10;border-radius:18px;box-shadow:none;position:relative;top:0;height:auto}
+.chunks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.chunk{font-weight:700;font-size:clamp(1.4rem,7cqi,2.3rem);padding:6px 14px;border-radius:14px;background:rgba(0,113,227,.1);animation:pop .5s var(--spring) backwards;transition:transform .3s var(--spring),background .3s}
+.chunk.s{color:var(--shun);background:rgba(255,149,0,.12)}
+.chunk.on{transform:translateY(-6px) scale(1.1);background:rgba(0,113,227,.22)}
+.chunks.big .chunk{font-size:2.2rem}
+
+/* STORIES */
+.story-view{max-width:760px;margin:0 auto}
+.story-photo{border-radius:28px;overflow:hidden;aspect-ratio:21/9;box-shadow:var(--shadow2);margin-bottom:22px}
+.story-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.story-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.hunt{color:var(--fg2);font-size:.95rem} .hunt b{color:var(--fg)}
+.story-text{font-size:clamp(1.2rem,2.4vw,1.45rem);line-height:1.75;letter-spacing:-.012em}
+.sen{border-radius:6px;transition:background .3s}
+.sen.now{background:rgba(0,113,227,.12)}
+.tw{border:0;background:none;padding:0 1px;font:inherit;color:var(--fg);font-weight:600;border-bottom:2px solid var(--blue);border-radius:0;cursor:pointer;letter-spacing:inherit}
+.tw:hover{background:rgba(0,113,227,.08)} .tw.got{border-bottom-color:var(--green);color:var(--green)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.sheet.in{animation:sheetIn .45s var(--spring)} .sheet.out{animation:sheetOut .25s ease forwards}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}} @keyframes sheetOut{to{transform:translateY(100%)}}
+.sheet-card{position:relative;width:min(560px,100%);background:var(--card);border-radius:28px;padding:24px;box-shadow:0 -10px 60px rgba(0,0,0,.2);container-type:inline-size}
+.sheet-card .x{position:absolute;right:14px;top:14px;border:0;background:var(--fill);width:30px;height:30px;border-radius:50%}
+.quiz{margin-top:40px}
+.quiz h3{font-size:1.6rem;margin:4px 0 14px;letter-spacing:-.025em}
+.q{margin-bottom:18px} .qq{font-weight:600;margin:0 0 8px}
+.qo{display:flex;flex-direction:column;gap:8px} .qo .btn{text-align:left;border-radius:14px}
+.qdone{margin-top:10px;font-size:1.05rem}
+
+/* ARENA (games) */
+.arena{position:relative;height:clamp(460px,76vh,780px);border-radius:28px;overflow:hidden;background:#000;box-shadow:var(--shadow2);user-select:none;-webkit-user-select:none;color:#f5f5f7}
+.arena canvas.arena-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.arena-hud{position:absolute;top:14px;left:14px;right:14px;z-index:5;display:flex;gap:8px;pointer-events:none;flex-wrap:wrap}
+.hudbox{background:rgba(0,0,0,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:14px;padding:6px 12px;min-width:70px}
+.hudbox span{display:block;color:rgba(255,255,255,.6);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.hudbox b{font-size:1.2rem;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.hudbox.hide-s{display:none}.hudbox{min-width:0}}
+.shotmsg{position:absolute;left:50%;top:78px;transform:translate(-50%,-10px);z-index:6;opacity:0;pointer-events:none;text-align:center;background:rgba(0,0,0,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:16px;padding:10px 18px;font-weight:600;transition:opacity .35s,transform .45s var(--spring);max-width:90%}
+.shotmsg.show{opacity:1;transform:translate(-50%,0)}
+.shotmsg.good b{color:#30d158;font-size:1.25em} .shotmsg.bad{box-shadow:inset 0 0 0 1px #ff453a}
+.chal{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;width:min(620px,calc(100% - 24px));padding:20px;text-align:center;background:rgba(28,28,30,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:24px;container-type:inline-size;--card:#2c2c2e;--fg:#f5f5f7;--fg2:#a1a1a6;--fill:rgba(255,255,255,.1);--fill2:rgba(255,255,255,.18);--hair:rgba(255,255,255,.14);color:#f5f5f7}
+.chal.in{animation:chalIn .5s var(--spring)} .chal.out{animation:chalOut .26s ease forwards}
+@keyframes chalIn{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes chalOut{to{opacity:0;transform:translate(-50%,30px)}}
+.chhead{display:flex;flex-direction:column;gap:2px;align-items:center}
+.chstep{font-size:.7rem;font-weight:600;color:#a1a1a6;text-transform:uppercase;letter-spacing:.05em}
+.chtitle{font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+.chsub{color:#a1a1a6;margin:6px 0 4px;font-size:.92rem}
+.chword{font-size:clamp(1.9rem,8cqi,2.9rem);font-weight:700;letter-spacing:-.02em;margin:10px 0 14px}
+.chal .word{margin:12px 0 14px}
+.choices{display:grid;gap:8px;margin-top:10px}
+.choices .btn{font-size:1.15rem;padding:12px}
+.ctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;background:rgba(28,28,30,.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:22px;padding:12px 14px}
+.steps{display:flex;gap:6px;margin-bottom:8px}
+.steps span{font-size:.7rem;font-weight:600;color:#6e6e73;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06)}
+.steps span.now{background:#0a84ff;color:#fff} .steps span.done{color:#30d158}
+.ctlrow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.ctlrow p{margin:0;font-size:1rem;font-weight:500}
+.ctl .btn.pri{background:#0a84ff;min-width:150px}
+@media (max-width:560px){.ctlrow{flex-direction:column;align-items:stretch;text-align:center}}
+.pm{position:absolute;right:18px;top:90px;bottom:130px;z-index:5;width:46px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pmtrack{position:relative;flex:1;width:22px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.pmzone{position:absolute;left:0;right:0;background:rgba(48,209,88,.55)}
+.pmbad{position:absolute;left:0;right:0;background:rgba(255,69,58,.6)}
+.pmfill{position:absolute;left:3px;right:3px;bottom:3px;border-radius:999px;background:linear-gradient(0deg,#0a84ff,#fff);height:0}
+.pmlab{font-size:.6rem;font-weight:600;color:rgba(255,255,255,.7);text-align:center;line-height:1.1}
+.overlay{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:16px}
+.ovcard{width:min(540px,100%);text-align:center;padding:30px;background:rgba(28,28,30,.88);border-radius:28px;color:#f5f5f7}
+.ovcard .eyebrow{color:#ff9f0a}
+.ovcard h2{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.035em;margin:6px 0 12px}
+.ovcard p{color:#c7c7cc;margin:8px 0;line-height:1.45} .ovcard p b{color:#fff} .ovcard .sub{color:#8e8e93}
+.pad{position:absolute;right:14px;bottom:14px;z-index:6;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px}
+.pad button{border:0;background:rgba(0,0,0,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;font-size:1.2rem;color:#fff}
+.pad button:active{background:rgba(10,132,255,.6)}
+.pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.arena .btn.ok{background:#30d158} .arena .btn.no{background:#ff453a}
+
+/* PROGRESS + REPORT */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.skill{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.skill b{display:block;font-size:1.8rem;letter-spacing:-.03em}
+.skill span{color:var(--fg2);font-size:.88rem}
+.lbar{height:6px;border-radius:99px;background:var(--fill2);overflow:hidden;margin-top:10px}
+.lbar i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:2.2rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--fg2);font-size:.88rem}
+.tablewrap{overflow-x:auto;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;min-width:640px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--hair)}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--fg3);font-weight:600}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:600}
+.chip.g{background:rgba(48,209,88,.16);color:var(--green)} .chip.y{background:rgba(255,204,0,.2);color:var(--yellow)} .chip.r{background:rgba(255,59,48,.14);color:var(--red)}
+.zero{color:var(--fg3)}
+.note{margin-top:22px;display:flex;gap:16px;align-items:flex-start;background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow)}
+.note .ico{flex:none;width:36px;height:36px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700}
+.note p{margin:0;color:var(--fg2)} .note b{color:var(--fg)}
+.finish{text-align:center;padding:54px 24px;margin-top:34px}
+.finish h2{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:-.04em;margin:8px 0}
+.finish p{color:var(--fg2)}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);background:rgba(29,29,31,.92);color:#f5f5f7;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:18px;padding:14px 18px;font-size:.93rem;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:enter .5s var(--spring)}
+.toast b{color:#fff}
+.foot{position:relative;z-index:1;border-top:1px solid var(--hair)}
+.foot .in{max-width:1024px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--fg3);font-size:.78rem;padding-block:22px 34px;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="fx"></canvas>
+<div id="alarm"></div>
+<header class="nav"><div class="in">
+  <a class="logo" href="#home" id="homeBtn"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset="1" stop-color="#b03bd4"/></linearGradient></defs><path d="M13.6 5 10.4 19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Chunk It<span class="beta">Beta</span></a>
+  <nav class="links" aria-label="Sections"><a href="#train">Train</a><a href="#stories">Stories</a><a href="#arcade">Arcade</a><a href="#progress">Progress</a></nav>
+  <span class="navstat">Level <b id="navLv">1</b> · XP <b id="xp">0</b></span>
+  <button class="navcta" id="navGo">Start</button>
+</div></header>
+<main id="view"></main>
+<footer class="foot"><div class="in"><span>Chunk It · built for Raff and Lisa</span><span>Find the vowel. Try it short, try it long. Chunk it.</span><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
+
+<script src="shots.js"></script>
+<script src="rush.js"></script>
+<script src="stories.js"></script>
+<script>
+// ---------- WORDS ----------
+// c = chunks (Lisa's style), p = how each chunk is said when stretching, v = key vowel index (right before "shun"), s = short/long
+const WORDS=[
+ {w:'action',c:['ac','tion'],p:['ack','shun'],v:0,s:'short'},{w:'caption',c:['cap','tion'],p:['cap','shun'],v:1,s:'short'},
+ {w:'option',c:['op','tion'],p:['op','shun'],v:0,s:'short'},{w:'motion',c:['mo','tion'],p:['moe','shun'],v:1,s:'long'},
+ {w:'nation',c:['na','tion'],p:['nay','shun'],v:1,s:'long'},{w:'station',c:['sta','tion'],p:['stay','shun'],v:2,s:'long'},
+ {w:'fraction',c:['frac','tion'],p:['frack','shun'],v:2,s:'short'},{w:'function',c:['func','tion'],p:['funk','shun'],v:1,s:'short'},
+ {w:'mission',c:['mi','ssion'],p:['miss','shun'],v:1,s:'short'},{w:'session',c:['se','ssion'],p:['sess','shun'],v:1,s:'short'},
+ {w:'passion',c:['pa','ssion'],p:['pass','shun'],v:1,s:'short'},
+ {w:'location',c:['lo','ca','tion'],p:['low','kay','shun'],v:3,s:'long'},{w:'donation',c:['do','na','tion'],p:['doe','nay','shun'],v:3,s:'long'},
+ {w:'collection',c:['col','lec','tion'],p:['col','leck','shun'],v:4,s:'short'},{w:'connection',c:['con','nec','tion'],p:['con','neck','shun'],v:4,s:'short'},
+ {w:'invention',c:['in','ven','tion'],p:['in','ven','shun'],v:3,s:'short'},{w:'inspection',c:['in','spec','tion'],p:['in','speck','shun'],v:4,s:'short'},
+ {w:'discussion',c:['dis','cu','ssion'],p:['dis','cuss','shun'],v:4,s:'short'},{w:'admission',c:['ad','mi','ssion'],p:['add','miss','shun'],v:3,s:'short'},
+ {w:'expression',c:['ex','pre','ssion'],p:['ex','press','shun'],v:4,s:'short'},{w:'impression',c:['im','pre','ssion'],p:['im','press','shun'],v:4,s:'short'},
+ {w:'construction',c:['con','str','uc','tion'],p:['con','struh','uck','shun'],v:6,s:'short',y:3},{w:'instruction',c:['in','str','uc','tion'],p:['in','struh','uck','shun'],v:5,s:'short',y:3},
+ {w:'condition',c:['con','di','tion'],p:['con','dih','shun'],v:4,s:'short',tip:'<b>Watch out.</b> In -ition words the i right before tion is short, like in "it": con | di | tion.'},
+ {w:'direction',c:['di','rec','tion'],p:['die','reck','shun'],v:3,s:'short'},{w:'attention',c:['at','ten','tion'],p:['at','ten','shun'],v:3,s:'short'},
+ {w:'creation',c:['cre','a','tion'],p:['cree','ay','shun'],v:3,s:'long'},{w:'permission',c:['per','mi','ssion'],p:['per','miss','shun'],v:4,s:'short'},
+ {w:'profession',c:['pro','fe','ssion'],p:['pro','fess','shun'],v:4,s:'short'},
+ {w:'information',c:['in','for','ma','tion'],p:['in','for','may','shun'],v:6,s:'long'},{w:'operation',c:['op','er','a','tion'],p:['op','er','ay','shun'],v:4,s:'long'},
+ {w:'installation',c:['in','stal','la','tion'],p:['in','stall','lay','shun'],v:7,s:'long'},{w:'education',c:['ed','u','ca','tion'],p:['ed','you','kay','shun'],v:4,s:'long'},
+ {w:'celebration',c:['cel','e','bra','tion'],p:['sell','eh','bray','shun'],v:6,s:'long'},{w:'concentration',c:['con','cen','tra','tion'],p:['con','sen','tray','shun'],v:8,s:'long'},
+ {w:'examination',c:['ex','am','i','na','tion'],p:['ex','am','ih','nay','shun'],v:6,s:'long'},{w:'organisation',c:['or','gan','i','sa','tion'],p:['or','gan','eye','zay','shun'],v:7,s:'long'},
+];
+WORDS.forEach(W=>{W.syl=W.y||W.c.length;W.l=W.syl<=2?1:W.syl===3?2:3});
+const SETS={auto:{name:'Auto',sub:'learns your level'},l1:{name:'Level 1',sub:'2 syllables',f:x=>x.l===1},l2:{name:'Level 2',sub:'3 syllables',f:x=>x.l===2},l3:{name:'Level 3',sub:'4+ syllables',f:x=>x.l===3}};
+const DRILL=[['cap','short'],['cape','long'],['hop','short'],['hope','long'],['kit','short'],['kite','long'],['cub','short'],['cube','long'],['bed','short'],['be','long'],['go','long'],['got','short'],['hi','long'],['hit','short'],['no','long'],['not','short'],['tub','short'],['tube','long'],['me','long'],['met','short']];
+const SHORT={a:'ă',e:'ĕ',i:'ĭ',o:'ŏ',u:'ŭ'},LONG={a:'ā',e:'ē',i:'ī',o:'ō',u:'ū'};
+const EX={a:['apple','cake'],e:['egg','me'],i:['it','kite'],o:['on','go'],u:['up','cube']};
+const SAYS={a:{short:'short a, like in "apple"',long:'long a, it says its name: "ay"'},e:{short:'short e, like in "egg"',long:'long e, it says its name: "ee"'},i:{short:'short i, like in "it"',long:'long i, it says its name: "eye"'},o:{short:'short o, like in "on"',long:'long o, it says its name: "oh"'},u:{short:'short u, like in "up"',long:'long u, it says its name: "you"'}};
+const isV=ch=>'aeiou'.includes(ch);
+const shunStart=W=>W.w.length-W.c[W.c.length-1].length;
+const cutsOf=W=>{let p=0,out=[];W.c.slice(0,-1).forEach(ch=>{p+=ch.length;out.push(p)});return out};
+const markV=(W,c,start)=>[...c].map((x,j)=>start+j===W.v?`<span class="v">${x}</span>`:x).join('');
+const chunkStarts=W=>{let s=0;return W.c.map(c=>{const r=s;s+=c.length;return r})};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- STATE ----------
+const store={get(k,d){try{const v=localStorage.getItem('chunkit_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('chunkit_'+k,JSON.stringify(v))}catch(e){}}};
+let S={xp:store.get('xp',0),streak:0,set:store.get('set2','auto'),muted:store.get('muted',false),gotIt:store.get('gotit',[])};if(!SETS[S.set])S.set='auto';
+const $=s=>document.querySelector(s),view=$('#view');
+function saveXP(){store.set('xp',S.xp);$('#xp').textContent=S.xp;$('#navLv').textContent=levelOf(adapt().r)}
+function addXP(n){S.xp+=n;S.streak++;saveXP();bump($('#xp'))}
+function breakStreak(){S.streak=0}
+function bump(el){if(!el)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const img=w=>`img/${w}.jpg`;
+
+// ---------- ADAPTIVE ENGINE: learns Raff's level from every answer ----------
+function wordDiff(W){let d=W.syl<=2?18:W.syl===3?48:76;if(W.c.includes('str'))d+=8;if(W.tip)d+=8;if(W.s==='long')d+=3;d+=Math.max(0,W.w.length-7)*1.5;return Math.min(100,d)}
+function adapt(){return store.get('adapt',{r:20,words:{},skills:{},n:0})}
+const levelOf=r=>r<36?1:r<64?2:3;
+function adaptRecord(W,ok,skill='read'){if(!W)return;const A=adapt();const before=levelOf(A.r);const d=wordDiff(W);const exp=1/(1+Math.pow(10,(d-A.r)/22));
+  A.r=Math.max(0,Math.min(100,A.r+(ok?(1-exp):-exp)*4.2));const w=A.words[W.w]||{ok:0,bad:0,last:0};ok?w.ok++:w.bad++;w.last=Date.now();A.words[W.w]=w;
+  const sk=A.skills[skill]||{ok:0,n:0};sk.n++;if(ok)sk.ok++;A.skills[skill]=sk;A.n++;store.set('adapt',A);const after=levelOf(A.r);
+  if(after>before)setTimeout(()=>toast(`<b>Level up.</b> You're reading well, so you'll now get ${after===2?'3-syllable':'4-syllable'} words.`),600);
+  else if(after<before)setTimeout(()=>toast(`<b>Dropping back a level</b> to lock in the basics. Chunk it, chunk it, chunk it.`),600);
+  $('#navLv').textContent=after}
+function pickWord(exclude=[]){const A=adapt();let list=S.set==='auto'?WORDS:WORDS.filter(SETS[S.set].f);list=list.filter(W=>!exclude.includes(W));if(!list.length)list=WORDS.slice();
+  const target=A.r+6,now=Date.now();const ws=list.map(W=>{const d=wordDiff(W),h=A.words[W.w];let w=Math.exp(-Math.pow(d-target,2)/(2*13*13))+.02;if(h){w*=1+h.bad*.7/(1+h.ok*.35);if(now-h.last<90000)w*=.2}return w});
+  let s=ws.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<list.length;i++){s-=ws[i];if(s<=0)return list[i]}return list[list.length-1]}
+function pool(n=8){if(S.set!=='auto')return shuffle(WORDS.filter(SETS[S.set].f)).slice(0,10);const out=[];for(let i=0;i<n;i++)out.push(pickWord(out));return out}
+function gd(k){return store.get('gd_'+k,{d:.15,h:[]})}
+function gdResult(k,ok){const g=gd(k);g.h.push(ok?1:0);g.h=g.h.slice(-6);if(g.h.length>=4){const r=g.h.reduce((a,b)=>a+b,0)/g.h.length;if(r>=.75){g.d=Math.min(1,g.d+.08);g.h=g.h.slice(-2)}else if(r<=.34){g.d=Math.max(0,g.d-.08);g.h=g.h.slice(-2)}}store.set('gd_'+k,g);return g.d}
+
+// ---------- SESSION REPORT ----------
+let SESSION=null;
+function newSession(title){SESSION={title,date:new Date().toISOString(),words:{}}}
+function rec(W){if(!SESSION)newSession('Practice');return SESSION.words[W.w]||(SESSION.words[W.w]={w:W.w,vowel:0,sl:0,chunk:0,spell:0,guesses:0,strikes:0,done:false,failed:false})}
+function saveReport(){if(SESSION&&Object.keys(SESSION.words).length)store.set('report',SESSION)}
+
+// ---------- AUDIO ----------
+let AC;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+function tone(f,d=.12,type='sine',g=.12,t0=0){if(S.muted)return;const a=ac();if(!a)return;const t=a.currentTime+t0;const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(a.destination);o.start(t);o.stop(t+d)}
+function swish(){if(S.muted)return;const a=ac();if(!a)return;const n=a.sampleRate*.16,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(4200,a.currentTime);f.frequency.exponentialRampToValueAtTime(700,a.currentTime+.16);const g=a.createGain();g.gain.value=.3;s.connect(f).connect(g).connect(a.destination);s.start()}
+function siren(){if(S.muted)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';const t=a.currentTime;for(let k=0;k<4;k++){o.frequency.setValueAtTime(620,t+k*.3);o.frequency.linearRampToValueAtTime(940,t+k*.3+.15);o.frequency.linearRampToValueAtTime(620,t+k*.3+.3)}g.gain.setValueAtTime(.07,t);g.gain.linearRampToValueAtTime(.0001,t+1.25);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.25)}
+const sfx={good(){tone(660,.14);tone(990,.18,'sine',.12,.08);tone(1320,.26,'sine',.1,.16)},bad(){tone(180,.18,'triangle',.12);tone(150,.24,'triangle',.1,.1)},flip(){tone(1200,.04,'sine',.06);tone(1800,.05,'sine',.05,.05)},click(){tone(1000,.03,'sine',.05)}};
+function voice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/en-AU/i.test(v.lang))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+function say(text,rate=.85){if(S.muted||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=voice();u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+function speakSeq(items,rate,onEach,done){const fallback=()=>{items.forEach((_,i)=>setTimeout(()=>onEach(i),i*750));setTimeout(()=>done&&done(),items.length*750)};
+  if(S.muted||!('speechSynthesis' in window))return fallback();
+  try{speechSynthesis.cancel();let fired=false;items.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=voice();u.rate=rate;u.onstart=()=>{fired=true;onEach(i)};if(i===items.length-1)u.onend=()=>done&&done();speechSynthesis.speak(u)});setTimeout(()=>{if(!fired){speechSynthesis.cancel();fallback()}},1500)}catch(e){fallback()}}
+
+// ---------- SPEAKING: Raff says the word, GuardBot checks it ----------
+const SAY={d:null,h:{}};
+// Outside Claude, fall back to the browser's own speech recognition (Chrome, Edge, Safari), wrapped to look like Claude's dictation
+function webSpeechAdapter(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,act=false;const H={final:[],partial:[],state:[]};const emit=(k,v)=>H[k].forEach(f=>f(v));
+  return{start(){return new Promise((res,rej)=>{try{rec=new SR();rec.lang='en-AU';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+      rec.onstart=()=>{act=true;emit('state',{state:'listening'});res()};
+      rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}if(part)emit('partial',{text:part});if(fin)emit('final',{text:' '+fin})};
+      rec.onerror=ev=>{const c=/not-allowed|service-not-allowed/.test(ev.error)?'not_granted':ev.error==='no-speech'||ev.error==='aborted'?'stopped':'upstream_error';if(!act){emit('state',{state:'idle',reason:c});rej({code:c})}else{act=false;emit('state',{state:'idle',reason:c})}};
+      rec.onend=()=>{if(act){act=false;emit('state',{state:'idle',reason:'stopped'})}};
+      emit('state',{state:'starting'});rec.start()}catch(err){rej({code:'unavailable'})}})},
+    stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()},active(){return act},
+    onFinal(f){H.final.push(f);return()=>{}},onPartial(f){H.partial.push(f);return()=>{}},onState(f){H.state.push(f);return()=>{}}}}
+function attachSay(d){SAY.d=d;d.onFinal(e=>SAY.h.final&&SAY.h.final(e.text));d.onPartial(e=>SAY.h.partial&&SAY.h.partial(e.text));d.onState(e=>SAY.h.state&&SAY.h.state(e))}
+if(!(window.claude&&window.claude.use)){const d=webSpeechAdapter();if(d)attachSay(d)}
+else(async()=>{let d=null;try{d=await window.claude.use('dictation')}catch(e){}if(d)attachSay(d)})();
+const MIC_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Z"/><path d="M18.5 11a.75.75 0 0 0-1.5 0 5 5 0 0 1-10 0 .75.75 0 0 0-1.5 0 6.5 6.5 0 0 0 5.75 6.46V20H9a.75.75 0 0 0 0 1.5h6A.75.75 0 0 0 15 20h-2.25v-2.54A6.5 6.5 0 0 0 18.5 11Z"/></svg>';
+function micHTML(id){return `<button class="mic" id="${id}">${MIC_SVG}<span>Tap and say the word</span></button>`}
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function judgeSpeech(heard,W){const toks=heard.toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean);if(!toks.length)return{kind:'none',heard:''};
+  const tgt=W.w,all=toks.join(''),txt=toks.join(' ');
+  if(toks.some(t=>t===tgt||t===tgt+'s'||(tgt.length>6&&lev(t,tgt)<=1))||all===tgt)return{kind:'ok',heard:txt};
+  const best=toks.reduce((b,t)=>lev(t,tgt)<lev(b,tgt)?t:b,toks[0]);
+  const guessy=WORDS.some(x=>x.w===best)||best[0]===tgt[0]||/(tion|sion|shun|shen)$/.test(best);
+  return{kind:guessy?'guess':'wrong',heard:txt,best}}
+const micReason=c=>({not_granted:'The microphone is switched off for this page. Lisa can mark it with the buttons instead.',dismissed:'Tap the mic again and choose Allow.',unavailable:'Speaking isn\'t available on this device. Lisa can mark it instead.',rate_limited:'Mic is busy. Try again in a moment.',upstream_error:'The mic had a hiccup. Try again.'}[c]||'Didn\'t catch that. Try again.');
+function bindMic(btn,W,out,cb){if(!btn)return;btn.onclick=()=>{const d=SAY.d;if(!d){out.textContent=micReason('unavailable');return}
+  if(d.active()){d.stop();return}
+  let text='',done=false;
+  SAY.h.partial=t=>{if(t)out.innerHTML=`Hearing <b>“${esc(t)}”</b>`};
+  SAY.h.final=t=>{text+=t;clearTimeout(SAY.h.tm);SAY.h.tm=setTimeout(()=>{try{d.stop()}catch(e){}},650)};
+  SAY.h.state=e=>{btn.classList.toggle('on',e.state!=='idle');btn.querySelector('span').textContent=e.state==='idle'?'Tap and say the word':'Listening… say it now';
+    if(e.state==='idle'&&!done){done=true;SAY.h={};const res=judgeSpeech(text.trim(),W);
+      if(res.kind==='none'){out.className='heard';out.textContent=e.reason&&!['stopped','viewer_stopped'].includes(e.reason)?micReason(e.reason):'Didn\'t catch that. Tap the mic and say it again.';cb(res);return}
+      out.className='heard '+(res.kind==='ok'?'ok':'bad');out.innerHTML=res.kind==='ok'?`✓ I heard <b>“${esc(res.heard)}”</b>`:`I heard <b>“${esc(res.heard)}”</b>`;cb(res)}};
+  d.start().catch(err=>{if(!done){done=true;SAY.h={};btn.classList.remove('on');out.textContent=micReason(err.code)}});
+  setTimeout(()=>{if(!done&&d.active())d.stop()},7000)}}
+
+// ---------- RANDOM-TAPPING DETECTOR ----------
+const GUARD={taps:[],until:0,ctx:null};
+const ANS_SEL='.ans,.word .tile.tap,.gap,.opt,.bank .btn,[data-k],[data-e],[data-o],[data-a]';
+addEventListener('click',e=>{if(Date.now()<GUARD.until&&e.target.closest(ANS_SEL)){e.preventDefault();e.stopImmediatePropagation()}},true);
+addEventListener('pointerdown',e=>{const el=e.target.closest(ANS_SEL);if(!el)return;const now=Date.now();if(now<GUARD.until)return;
+  GUARD.taps=GUARD.taps.filter(t=>now-t.t<1500);GUARD.taps.push({t:now,gap:el.classList.contains('gap')});const n=GUARD.taps.length,ng=GUARD.taps.filter(t=>!t.gap).length;
+  if(ng>=4||n>=9){GUARD.taps=[];randomTapping()}},true);
+function randomTapping(){GUARD.until=Date.now()+4000;siren();BOT_STAMP('RANDOM TAPPING');if(GUARD.ctx&&!GUARD.ctx.locked)GUARD.ctx.strike('guess','Random tapping detected. That is guessing. Hands off for a few seconds, then read it properly.');
+  const ov=document.createElement('div');ov.className='cooldown';ov.innerHTML=`<div><span class="eyebrow" style="color:var(--red)">GuardBot</span><h2 style="margin:6px 0 4px">Random tapping detected.</h2><p class="sub">Hands off. Read the word. Find the vowel. Then try again.</p><b id="cd">4</b></div>`;document.body.appendChild(ov);
+  let n=4;const iv=setInterval(()=>{n--;const c=ov.querySelector('#cd');if(c)c.textContent=n;if(n<=0){clearInterval(iv);ov.remove()}},1000)}
+
+// ---------- PARTICLES ----------
+const fx=$('#fx'),cx=fx.getContext('2d');let parts=[],running=false;
+function sizeFx(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio}sizeFx();addEventListener('resize',sizeFx);
+function burst(el,colors=['#0071e3','#5ac8fa','#af52de','#ff9500','#34c759','#ffd60a']){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),dp=devicePixelRatio,x=(r.left+r.width/2)*dp,y=(r.top+r.height/2)*dp;for(let i=0;i<80;i++){const a=Math.random()*Math.PI*2,s=(2+Math.random()*8)*dp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3*dp,life:1,c:colors[i%colors.length],w:(2+Math.random()*3)*dp,r:Math.random()*6,round:Math.random()<.5})}if(!running){running=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,fx.width,fx.height);const dp=devicePixelRatio;parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3*dp;p.vx*=.985;p.life-=.015;p.r+=.15;cx.save();cx.globalAlpha=Math.max(p.life,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;if(p.round){cx.beginPath();cx.arc(0,0,p.w*.8,0,7);cx.fill()}else cx.fillRect(-p.w/2,-p.w*1.4,p.w,p.w*2.8);cx.restore()});parts=parts.filter(p=>p.life>0);if(parts.length)requestAnimationFrame(tick);else{running=false;cx.clearRect(0,0,fx.width,fx.height)}}
+function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+
+// ---------- GUARDBOT ----------
+const GUESS_LINES=['GUESS DETECTED. Not allowed. Go back. Find the vowel. Chunk it. Sound it out.','Nope. That was a guess. Get off the guess train and chunk it.','Guess detected. Slow down. Vowel first, then chunks.'];
+function botHTML(){return `<div class="bot" id="bot" role="status" aria-live="polite">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="10" x2="32" y2="3" stroke="#8e8e93" stroke-width="2"/><circle class="ant" cx="32" cy="3" r="3"/><rect class="head" x="6" y="10" width="52" height="46" rx="15"/><circle class="lens" cx="32" cy="33" r="14"/><circle class="iris" cx="32" cy="33" r="6"/><circle cx="35" cy="30" r="1.8" fill="#fff" opacity=".8"/></svg>
+  <div class="botmsg"><div class="botlbl" id="botlbl">GuardBot · Watching</div><div class="bottxt" id="bottxt"></div></div>
+  <div class="lives" id="lives" title="Attempts left"><i></i><i></i><i></i></div>
+  <button class="flag" id="flag" title="Lisa: press if he guessed (or press G)">Caught a guess</button></div>`}
+const BOT={onFlag:null,
+  mount(){$('#flag').onclick=()=>this.onFlag&&this.onFlag();this.set(3);this.onFlag=null},
+  show(cls,lbl,txt){const b=$('#bot');if(!b)return;b.className='bot '+cls;$('#botlbl').textContent='GuardBot · '+lbl;$('#bottxt').textContent=txt},
+  watch(t){this.show('','Watching',t)},good(t){this.show('happy','Approved',t)},
+  warn(t){this.show('warn','Strike',t);shake($('#bot'))},
+  alarm(t){this.show('alarm','Guess detected',t);shake($('#bot'));BOT_STAMP('NO GUESSING')},
+  lock(t){this.show('alarm','Lockdown',t)},
+  set(n){const l=$('#lives');if(!l)return;l.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('off',k>=n))}};
+addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&BOT.onFlag){e.preventDefault();BOT.onFlag()}});
+function wordCtx(W,onLock){const r=rec(W),ctx={lives:3,locked:false,r};GUARD.ctx=ctx;
+  ctx.strike=(kind,msg)=>{if(ctx.locked)return true;ctx.lives--;r.strikes++;BOT.set(ctx.lives);breakStreak();adaptRecord(W,false,kind==='guess'?'read':kind);
+    if(kind==='guess'){r.guesses++;BOT.alarm(msg||GUESS_LINES[Math.random()*GUESS_LINES.length|0])}else{r[kind]=(r[kind]||0)+1;sfx.bad();BOT.warn(msg)}
+    if(ctx.lives<=0){ctx.locked=true;r.failed=true;setTimeout(()=>{BOT.lock('LOCKDOWN. Three strikes. This word goes to the back of the queue. Chunk it properly next time.');onLock&&onLock()},900);return true}
+    return false};
+  BOT.onFlag=()=>ctx.strike('guess','Lisa caught a guess. Not allowed. Go back and sound it out, chunk by chunk.');return ctx}
+
+// ---------- CHOPPER ----------
+function chopper(host,W,{hint=false}={}){const cuts=new Set();host.innerHTML='';const ss=shunStart(W);host.style.setProperty('--n',W.w.length);
+  const toggle=(i,on)=>{if(host.dataset.locked)return;const g=host.querySelector(`.gap[data-pos="${i}"]`);if(!g)return;const want=on===undefined?!cuts.has(i):on;if(want){cuts.add(i);g.classList.add('cut');swish()}else{cuts.delete(i);g.classList.remove('cut');sfx.click()}};
+  [...W.w].forEach((ch,i)=>{if(i>0){const g=document.createElement('button');g.className='gap';g.dataset.pos=i;g.setAttribute('aria-label',`Cut between ${W.w[i-1]} and ${ch}`);g.onclick=()=>toggle(i);host.appendChild(g)}
+    const t=document.createElement('div');t.className='tile'+(isV(ch)?' vw':'');t.textContent=ch;t.dataset.i=i;host.appendChild(t)});
+  const api={cuts,toggle,clear(){[...cuts].forEach(p=>toggle(p,false))},
+    showShun(){host.querySelectorAll('.tile').forEach(t=>{if(+t.dataset.i>=ss){t.classList.add('sh');t.classList.remove('vw')}})},
+    check(){const ans=cutsOf(W);const wrong=[],missing=ans.filter(p=>!cuts.has(p));cuts.forEach(p=>{if(!ans.includes(p))wrong.push(p)});return{ok:!wrong.length&&!missing.length,wrong,missing,need:ans.length}},
+    markWrong(ps){ps.forEach(p=>{const g=host.querySelector(`.gap[data-pos="${p}"]`);g.classList.add('wrong');setTimeout(()=>{g.classList.remove('cut','wrong');cuts.delete(p)},460)})},
+    solve(showGhost){host.dataset.locked=1;const ans=cutsOf(W);host.querySelectorAll('.gap').forEach(g=>{const p=+g.dataset.pos;g.classList.add('static');if(ans.includes(p)){if(cuts.has(p))g.classList.add('cut','ok');else g.classList.add(showGhost?'ghost':'cut','ok');setTimeout(()=>g.classList.add('split'),140)}else g.classList.remove('cut')});
+      let k=0;const b=ans.concat([W.w.length]);host.querySelectorAll('.tile').forEach(t=>{const i=+t.dataset.i;while(i>=b[k])k++;t.classList.add('k'+(k%2))});api.showShun()}};
+  if(hint)api.showShun();return api}
+function penLayer(wrap,host,C){const cv=document.createElement('canvas');wrap.appendChild(cv);const g=cv.getContext('2d');let pts=null,fade;
+  const fit=()=>{const r=wrap.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio};fit();
+  const P=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,cx:e.clientX,cy:e.clientY}};
+  const draw=()=>{g.clearRect(0,0,cv.width,cv.height);if(!pts||pts.length<2)return;const d=devicePixelRatio;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0071e3';g.lineWidth=4*d;g.beginPath();g.moveTo(pts[0].x*d,pts[0].y*d);pts.forEach(p=>g.lineTo(p.x*d,p.y*d));g.stroke()};
+  cv.addEventListener('pointerdown',e=>{if(host.dataset.locked)return;clearTimeout(fade);fit();try{cv.setPointerCapture(e.pointerId)}catch(_){};pts=[P(e)];draw()});
+  cv.addEventListener('pointermove',e=>{if(!pts)return;pts.push(P(e));draw()});
+  const end=()=>{if(!pts)return;const s=pts;pts=null;const ys=s.map(p=>p.cy),xs=s.map(p=>p.cx);const tile=host.querySelector('.tile').getBoundingClientRect();const h=Math.max(...ys)-Math.min(...ys),mx=xs.reduce((a,b)=>a+b,0)/xs.length;const tap=h<tile.height*.45;
+    let best=null,bd=1e9;host.querySelectorAll('.gap').forEach(gp=>{const r=gp.getBoundingClientRect(),c=r.left+r.width/2,dd=Math.abs(c-mx);if(dd<bd){bd=dd;best=gp}});
+    if(best&&bd<tile.width*(tap?.45:.75))C.toggle(+best.dataset.pos,tap?undefined:true);fade=setTimeout(()=>g.clearRect(0,0,cv.width,cv.height),350)};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);return{remove(){cv.remove()}}}
+
+// ---------- SHARED ----------
+function monitor(W,{locked=false}={}){return `<div class="photo ${locked?'locked':''}" id="mon"><img src="${img(W.w)}" alt="" onerror="this.remove()"><span class="lockmsg">Chunk it to reveal the photo</span><span class="pchip">${W.syl} syllables</span></div>`}
+const unlockFeed=()=>{const m=$('#mon');if(m)m.classList.remove('locked')};
+function chunkOf(W){let s=0;for(const c of W.c){if(W.v<s+c.length)return c;s+=c.length}}
+function tipFor(W){const ch=W.w[W.v],chunk=chunkOf(W);if(W.tip)return W.tip;
+  if(W.c[W.c.length-1]==='ssion')return `<b>-ssion tip.</b> The vowel right before ssion is always short: ${SAYS[ch].short}.`;
+  return chunk.endsWith(ch)?`<b>Open chunk.</b> "${chunk}" ends with the vowel, so try it long first: ${SAYS[ch].long}.`:`<b>Closed chunk.</b> "${chunk}" ends with a consonant, so the vowel stays short: ${SAYS[ch].short}.`}
+function soundOut(W,kind){const ch=W.w[W.v];const mark=(kind==='long'?LONG:SHORT)[ch];const front=W.w.slice(0,shunStart(W));return `${front.slice(0,W.v)}<span class="v">${mark}</span>${front.slice(W.v+1)}<span style="color:var(--fg3)"> · </span><span class="s">shun</span>`}
+function head(title,q){return `<div class="gamehead"><button class="back" id="bk">‹ Back</button><h2>${title}</h2><span class="count">Word ${Math.min(q.i+1,q.n)} of ${q.n} · ${S.set==='auto'?'Level '+levelOf(adapt().r)+' (auto)':SETS[S.set].name}</span></div><div class="bar"><i style="width:${q.i/q.n*100}%"></i></div>`}
+function afterBox(W,label,fn,tip=true){$('#after').innerHTML=`${tip?`<div class="tip">${tipFor(W)}</div>`:''}<div class="row" style="margin-top:16px"><button class="btn pri" id="nx">${label}</button></div>`;$('#nx').onclick=fn}
+function runQueue(title,list,render){list=list||pool();const total=list.length;let q=list.slice(),done=0;const again=new Set();newSession(title);
+  const next=()=>{scrollTo({top:0,behavior:'smooth'});GUARD.ctx=null;if(!q.length)return finish(title,total);const W=q[0];
+    render(W,{i:done,n:total,next(){q.shift();done++;next()},requeue(){q.shift();if(!again.has(W.w)){again.add(W.w);q.push(W)}else done++;next()}});
+    const b=$('#bk');if(b)b.onclick=()=>{saveReport();route()}};next()}
+function finish(title,n){saveReport();sfx.good();GUARD.ctx=null;const words=Object.values(SESSION.words),clean=words.filter(r=>r.done&&!r.strikes).length,guesses=words.reduce((a,r)=>a+r.guesses,0);
+  view.innerHTML=`<div class="finish card enter"><span class="eyebrow">${title} complete</span><h2>${n} word${n>1?'s':''} done.</h2><p>${clean} clean with zero strikes. GuardBot caught ${guesses} guess${guesses===1?'':'es'}. You're now at Level ${levelOf(adapt().r)}.</p>
+  <div class="row center" style="margin-top:24px"><button class="btn pri lg" id="rp">See the report</button><button class="btn lg" id="hm">Back to training</button></div></div>`;
+  setTimeout(()=>burst($('.finish h2')),150);$('#hm').onclick=()=>go('train');$('#rp').onclick=()=>go('progress')}
+const GAMES={mission,gym,chop,draw,stretch,flip,spell,cards};
+
+// ---------- STEP PIECES ----------
+function vowelStep(W,host,ctx,onDone){
+  host.innerHTML=`<div class="prompt">Find the <span class="v">vowel</span> that sits right before <span class="s">shun</span>.</div><p class="sub">Tap it. No guessing.</p><div class="word nogaps" id="vw"></div><div class="msg" id="vm"></div>`;
+  chopper($('#vw'),W,{hint:true});$('#vw').dataset.locked=1;let found=false;const t0=Date.now();BOT.watch('Vowel first. Which vowel is touching the shun chunk?');
+  $('#vw').querySelectorAll('.tile').forEach(t=>{t.classList.add('tap');t.onclick=()=>{if(found||ctx.locked)return;const k=+t.dataset.i;
+    if(k===W.v){found=true;t.classList.add('pick');sfx.good();burst(t);$('#vm').className='msg good';$('#vm').innerHTML=`Yes. <b>${W.w[k]}</b> is the vowel.`;BOT.good('Vowel found. Now: short or long?');setTimeout(onDone,800)}
+    else{shake(t);$('#vm').className='msg bad';$('#vm').textContent=isV(W.w[k])?`That's a vowel, but not the one touching shun. Look just before the orange letters.`:`"${W.w[k]}" is a consonant. The vowels are a, e, i, o, u.`;
+      ctx.strike(Date.now()-t0<700?'guess':'vowel',Date.now()-t0<700?'Too fast. That was a guess. Look first.':'Strike. Wrong letter. Look for the vowel right before shun.')}}})}
+function slStep(W,host,ctx,onDone){const ch=W.w[W.v],other=W.s==='long'?'short':'long';const t0=Date.now();
+  host.innerHTML=`<div class="prompt">Try <span class="v">${ch}</span> short. Try it long. Which one lands you on a real word?</div>
+   <div class="flipzone"><div class="flipcard" id="fc"><div class="face front"><div><div class="facelabel">Short or long?</div><div class="big v">${ch}</div></div></div><div class="face back"><div><div class="facelabel" id="bl"></div><div class="sound" id="bs"></div></div></div></div></div>
+   <div class="row center" id="pick"><button class="btn ans" data-k="short">Try short ${SHORT[ch]}</button><button class="btn ans" data-k="long">Try long ${LONG[ch]}</button></div><div class="msg" id="sm"></div>`;
+  BOT.watch(`Say it both ways out loud. Short ${SHORT[ch]}, then long ${LONG[ch]}.`);
+  const fc=$('#fc');const show=k=>{$('#bl').textContent=k+' '+(k==='long'?LONG[ch]:SHORT[ch]);$('#bs').innerHTML=soundOut(W,k);fc.classList.add('flipped');sfx.flip()};
+  const win=k=>{setTimeout(()=>{sfx.good();burst(fc);say(W.w)},450);$('#sm').className='msg good';$('#sm').innerHTML=`Bam. The ${k} sound lands it: <b>${W.w}</b>.`;$('#pick').innerHTML=`<button class="btn pri" id="slnext">Next</button>`;$('#slnext').onclick=onDone;BOT.good('That one lands. Nice.')};
+  $('#pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ctx.locked)return;const k=b.dataset.k;
+    if(Date.now()-t0<1200){ctx.strike('guess','GUESS DETECTED. You picked before you even tried it. Say it short, say it long, then choose.');return}
+    show(k);if(k===W.s)return win(k);
+    $('#sm').className='msg bad';$('#sm').innerHTML=`Hmm, that doesn't sound like a real word. <b>Flip it</b> to the ${other} sound.`;if(ctx.strike('sl',`Strike. ${k} doesn't land. Flip it.`))return;
+    $('#pick').innerHTML=`<button class="btn pri" id="flipit">Flip it to ${other} ${other==='long'?LONG[ch]:SHORT[ch]}</button>`;$('#flipit').onclick=()=>{fc.classList.remove('flipped');sfx.flip();setTimeout(()=>{show(other);win(other)},420)}})}
+function chunkStep(W,host,ctx,onDone,{pen=true}={}){
+  host.innerHTML=`<div class="prompt">${pen?'Grab the pen. Draw a line between each chunk.':'Tap the gaps to slice it into chunks.'}</div><p class="sub">${pen?'Draw straight down through each gap, like on paper. You can also tap a gap.':'Tap again to remove a cut.'}</p>
+   <div class="${pen?'drawwrap':''}" id="dw">${pen?'<span class="penhint">✎ Draw here</span>':''}<div class="word" id="cw"></div></div>
+   <div class="row" style="margin-top:16px"><button class="btn pri" id="ck">Check my chunks</button><button class="btn" id="hs">Find the shun</button><button class="btn" id="cl">Clear</button></div><div class="msg" id="cm"></div>`;
+  const C=chopper($('#cw'),W);const pl=pen?penLayer($('#dw'),$('#cw'),C):null;const t0=Date.now();
+  BOT.watch('Find the shun first. Then chunk the rest. con / str / uc / shun style.');
+  $('#hs').onclick=()=>{C.showShun();$('#cm').className='msg';$('#cm').innerHTML=`The orange letters say <b class="s">shun</b>. Shun is always its own chunk. Cut right before it.`};
+  $('#cl').onclick=()=>C.clear();
+  ctx.reveal=()=>{pl&&pl.remove();C.solve(true);unlockFeed();say(W.w);$('#cm').className='msg bad';$('#cm').innerHTML=`Here's how it chunks: <b>${W.c.join(' | ')}</b>. Dashed lines are the cuts you missed.`};
+  $('#ck').onclick=()=>{if(ctx.locked)return;const r=C.check();
+    if(r.ok){pl&&pl.remove();C.solve();sfx.good();burst($('#cw'));unlockFeed();say(W.w);$('#cm').className='msg good';$('#cm').innerHTML=`Clean cut. <b>${W.c.join(' | ')}</b>`;BOT.good('Chunked properly. That is how you read a big word.');['ck','hs','cl'].forEach(id=>$('#'+id).disabled=true);setTimeout(onDone,300);return}
+    shake($('#cw'));C.markWrong(r.wrong);C.showShun();const fast=Date.now()-t0<2500||C.cuts.size===0;
+    $('#cm').className='msg bad';$('#cm').innerHTML=`Not quite. This word has <b>${r.need+1} chunks</b>, so you need <b>${r.need} cut${r.need>1?'s':''}</b>. Shun is lit up in orange.`;
+    if(fast)ctx.strike('guess','GUESS DETECTED. You checked without chunking. Find the shun, find the vowel, then cut.');else ctx.strike('chunk',`Strike. Wrong chunks. You need ${r.need} cut${r.need>1?'s':''}.`)}}
+function sqMarkup(W){const st=chunkStarts(W);return `<div class="sq" id="sq">${W.c.map((c,k)=>`<span class="ck ${k===W.c.length-1?'s':''}" data-k2="${k}">${k===W.c.length-1?c:markV(W,c,st[k])}</span>`).join('')}</div>
+  <input type="range" class="slider" id="sl" min="0" max="44" value="0" aria-label="Stretch or squish the word"><div class="sliderlbl"><span>Squish</span><span>Stretch</span></div>`}
+function sqSet(px){const s=$('#sq');s.style.setProperty('--g',px+'px');s.classList.toggle('stretched',px>6);$('#sl').value=px}
+function sqAnim(to,ms=600){const s=$('#sq');const from=parseFloat(getComputedStyle(s).getPropertyValue('--g'))||0;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);sqSet(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function stretchStep(W,host,mode,onDone){const isS=mode==='stretch';
+  host.innerHTML=`<div class="prompt">${isS?'Stretch it. Say each chunk out loud with the robot.':'Now squish it. Push the chunks back together and say the whole word.'}</div>${sqMarkup(W)}
+   <div class="row center" style="margin-top:14px"><button class="btn pri" id="go">${isS?'Stretch it':'Squish it'}</button><button class="btn" id="nx2" disabled>Next</button></div><div class="msg" id="xm"></div>`;
+  sqSet(isS?0:44);$('#sl').oninput=e=>sqSet(+e.target.value);BOT.watch(isS?'Stretch it slow. One chunk at a time.':'Squish it fast. Chunks back into one word.');
+  $('#go').onclick=()=>{const cks=[...document.querySelectorAll('#sq .ck')];
+    if(isS){sqAnim(44,700);speakSeq(W.p,.6,i=>{cks.forEach(c=>c.classList.remove('on'));cks[i]&&cks[i].classList.add('on');swish()},()=>{cks.forEach(c=>c.classList.remove('on'));$('#xm').className='msg good';$('#xm').innerHTML=`<b>${W.c.join(' · ')}</b>. Now you say each chunk.`;$('#nx2').disabled=false;BOT.good('Stretched. Every chunk said.')})}
+    else{sqAnim(0,500);setTimeout(()=>{say(W.w,.9);sfx.good();burst($('#sq'));$('#xm').className='msg good';$('#xm').innerHTML=`Squished: <b>${W.w}</b>. Say the whole word.`;$('#nx2').disabled=false;BOT.good('Squished. That is the word.')},520)}};
+  $('#nx2').onclick=onDone}
+function spellStep(W,host,ctx,onDone){const end=W.c[W.c.length-1],front=W.c.slice(0,-1);
+  const decoys=shuffle(WORDS.filter(x=>x!==W).flatMap(x=>x.c.slice(0,-1))).filter(c=>!front.includes(c)&&c.length>1).slice(0,3);let stage=0,built=[];
+  host.innerHTML=`<div class="prompt" id="spp">Listen. Which <span class="s">shun</span> does this word use?</div><div class="row center" style="margin:10px 0"><button class="btn" id="hr">Hear it again</button></div><div class="built" id="bu"></div><div id="spa"></div><div class="msg" id="spm"></div>`;
+  setTimeout(()=>say(W.w),300);$('#hr').onclick=()=>say(W.w);BOT.watch('Spell it in chunks. Shun ending first.');
+  const drawBuilt=()=>{$('#bu').innerHTML=front.map((c,k)=>built[k]?`<span>${c}</span>`:`<span class="slot">?</span>`).join('')+(stage>0?`<span class="s">${end}</span>`:`<span class="slot">shun</span>`)};
+  const stage0=()=>{drawBuilt();$('#spa').innerHTML=`<div class="row center"><button class="btn lg ans" data-e="tion">-tion</button><button class="btn lg ans" data-e="ssion">-ssion</button></div>`;
+    $('#spa').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ctx.locked)return;if(b.dataset.e===end){sfx.good();stage=1;stage1()}else{shake(b);$('#spm').className='msg bad';$('#spm').textContent=`Not that one. Listen again.`;ctx.strike('spell','Strike. Wrong shun ending.')}})};
+  const stage1=()=>{$('#spp').innerHTML='Build the start of the word. Tap the chunks in order.';drawBuilt();
+    $('#spa').innerHTML=`<div class="bank">${shuffle(front.concat(decoys)).map(c=>`<button class="btn" data-c="${c}">${c}</button>`).join('')}</div>`;
+    $('#spa').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ctx.locked)return;const want=front[built.length];
+      if(b.dataset.c===want){built.push(want);b.disabled=true;sfx.click();drawBuilt();if(built.length===front.length){sfx.good();setTimeout(stage2,400)}}
+      else{shake(b);$('#spm').className='msg bad';$('#spm').textContent=`"${b.dataset.c}" isn't the next chunk. Stretch it out loud and listen.`;ctx.strike('spell','Strike. Wrong chunk. Stretch it out and listen.')}})};
+  const stage2=()=>{$('#spp').innerHTML='Now type the whole word.';$('#bu').innerHTML='';
+    $('#spa').innerHTML=`<input class="spellin" id="si" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><div class="row center"><button class="btn pri" id="sc">Check spelling</button></div><div class="cmp" id="cmp"></div>`;
+    const si=$('#si');si.focus();si.onkeydown=e=>{if(e.key==='Enter')check()};$('#sc').onclick=check;
+    function check(){if(ctx.locked)return;const v=si.value.trim().toLowerCase();if(!v)return;
+      if(v===W.w){sfx.good();burst(si);unlockFeed();$('#spm').className='msg good';$('#spm').innerHTML=`Spelled it: <b>${W.c.join(' | ')}</b>.`;BOT.good('Spelled correctly. No guessing.');$('#sc').disabled=true;si.disabled=true;onDone();return}
+      $('#cmp').innerHTML=[...W.w].map((c,k)=>`<span class="${v[k]===c?'y':'n'}">${v[k]===c?c:(v[k]||'_')}</span>`).join('');$('#spm').className='msg bad';$('#spm').innerHTML=`Close. Green letters are right. Fix the red ones chunk by chunk.`;shake(si);ctx.strike('spell','Strike. Spelling is off. Say it in chunks and type each chunk.')}};
+  stage0()}
+function readStep(W,host,ctx,onOk,onGuess){
+  host.innerHTML=`<div class="prompt">Read the whole word out loud.</div><p class="sub">${SAY.d?'Tap the mic and say it. GuardBot is listening for guesses.':'Say it out loud to Lisa.'}</p><div class="drillword">${W.w}</div>
+   ${SAY.d?`<div class="row center">${micHTML('rmic')}</div><div class="heard" id="rheard"></div>`:''}
+   <div class="row lisa"><span class="sub">Lisa:</span><button class="btn ok" id="rok">Sounded it out</button><button class="btn no" id="rno">Guessed it</button><button class="btn" id="rh">Hear it</button></div>`;
+  BOT.watch(SAY.d?'Say it. I am listening for guessing.':'Read it. Lisa is listening for guessing.');
+  $('#rh').onclick=()=>say(W.w);
+  const ok=()=>{adaptRecord(W,true,'read');sfx.good();onOk()};
+  const guess=msg=>{if(!ctx.strike('guess',msg))setTimeout(onGuess,1600)};
+  $('#rok').onclick=ok;$('#rno').onclick=()=>guess('GUESS DETECTED. Back to stretching. Say every chunk, then squish it.');
+  if(SAY.d)bindMic($('#rmic'),W,$('#rheard'),res=>{if(res.kind==='ok'){BOT.good(`I heard "${res.heard}". That's it. Approved.`);setTimeout(ok,700)}else if(res.kind==='guess'||res.kind==='wrong')guess(`GUESS DETECTED. You said "${res.heard}". That is not the word. Back to stretching.`);else BOT.watch("I didn't catch that. Tap the mic and say it again.")})}
+
+// ---------- MISSION ----------
+const STEPS=['Vowel','Short/long','Chunk','Stretch','Squish','Read','Spell'];
+function mission(list){runQueue('Mission',list,(W,q)=>{
+  view.innerHTML=`<div class="enter">${head('Mission',q)}<div class="stage">${monitor(W,{locked:true})}<div class="panel">${botHTML()}<div class="rail" id="rail">${STEPS.map(s=>`<span>${s}</span>`).join('')}</div><div id="sa"></div><div id="after"></div></div></div></div>`;
+  BOT.mount();const sa=$('#sa');
+  const ctx=wordCtx(W,()=>{if(ctx.reveal)ctx.reveal();else{unlockFeed();sa.insertAdjacentHTML('beforeend',`<div class="msg bad">The word was <b>${W.c.join(' | ')}</b>.</div>`)}afterBox(W,'Back of the queue →',q.requeue)});
+  const rail=k=>$('#rail').querySelectorAll('span').forEach((s,j)=>s.className=j<k?'done':j===k?'now':'');
+  const go2=k=>{if(ctx.locked)return;rail(k);ctx.reveal=null;
+    [()=>vowelStep(W,sa,ctx,()=>go2(1)),()=>slStep(W,sa,ctx,()=>go2(2)),()=>chunkStep(W,sa,ctx,()=>setTimeout(()=>go2(3),900)),
+     ()=>stretchStep(W,sa,'stretch',()=>go2(4)),()=>stretchStep(W,sa,'squish',()=>go2(5)),()=>readStep(W,sa,ctx,()=>go2(6),()=>go2(3)),()=>spellStep(W,sa,ctx,win)][k]()};
+  function win(){rail(7);ctx.r.done=true;adaptRecord(W,ctx.lives===3,'mission');addXP(10+ctx.lives*5);burst($('#mon'));say(W.w);
+    BOT.good(ctx.lives===3?'Perfect mission. Zero strikes. Zero guesses.':`Mission done with ${3-ctx.lives} strike${3-ctx.lives>1?'s':''}.`);
+    if(!S.gotIt.includes(W.w)&&ctx.lives===3){S.gotIt.push(W.w);store.set('gotit',S.gotIt)}afterBox(W,q.i+1<q.n?'Next word →':'Finish',q.next)}
+  go2(0)})}
+function single(title,list,build){runQueue(title,list,(W,q)=>{
+  view.innerHTML=`<div class="enter">${head(title,q)}<div class="stage">${monitor(W,{locked:true})}<div class="panel">${botHTML()}<div id="sa"></div><div id="after"></div></div></div></div>`;
+  BOT.mount();const ctx=wordCtx(W,()=>{ctx.reveal?ctx.reveal():unlockFeed();afterBox(W,'Back of the queue →',q.requeue)});
+  build(W,$('#sa'),ctx,()=>{rec(W).done=true;adaptRecord(W,ctx.lives===3,'chunk');addXP(5+ctx.lives*2);unlockFeed();afterBox(W,q.i+1<q.n?'Next word →':'Finish',q.next)})})}
+function chop(list){single('Chunk Chop',list,(W,h,c,d)=>chunkStep(W,h,c,d,{pen:false}))}
+function draw(list){single('Draw It',list,(W,h,c,d)=>chunkStep(W,h,c,d,{pen:true}))}
+function flip(list){single('Vowel Flip',list,(W,h,c,d)=>vowelStep(W,h,c,()=>slStep(W,h,c,d)))}
+function spell(list){single('Spell It',list,(W,h,c,d)=>spellStep(W,h,c,d))}
+function stretch(list){runQueue('Stretch & Squish',list,(W,q)=>{
+  view.innerHTML=`<div class="enter">${head('Stretch & Squish',q)}<div class="stage">${monitor(W)}<div class="panel">${botHTML()}<div id="sa"></div><div id="after"></div></div></div></div>`;
+  BOT.mount();rec(W);$('#flag').hidden=true;$('#lives').hidden=true;
+  stretchStep(W,$('#sa'),'stretch',()=>stretchStep(W,$('#sa'),'squish',()=>{rec(W).done=true;addXP(5);q.next()}))})}
+
+// ---------- VOWEL GYM ----------
+function gym(){newSession('Vowel Gym');
+  view.innerHTML=`<div class="enter"><div class="gamehead"><button class="back" id="bk">‹ Back</button><h2>Vowel Gym</h2><span class="count">Warm-up</span></div>
+   <div class="panel">${botHTML()}<div class="prompt">A, e, i, o, u. Every vowel has two sounds.</div><p class="sub">Short is the quick sound. Long says its own name. Tap each one and say it out loud.</p>
+   <div class="vgrid">${'aeiou'.split('').map(ch=>`<div class="vcard"><div class="big">${ch}</div><button class="btn" data-say="short ${ch}. as in ${EX[ch][0]}">Short ${SHORT[ch]}</button><button class="btn" data-say="long ${ch}. ${ch.toUpperCase()}. as in ${EX[ch][1]}">Long ${LONG[ch]}</button><small>${EX[ch][0]} · ${EX[ch][1]}</small></div>`).join('')}</div>
+   <div class="row center" style="margin-top:22px"><button class="btn pri lg" id="qf">Start quick-fire round</button></div><div id="drill"></div></div></div>`;
+  BOT.mount();$('#flag').hidden=true;$('#lives').hidden=true;BOT.watch('Warm-up time. Short and long for every vowel.');$('#bk').onclick=()=>route();
+  view.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{say(b.dataset.say,.8);bump(b)});
+  $('#qf').onclick=()=>{$('#qf').parentElement.remove();runDrill()};
+  function runDrill(){const qs=shuffle(DRILL).slice(0,10);let i=0,right=0;const host=$('#drill');
+    const nextQ=()=>{if(i>=qs.length){addXP(right);BOT.good(`${right} out of ${qs.length}. ${right>=8?'Warmed up. Go run a mission.':'Run it again to lock it in.'}`);host.innerHTML=`<div class="center" style="margin-top:20px"><div class="drillword">${right}/${qs.length}</div><div class="row center"><button class="btn pri" id="gm">Start a mission</button><button class="btn" id="again">Go again</button></div></div>`;$('#gm').onclick=()=>mission();$('#again').onclick=()=>runDrill();if(right>=8)burst($('.drillword'));return}
+      const[w,ans]=qs[i];const vi=[...w].findIndex(isV);const t0=Date.now();
+      host.innerHTML=`<div class="center" style="margin-top:22px"><span class="eyebrow">${i+1} of ${qs.length}</span><div class="drillword">${[...w].map((c,k)=>k===vi?`<span class="v">${c}</span>`:c).join('')}</div><div class="row center"><button class="btn lg" data-a="short">Short ${SHORT[w[vi]]}</button><button class="btn lg" data-a="long">Long ${LONG[w[vi]]}</button><button class="btn" id="dh">Hear it</button></div><div class="msg" id="dm"></div></div>`;
+      $('#dh').onclick=()=>say(w);
+      host.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(Date.now()-t0<700){BOT.alarm('Too fast. That was a guess. Read it first, then pick.');return}
+        if(b.dataset.a===ans){right++;sfx.good();burst(b);BOT.good(ans==='long'?(w.endsWith('e')&&w.length>2?'Long. The e on the end makes it say its name.':'Long. Nothing closes the vowel in, so it says its name. Like mo | tion.'):'Short. A consonant closes it in.')}
+        else{sfx.bad();shake(b);BOT.warn(`It's ${ans}. ${ans==='long'?'The vowel says its name.':'A consonant closes it in, so it stays short.'}`)}
+        i++;host.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);setTimeout(nextQ,1100)})};nextQ()}}
+
+// ---------- FLASHCARDS ----------
+function cards(){let q=pool(10),total=q.length,got=0;newSession('Flashcards');
+  const render=()=>{if(!q.length)return finish('Flashcards',total);const W=q[0];const st=chunkStarts(W);
+    view.innerHTML=`<div class="enter">${head('Flashcards',{i:got,n:total})}
+    <div class="deck"><div class="card3d" id="card">
+      <div class="face front">${monitor(W)}<div class="center" style="margin-top:8px"><div class="prompt" style="font-size:2.2rem">${W.w}</div><div class="sub">${SAY.d?'Say it, then mark where you would chunk it.':'Where would you chunk it? Tap the gaps.'}</div></div>
+        ${SAY.d?`<div class="row center">${micHTML('fmic')}</div><div class="heard" id="fheard"></div>`:''}
+        <div class="word" id="w"></div><div class="row center" style="margin-top:auto"><button class="btn pri" id="fl">Flip card</button><button class="btn" id="hear">Hear it</button></div></div>
+      <div class="face back"><span class="facelabel center" style="margin-top:8px">The chunks</span><div class="chunks">${W.c.map((c,k)=>`<span class="chunk ${k===W.c.length-1?'s':''}" style="animation-delay:${.55+k*.12}s">${k===W.c.length-1?c:markV(W,c,st[k])}</span>`).join('')}</div>
+        <div class="sound center" style="font-size:1.6rem">${soundOut(W,W.s)}</div><div id="cmp" class="msg center"></div><div class="tip">${tipFor(W)}</div>
+        <div class="row center" style="margin-top:auto;padding-top:14px"><button class="btn lg" id="ag">Again</button><button class="btn ok lg" id="ok">Got it!</button></div></div>
+    </div></div></div>`;
+    $('#bk').onclick=()=>{saveReport();route()};const C=chopper($('#w'),W);const r=rec(W);$('#hear').onclick=()=>say(W.w);
+    if(SAY.d)bindMic($('#fmic'),W,$('#fheard'),res=>{if(res.kind==='ok'){sfx.good();adaptRecord(W,true,'read');addXP(3)}else if(res.kind!=='none'){r.guesses++;adaptRecord(W,false,'read');BOT_STAMP('GUESS DETECTED');toast(`<b>GuardBot:</b> you said "${esc(res.heard)}". Chunk it first, then say it again.`)}});
+    $('#fl').onclick=()=>{const c=C.check();$('#card').classList.add('flipped');sfx.flip();say(W.w);$('#cmp').className='msg center '+(c.ok?'good':'bad');$('#cmp').textContent=C.cuts.size===0?`You didn't mark any cuts. Chop it before you flip next time.`:c.ok?`Your cuts match exactly.`:`Your cuts were a bit off. Compare them with the chunks above.`;if(c.ok){addXP(5);adaptRecord(W,true,'chunk');setTimeout(()=>burst($('.chunks')),550)}else{r.chunk++;adaptRecord(W,false,'chunk')}};
+    $('#ok').onclick=()=>{got++;r.done=true;sfx.good();burst($('#ok'));if(!S.gotIt.includes(W.w)){S.gotIt.push(W.w);store.set('gotit',S.gotIt)}q.shift();setTimeout(render,280)};
+    $('#ag').onclick=()=>{sfx.click();r.strikes++;q.push(q.shift());render()}};render()}
+
+// ---------- REPORT ----------
+function report(target){const R=(SESSION&&Object.keys(SESSION.words).length)?SESSION:store.get('report',null);
+  if(!R){target.innerHTML=`<div class="card center"><span class="eyebrow">Last session</span><h3 style="margin:8px 0;font-size:1.6rem">No session yet.</h3><p class="sub">Run a mission or any game, and the report for Lisa shows up here.</p></div>`;return}
+  const rows=Object.values(R.words),sum=k=>rows.reduce((a,r)=>a+(r[k]||0),0),clean=rows.filter(r=>r.done&&!r.strikes).length;
+  const slWords=rows.filter(r=>r.sl).map(r=>{const W=WORDS.find(x=>x.w===r.w);return `${r.w} (${W.w[W.v]} is ${W.s})`});
+  const chip=r=>r.failed?'<span class="chip r">Locked out</span>':!r.done?'<span class="chip y">Not finished</span>':r.strikes?`<span class="chip y">${r.strikes} strike${r.strikes>1?'s':''}</span>`:'<span class="chip g">Clean</span>';const n=v=>v?`<b>${v}</b>`:'<span class="zero">0</span>';
+  target.innerHTML=`<div class="sechead" style="text-align:left;margin-bottom:10px"><h2 style="font-size:2rem">Last session.</h2><p style="margin:0">${R.title} · ${new Date(R.date).toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'})}</p></div>
+   <div class="kpis"><div class="kpi"><b>${rows.length}</b><span>Words practised</span></div><div class="kpi"><b style="color:var(--green)">${clean}</b><span>Clean (zero strikes)</span></div><div class="kpi"><b style="color:var(--red)">${sum('guesses')}</b><span>Guesses caught</span></div><div class="kpi"><b style="color:var(--yellow)">${sum('sl')}</b><span>Short/long mix-ups</span></div></div>
+   <div class="tablewrap"><table><thead><tr><th>Word</th><th>Result</th><th>Guesses</th><th>Wrong vowel</th><th>Short/long</th><th>Chunking</th><th>Spelling</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r.w}</b></td><td>${chip(r)}</td><td>${n(r.guesses)}</td><td>${n(r.vowel)}</td><td>${n(r.sl)}</td><td>${n(r.chunk)}</td><td>${n(r.spell)}</td></tr>`).join('')}</tbody></table></div>
+   <div class="note"><div class="ico">L</div><p><b>Work on next.</b> ${slWords.length?`Short/long mix-ups on: ${slWords.join(', ')}. `:'No short/long mix-ups. '}${rows.filter(r=>r.chunk).length?`Chunking slips on: ${rows.filter(r=>r.chunk).map(r=>r.w).join(', ')}. `:''}${sum('guesses')?`${sum('guesses')} guess${sum('guesses')>1?'es':''} caught: slow him down and make him find the vowel first.`:'No guesses caught this session.'}</p></div>`}
+
+// ---------- PAGES ----------
+const ARCADE=[{h:'hoops',pic:'cover_hoops',tag:'Basketball',name:'Hoops',desc:'75 seconds. Answer the word, lock your aim, lock your power. Two in a row moves you to the three-point line.',best:'best_hoops'},
+  {h:'rush',pic:'cover_rush',tag:'Road crossing',name:'Rush Hour',desc:'Get the chicken across the city at night. A chunk check every 12 rows.',best:'best_rush'},
+  {h:'penalty',pic:'cover_penalty',tag:'Soccer',name:'Penalty Shootout',desc:'Ten penalties against a keeper who gets smarter as you get better.',best:'best_penalty'},
+  {h:'footy',pic:'cover_footy',tag:'Aussie rules',name:'Set Shot',desc:'Ten kicks through the big sticks, with real wind. Goal is 6, behind is 1.',best:'best_footy'}];
+const arcadeCards=()=>`<div class="arcade-grid">${ARCADE.map(g=>`<a class="acard" href="#${g.h}"><img src="img/${g.pic}.jpg" alt="" onerror="this.remove()"><div class="txt"><span class="eyebrow">${g.tag} · ${diffName(gd(g.h==='hoops'?'hoops':g.h==='rush'?'rush':g.h).d)}</span><h3>${g.name}</h3><p>${g.desc}</p><div class="row"><span class="btn pri">Play</span><span class="best">Best ${store.get(g.best,0)}</span></div></div></a>`).join('')}</div>`;
+function modeTile(go,pic,eyebrow,title,desc,demo,feature){return `<button class="tile ${feature?'feature':''}" data-go="${go}"><div class="timg"><img src="img/${pic}.jpg" alt="" loading="lazy"></div><div class="tbody"><span class="eyebrow">${eyebrow}</span><h3>${title}</h3><p>${desc}</p><div class="demo">${demo}</div><span class="more">${feature?'Start a mission':'Play'} ›</span></div></button>`}
+function segHTML(){return `<div class="seg" role="group" aria-label="Word level">${Object.entries(SETS).map(([k,v])=>`<button data-set="${k}" aria-pressed="${S.set===k}">${v.name}<small>${v.sub}</small></button>`).join('')}</div>`}
+function trainSection(){return `<section class="section"><div class="sechead"><h2>Train.</h2><p>Every game makes you chunk. On Auto, the words get harder as you get better.</p>${segHTML()}</div>
+  <div class="tiles">
+   ${modeTile('mission','mission','The full routine',`Mission<span class="badge">GuardBot on</span>`,'Every word, every step: find the vowel, short or long, chunk it, stretch it, squish it, say it, spell it. Three attempts per word. Guess and the alarm goes off.','vowel → short/long → chunk → stretch → squish → say → spell',true)}
+   ${modeTile('gym','expression','Warm-up','Vowel Gym','A, e, i, o, u, short and long, then a quick-fire round.','g<span class="v">ō</span> or g<span class="v">ŏ</span>t?')}
+   ${modeTile('chop','construction','Chunking','Chunk Chop','Tap between letters to slice the word. Find the shun first.','in<span class="c">|</span>spec<span class="c">|</span><span class="s">tion</span>')}
+   ${modeTile('draw','invention','Chunking','Draw It','Grab the pen and draw your own lines through the word.','con <span class="c">/</span> str <span class="c">/</span> uc <span class="c">/</span> <span class="s">tion</span>')}
+   ${modeTile('stretch','motion','Sounding out','Stretch & Squish','Stretch it into chunks and say each one. Squish it back together.','con · str · uc · <span class="s">tion</span>')}
+   ${modeTile('flip','option','Vowels','Vowel Flip','Spot the vowel before shun. Try short, try long, flip it till it lands.','m<span class="v">ŏ</span>-shun? Flip it. m<span class="v">ō</span>-shun.')}
+   ${modeTile('spell','instruction','Spelling','Spell It','Hear it. Pick -tion or -ssion. Build it from chunks, then type it.','_ _ _ + <span class="s">tion</span> or <span class="s">ssion</span>?')}
+   ${modeTile('cards','inspection','Review','Flashcards','Say it, mark your chunks, flip the card, then "Got it" or "Again".','mi<span class="c">|</span><span class="s">ssion</span> ✓')}
+  </div></section>`}
+function bindTrain(root){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.set=b.dataset.set;store.set('set2',S.set);sfx.click();root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ac();sfx.click();GAMES[b.dataset.go]()})}
+function levelCard(){const A=adapt(),lv=levelOf(A.r),next=lv===1?36:lv===2?64:100,prev=lv===1?0:lv===2?36:64,pct=Math.round((A.r-prev)/(next-prev)*100);
+  return `<div class="card levelcard"><div class="ring" style="--p:${pct}"><b>${lv}</b></div><div><span class="eyebrow">Your level, learned from ${A.n} answer${A.n===1?'':'s'}</span><h3>Level ${lv} · ${lv===1?'2 syllables':lv===2?'3 syllables':'4+ syllables'}</h3><p class="sub">${lv<3?`${pct}% of the way to Level ${lv+1}. Clean answers push you up. Guesses pull you back.`:'Top level. Big words, lots of chunks.'}</p></div><button class="btn pri" data-go="mission">Keep going</button></div>`}
+function homePage(){
+  view.innerHTML=`<div class="enter">
+  <section class="hero"><div class="kicker">-tion and -ssion. Both say "shun".</div><h1>Stop guessing. <span class="g">Chunk it.</span></h1>
+    <p>Find the vowel. Try it short, try it long. Chunk it, stretch it, squish it, say it. GuardBot is listening, and guessing is not allowed.</p>
+    <div class="row"><button class="btn pri lg" data-go="mission">Start a mission</button><a class="btn lg" href="#arcade">Play the Arcade</a></div></section>
+  <div class="heroimg"><img src="img/hero.jpg" alt=""><div class="cap">con <span style="color:#5ac8fa">|</span> str <span style="color:#5ac8fa">|</span> uc <span style="color:#5ac8fa">|</span> <span style="color:#ffb340">tion</span></div></div>
+  <section class="section">${levelCard()}</section>
+  ${trainSection()}
+  <section class="band"><div class="sechead"><h2>The Arcade.</h2><p>Real stadiums. Real courts. Every shot is earned by reading, and the games get harder as you get better.</p></div>${arcadeCards()}</section>
+  <section class="section"><div class="sechead"><h2>Stories.</h2><p>Short reads packed with shun words. Tap a word to chunk it. Say it. Answer three questions.</p></div>
+    <div class="tiles">${STORIES.slice(0,3).map(s=>`<a class="tile" href="#story-${s.id}"><div class="timg"><img src="img/${s.pic}.jpg" alt="" loading="lazy"></div><div class="tbody"><span class="eyebrow">Level ${s.lv}</span><h3>${s.title}</h3><span class="more">Read the story ›</span></div></a>`).join('')}</div>
+    <div class="row center" style="margin-top:24px"><a class="btn" href="#stories">All stories</a></div></section>
+  <section class="section"><div class="sechead"><h2>Every word.</h2><p>Tap any word to run a mission on just that one.</p></div>
+    <div class="gallery">${WORDS.map(W=>`<button class="gw" data-w="${W.w}"><img src="${img(W.w)}" alt="" loading="lazy"><div><b>${W.w} ${S.gotIt.includes(W.w)?'<span class="chk">✓</span>':''}</b><span>${W.c.join(' | ')}</span></div></button>`).join('')}</div></section>
+  <div class="note"><div class="ico">L</div><p><b>Lisa's rule.</b> Get off the guess train. Find the vowel, try it long, try it short: which one lands you there? Then chunk it, chunk it, chunk it. If you hear a guess, hit <b>Caught a guess</b> (or press G).</p></div></div>`;
+  bindTrain(view);view.querySelectorAll('.gw').forEach(b=>b.onclick=()=>{ac();mission([WORDS.find(x=>x.w===b.dataset.w)])})}
+function trainPage(){view.innerHTML=`<div class="enter"><section class="section" style="margin-top:50px">${levelCard()}</section>${trainSection()}</div>`;bindTrain(view)}
+function arcadePage(){view.innerHTML=`<div class="enter"><section class="hero"><div class="kicker">The Arcade</div><h1>Read to <span class="g">play.</span></h1><p>No free shots. Answer the word, then two taps: lock your aim, lock your power. Guess, and GuardBot blocks it.</p></section>${arcadeCards()}</div>`}
+function progressPage(){const A=adapt();const sk=(k,label)=>{const s=A.skills[k]||{ok:0,n:0};const p=s.n?Math.round(s.ok/s.n*100):0;return `<div class="skill"><span>${label}</span><b>${s.n?p+'%':'–'}</b><span>${s.ok} of ${s.n} right</span><div class="lbar"><i style="width:${p}%"></i></div></div>`};
+  view.innerHTML=`<div class="enter"><section class="hero"><div class="kicker">Progress</div><h1>Level by <span class="g">level.</span></h1><p>Chunk It learns Raff's level from every answer and picks words to match. Games speed up when he's cruising and ease off when he's stuck.</p></section>
+   ${levelCard()}
+   <div class="skills">${sk('vowel','Finding the vowel')}${sk('sl','Short or long')}${sk('chunk','Chunking')}${sk('read','Reading aloud')}${sk('spell','Spelling')}${sk('split','Chunk checks')}</div>
+   <div class="skills">${['hoops','rush','penalty','footy'].map(k=>`<div class="skill"><span>${{hoops:'Hoops',rush:'Rush Hour',penalty:'Penalty Shootout',footy:'Set Shot'}[k]}</span><b>${diffName(gd(k).d)}</b><span>Current difficulty</span><div class="lbar"><i style="width:${Math.round(gd(k).d*100)}%"></i></div></div>`).join('')}</div>
+   <section class="section" id="rep"></section>
+   <div class="row center" style="margin-top:30px"><button class="btn" id="reset">Reset all progress</button></div></div>`;
+  report($('#rep'));bindTrain(view);$('#reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to reset everything';b.classList.add('no');return}['adapt','gotit','report','xp','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>store.set(k,k==='gotit'?[]:k==='xp'?0:null));try{['adapt','report','stories','gd_hoops','gd_rush','gd_penalty','gd_footy'].forEach(k=>localStorage.removeItem('chunkit_'+k))}catch(_){}S.gotIt=[];S.xp=0;saveXP();progressPage();toast('Progress reset.')}}
+
+// ---------- ROUTER ----------
+const DARK=new Set(['arcade','hoops','rush','penalty','footy']);
+function route(){stopGames();document.querySelectorAll('body > .sheet').forEach(s=>s.remove());BOT.onFlag=null;GUARD.ctx=null;if('speechSynthesis' in window)speechSynthesis.cancel();if(SAY.d&&SAY.d.active())SAY.d.stop();
+  const h=location.hash.slice(1);document.body.classList.toggle('dark',DARK.has(h));
+  if(h.startsWith('story-'))storyView(h.slice(6));else({home:homePage,train:trainPage,stories:storiesPage,arcade:arcadePage,hoops,rush,penalty:()=>kick('soccer'),footy:()=>kick('footy'),progress:progressPage}[h]||homePage)();
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h.startsWith('story-')&&a.getAttribute('href')==='#stories')));scrollTo({top:0})}
+function home(){saveReport();route()}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+$('#navGo').onclick=()=>{ac();go('train');setTimeout(()=>mission(),50)};
+const mb=$('#muteBtn');const setMute=()=>{mb.textContent=S.muted?'Sound off':'Sound on'};setMute();mb.onclick=()=>{S.muted=!S.muted;store.set('muted',S.muted);setMute();if(S.muted&&'speechSynthesis' in window)speechSynthesis.cancel()};
+addEventListener('hashchange',route);saveXP();route();
+</script>
+</body>
+</html>
