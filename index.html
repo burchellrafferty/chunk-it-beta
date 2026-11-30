@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Chunk It (beta): a -tion and -ssion reading trainer with games.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%221%22 y=%221%22 width=%2222%22 height=%2222%22 rx=%227%22 fill=%22%230071e3%22/%3E%3Cpath d=%22M13.6 5 10.4 19%22 stroke=%22white%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<meta name="description" content="Chunk It (beta): a -tion and -ssion reading trainer with games, by Transcend Learning.">
+<link rel="icon" type="image/png" href="img/brand_mark.png">
+<link rel="apple-touch-icon" href="img/brand_mark.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -13,7 +14,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: Apple product-page language. Light #f5f5f7 site with white rounded tiles, centred two-line headlines, pill buttons, frosted nav.
    The Arcade and every game switch the whole page to black (like Apple Arcade). Deliberate single light look + dark game mode. */
@@ -432,19 +433,48 @@ tr:last-child td{border-bottom:0}
 .foot{position:relative;z-index:1;border-top:1px solid var(--hair)}
 .foot .in{max-width:1024px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--fg3);font-size:.78rem;padding-block:22px 34px;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* BRAND: Transcend Learning (#11 spiral). Warm cream, ink black, butter yellow, soft serif headings, on Apple layout and spacing. */
+:root{--bg:#faf6e3;--card:#fffdf4;--fg:#161616;--fg2:#5c594d;--fg3:#8a8677;--hair:rgba(40,34,8,.12);--fill:rgba(60,50,8,.06);--fill2:rgba(60,50,8,.11);
+  --ink:#161616;--onink:#faf6e3;--hl:#f2ec7c;--kick:#806600;--navbg:rgba(250,246,227,.84);--shadow:0 2px 16px rgba(60,50,8,.07);--shadow2:0 20px 50px rgba(40,34,8,.16);
+  --grad:linear-gradient(90deg,#161616,#161616);--serif:"Fraunces","Iowan Old Style",Georgia,serif}
+body.dark{--bg:#0b0b0a;--card:#1c1c1a;--ink:#f2ec7c;--onink:#111;--kick:#f2ec7c;--navbg:rgba(14,14,12,.82);--grad:linear-gradient(90deg,#f2ec7c,#f2ec7c)}
+.hero h1,.sechead h2,.tile h3,.gamehead h2,.levelcard h3,.plan h3,.quiz h3,.finish h2,.ovcard h2,.acard h3,.prompt{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
+.g{background:linear-gradient(180deg,transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);-webkit-background-clip:border-box;background-clip:border-box;color:var(--fg);padding:0 .06em;border-radius:3px}
+body.dark .g{background:none;color:var(--hl)}
+.kicker{color:var(--kick)}
+.btn.pri,.navcta,.mic{background:var(--ink);color:var(--onink)}
+.btn.pri:hover{filter:none;opacity:.86}
+.tag,.badge,.pn{background:var(--ink);color:var(--onink)}
+.beta{color:var(--fg);border-color:var(--fg)}
+.ring{background:conic-gradient(var(--ink) calc(var(--p)*1%),var(--fill2) 0)}
+.ring b{font-family:var(--serif)}
+.lbar i,.bar i{background:var(--ink)}
+.note .ico{background:var(--ink);color:var(--hl)}
+.rail span.now{border-color:var(--ink)}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#0b0b0b;overflow:hidden;flex:none}
+.mark img{width:26px;height:26px;object-fit:contain;display:block}
+.logo{gap:10px}
+.logo small{font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--fg2);letter-spacing:0;margin-left:2px}
+@media (max-width:760px){.logo small{display:none}}
+.heroimg .cap{font-family:var(--serif)}
+.arena .btn.pri,.ctl .btn.pri,.chal .btn.pri,.ovcard .btn.pri,.acard .btn.pri{background:#f2ec7c;color:#111}
+.steps span.now{background:#f2ec7c;color:#111}
+.links a.on{background:var(--fill2)}
+.foot .brandline{display:flex;align-items:center;gap:10px}
+.foot .mark{width:24px;height:24px;border-radius:7px}.foot .mark img{width:19px;height:19px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <canvas id="fx"></canvas>
 <div id="alarm"></div>
 <header class="nav"><div class="in">
-  <a class="logo" href="#home" id="homeBtn"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="7" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset="1" stop-color="#b03bd4"/></linearGradient></defs><path d="M13.6 5 10.4 19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Chunk It<span class="beta">Beta</span></a>
+  <a class="logo" href="#home" id="homeBtn"><span class="mark"><img src="img/brand_mark.png" alt="Transcend Learning"></span>Chunk It<span class="beta">Beta</span><small>by Transcend Learning</small></a>
   <nav class="links" aria-label="Sections"><a href="#train">Train</a><a href="#stories">Stories</a><a href="#arcade">Arcade</a><a href="#progress">Progress</a></nav>
   <span class="navstat">Level <b id="navLv">1</b> · XP <b id="xp">0</b></span>
   <button class="navcta" id="navGo">Start</button>
 </div></header>
 <main id="view"></main>
-<footer class="foot"><div class="in"><span>Chunk It · built for Raff and Lisa</span><span>Don't guess. Chunk it. Flip it.</span><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
+<footer class="foot"><div class="in"><span class="brandline"><span class="mark"><img src="img/brand_mark.png" alt=""></span>Chunk It · by Transcend Learning · empathy-led tutoring</span><span>Don't guess. Chunk it. Flip it.</span><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
 
 <script src="shots.js"></script>
 <script src="rush.js"></script>
