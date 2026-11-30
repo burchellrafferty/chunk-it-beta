@@ -571,7 +571,7 @@ function speakSeq(items,rate,onEach,done){const fallback=()=>{items.forEach((_,i
 const SAY={d:null,h:{}};
 // Outside Claude, fall back to the browser's own speech recognition (Chrome, Edge, Safari), wrapped to look like Claude's dictation
 function webSpeechAdapter(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,act=false;const H={final:[],partial:[],state:[]};const emit=(k,v)=>H[k].forEach(f=>f(v));
-  return{start(){return new Promise((res,rej)=>{try{rec=new SR();rec.lang='en-AU';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  return{start(){return new Promise((res,rej)=>{try{rec=new SR();rec.lang='en-AU';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
       rec.onstart=()=>{act=true;emit('state',{state:'listening'});res()};
       rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}if(part)emit('partial',{text:part});if(fin)emit('final',{text:' '+fin})};
       rec.onerror=ev=>{const c=/not-allowed|service-not-allowed/.test(ev.error)?'not_granted':ev.error==='no-speech'||ev.error==='aborted'?'stopped':'upstream_error';if(!act){emit('state',{state:'idle',reason:c});rej({code:c})}else{act=false;emit('state',{state:'idle',reason:c})}};
@@ -594,15 +594,18 @@ function judgeSpeech(heard,W){const toks=heard.toLowerCase().replace(/[^a-z\s]/g
 const micReason=c=>({not_granted:'The microphone is switched off for this page. Lisa can mark it with the buttons instead.',dismissed:'Tap the mic again and choose Allow.',unavailable:'Speaking isn\'t available on this device. Lisa can mark it instead.',rate_limited:'Mic is busy. Try again in a moment.',upstream_error:'The mic had a hiccup. Try again.'}[c]||'Didn\'t catch that. Try again.');
 function bindMic(btn,W,out,cb){if(!btn)return;btn.onclick=()=>{const d=SAY.d;if(!d){out.textContent=micReason('unavailable');return}
   if(d.active()){d.stop();return}
-  let text='',done=false;
-  SAY.h.partial=t=>{if(t)out.innerHTML=`Hearing <b>“${esc(t)}”</b>`};
-  SAY.h.final=t=>{text+=t;clearTimeout(SAY.h.tm);SAY.h.tm=setTimeout(()=>{try{d.stop()}catch(e){}},650)};
-  SAY.h.state=e=>{btn.classList.toggle('on',e.state!=='idle');btn.querySelector('span').textContent=e.state==='idle'?'Tap and say the word':'Listening… say it now';
-    if(e.state==='idle'&&!done){done=true;SAY.h={};const res=judgeSpeech(text.trim(),W);
+  // Patient listening: up to 1 minute. Waits 20 s for him to start, 6 s of quiet after he speaks,
+  // stops straight away once the right word is heard, or when he taps the mic again.
+  let text='',done=false;const MAXMS=60000,START_WAIT=20000,QUIET=6000;
+  const quiet=ms=>{clearTimeout(SAY.h.tm);SAY.h.tm=setTimeout(()=>{try{d.stop()}catch(e){}},ms)};
+  SAY.h.partial=t=>{if(t){out.className='heard';out.innerHTML=`Hearing <b>“${esc((text+' '+t).trim())}”</b>`;quiet(QUIET)}};
+  SAY.h.final=t=>{text+=t;out.className='heard';out.innerHTML=`Hearing <b>“${esc(text.trim())}”</b>`;if(judgeSpeech(text,W).kind==='ok'){clearTimeout(SAY.h.tm);try{d.stop()}catch(e){}}else quiet(QUIET)};
+  SAY.h.state=e=>{btn.classList.toggle('on',e.state!=='idle');btn.querySelector('span').textContent=e.state==='idle'?'Tap and say the word':'Listening… tap again when you’re done';
+    if(e.state==='idle'&&!done){done=true;clearTimeout(SAY.h.tm);clearTimeout(SAY.h.max);SAY.h={};const res=judgeSpeech(text.trim(),W);
       if(res.kind==='none'){out.className='heard';out.textContent=e.reason&&!['stopped','viewer_stopped'].includes(e.reason)?micReason(e.reason):'Didn\'t catch that. Tap the mic and say it again.';cb(res);return}
       out.className='heard '+(res.kind==='ok'?'ok':'bad');out.innerHTML=res.kind==='ok'?`✓ I heard <b>“${esc(res.heard)}”</b>`:`I heard <b>“${esc(res.heard)}”</b>`;cb(res)}};
-  d.start().catch(err=>{if(!done){done=true;SAY.h={};btn.classList.remove('on');out.textContent=micReason(err.code)}});
-  setTimeout(()=>{if(!done&&d.active())d.stop()},7000)}}
+  d.start().catch(err=>{if(!done){done=true;clearTimeout(SAY.h.tm);clearTimeout(SAY.h.max);SAY.h={};btn.classList.remove('on');out.textContent=micReason(err.code)}});
+  quiet(START_WAIT);SAY.h.max=setTimeout(()=>{if(!done&&d.active())d.stop()},MAXMS)}}
 
 // ---------- RANDOM-TAPPING DETECTOR ----------
 const GUARD={taps:[],until:0,ctx:null};
