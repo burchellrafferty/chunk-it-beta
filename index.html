@@ -485,6 +485,7 @@ body.dark .g{background:none;color:var(--hl)}
 .helppanel label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.88rem;margin-bottom:8px}
 .hphead{display:flex;align-items:center;gap:10px}.hphead .sub{flex:1;font-size:.82rem}.hphead .x{border:0;background:var(--fill);width:30px;height:30px;border-radius:50%}
 .helppanel{overflow-y:auto}.helppanel>*{flex-shrink:0}
+.macdl{display:flex;align-items:center;gap:22px;padding:26px}.macdl img{width:72px;height:72px;border-radius:18px}.macdl>div{flex:1}.macdl h3{font-family:var(--serif);font-size:1.6rem;margin:4px 0}@media(max-width:700px){.macdl{flex-direction:column;text-align:center}}
 .hplog{flex:1 1 auto;flex-shrink:1;min-height:160px;max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
 .hpmsg{max-width:86%;padding:9px 13px;border-radius:16px;font-size:.92rem;line-height:1.4}.hpmsg.bot{background:var(--fill)}.hpmsg.me{align-self:flex-end;background:#161616;color:#faf6e3}
 .hpform{display:flex;gap:8px}.hpform input{flex:1}
@@ -554,7 +555,7 @@ body.dark .g{background:none;color:var(--hl)}
 </div></header>
 <main id="view"></main>
 <button class="wbfab" id="wbfab" hidden aria-label="Open the chunk and flip toolkit for this word">✎ Chunk it · Flip it</button>
-<footer class="foot"><div class="in"><span class="brandline"><span class="mark"><img src="img/brand_mark.png" alt=""></span>Chunk It · Powered by <span class="tl">Transcend Learning</span> and <span class="rhq">Raff HQ</span></span><span>Don't guess. Chunk it. Flip it.</span><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
+<footer class="foot"><div class="in"><span class="brandline"><span class="mark"><img src="img/brand_mark.png" alt=""></span>Chunk It · Powered by <span class="tl">Transcend Learning</span> and <span class="rhq">Raff HQ</span></span><span>Don't guess. Chunk it. Flip it.</span><a class="btn link" href="https://burchellrafferty.github.io/chunk-it-beta/ChunkIt-Mac.zip" style="padding:0;font-size:.78rem">Mac app</a><button class="btn link" id="muteBtn" style="padding:0;font-size:.78rem">Sound on</button></div></footer>
 
 <script src="shots.js"></script>
 <script src="rush.js"></script>
@@ -1010,6 +1011,7 @@ function homePage(){
   <section class="section"><div class="sechead"><h2>Stories.</h2><p>Short reads packed with shun words. Tap a word to chunk it. Say it. Answer three questions.</p></div>
     <div class="tiles">${STORIES.slice(0,3).map(s=>`<a class="tile" href="#story-${s.id}"><div class="timg"><img src="img/${s.pic}.jpg" alt="" loading="lazy"></div><div class="tbody"><span class="eyebrow">Level ${s.lv}</span><h3>${s.title}</h3><span class="more">Read the story ›</span></div></a>`).join('')}</div>
     <div class="row center" style="margin-top:24px"><a class="btn" href="#stories">All stories</a></div></section>
+  ${/ChunkItMac/.test(navigator.userAgent)?'':`<section class="section"><div class="card macdl"><img src="img/brand_mark.png" alt=""><div><span class="eyebrow">New · Mac app</span><h3>Chunk It on your Mac.</h3><p class="sub">Its own window and Dock icon. Works on Intel and Apple silicon Macs, from OS X El Capitan (10.11) to the newest macOS. Your progress carries over to the app's own window once you sign in there.</p></div><a class="btn pri lg" href="https://burchellrafferty.github.io/chunk-it-beta/ChunkIt-Mac.zip" download>Download for Mac</a></div><p class="sub center" style="margin-top:10px">First open: right-click the app, choose <b>Open</b>, then <b>Open</b> again. It's a beta, so it isn't from the App Store yet.</p></section>`}
   <section class="section"><div class="sechead"><h2>Every word.</h2><p>Tap any word to run a mission on just that one.</p></div>
     <div class="gallery">${WORDS.map(W=>`<button class="gw" data-w="${W.w}"><img src="${img(W.w)}" alt="" loading="lazy"><div><b>${shunHL(W.w)} ${S.gotIt.includes(W.w)?'<span class="chk">✓</span>':''}</b><span>${W.c.join(' | ')}</span></div></button>`).join('')}</div></section>
   <div class="note"><div class="ico">L</div><p><b>Lisa's rule.</b> Get off the guess train. Find the vowel, try it long, try it short: which one lands you there? Then chunk it, chunk it, chunk it. If you hear a guess, hit <b>Caught a guess</b> (or press G).</p></div></div>`;
