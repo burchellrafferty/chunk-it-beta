@@ -1,0 +1,19 @@
+# Chunk It
+
+> Chunk It is a reading trainer for -tion, -ssion and other "shun" words, and the phonics that come before them (short and long vowels, Magic E, Bossy R, suffixes). It is made by Transcend Learning (a tutoring service in Torquay, Victoria, Australia) and Raff HQ. It is in beta.
+
+The method, in Transcend Learning's words: "Don't guess. Chunk it. Flip it."
+
+- Chunk: draw lines in the word. Always cut just before the shun ending, then make groups of 2 or 3 letters.
+- Flip: find the vowel and try it short or long, with the whole word visible.
+
+## What's inside
+- Guided practice: chunk, flip, spell and read aloud, with an adaptive level.
+- Stories built from the target words.
+- Arcade games (Hoops, Rush Hour, Penalty Shootout, Set Shot, Chunk Slice, Vowel Run, and Guess Train in 3D). Every game asks a reading question before you can play on, and game time runs one minute at a go.
+- Progress tracking for students, tutors and parents.
+
+## Notes
+- Accounts are saved on the device only during the beta.
+- Website: https://burchellrafferty.github.io/chunk-it-beta/
+- Transcend Learning: https://www.transcendlearning.com.au/

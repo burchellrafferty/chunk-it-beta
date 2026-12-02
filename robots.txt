@@ -1,0 +1,5 @@
+# Chunk It is in beta. Pages carry a noindex tag until launch, so crawlers (including AI crawlers) are allowed in to read it.
+User-agent: *
+Allow: /
+
+Sitemap: https://burchellrafferty.github.io/chunk-it-beta/sitemap.xml

@@ -15,18 +15,21 @@ function welcomePage(){
   document.body.classList.remove('dark');ACCOUNT.ensureTest();const profs=Object.values(ACCOUNT.all()).filter(p=>!p.test);
   view.innerHTML=`<div class="enter"><section class="hero"><div class="kicker">Welcome to Chunk It · beta</div><h1>Don't guess. <span class="g">Chunk it. Flip it.</span></h1><p>Make an account so Chunk It can learn your level, or jump straight in with the test account.</p></section>
    <div class="authgrid">
-    <form class="card auth" id="signup" autocomplete="off"><span class="eyebrow">New here</span><h3>Create an account</h3>
+    <form class="card auth" id="signup" autocomplete="off"><span class="eyebrow">New here <span class="beta-pill">Beta</span></span><h3>Create an account</h3><p class="sub" style="margin-top:-4px">Set up with a parent, guardian or tutor beside you.</p>
       <label>First name or nickname<input id="su_name" maxlength="24" required placeholder="e.g. Raff"></label>
       <label>Year level<select id="su_year">${YEARS.map(y=>`<option ${y==='Year 8'?'selected':''}>${y}</option>`).join('')}</select></label>
       <label>4-digit PIN <span class="sub">(optional)</span><input id="su_pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••"></label>
-      <label class="chk"><input type="checkbox" id="su_ok" required> I agree to the <a href="#terms">Terms of Use</a> and <a href="#privacy">Privacy Policy</a>. Under 18? Ask a parent or tutor first.</label>
+      <div class="su-safe"><b>What we keep:</b> a first name or nickname, a year level and reading progress. It stays in this browser on this device. No email, no surname, no ads.</div>
+      <label class="chk" id="su_parent_row"><input type="checkbox" id="su_parent"> <span>I'm the student's <b>parent, guardian or tutor</b>, and I'm happy for them to use Chunk It.</span></label>
+      <label class="chk"><input type="checkbox" id="su_ok" required> <span>I agree to the <a href="#terms">Terms of Use</a> and <a href="#privacy">Privacy Policy</a>.</span></label>
       <button class="btn pri lg" type="submit">Create account</button><p class="msg" id="su_msg"></p></form>
     <div class="card auth"><span class="eyebrow">Been here before</span><h3>Log in</h3>
       ${profs.length?`<div class="plist">${profs.map(p=>`<button class="pbtn" data-id="${p.id}"><span class="av">${esc(p.name[0]||'?').toUpperCase()}</span><span><b>${esc(p.name)}</b><small>${esc(p.year)}</small></span></button>`).join('')}</div><div id="pinbox" hidden><label>PIN<input id="li_pin" inputmode="numeric" maxlength="4"></label><button class="btn pri" id="li_go">Log in</button></div><p class="msg" id="li_msg"></p>`:'<p class="sub">No accounts on this device yet. Create one, or use the test account.</p>'}
       <hr><span class="eyebrow">Just looking?</span><h3>Test account</h3><p class="sub">Everything unlocked, no sign-up. Anyone with the link can use it.</p><button class="btn lg" id="testgo">Use the test account</button></div>
    </div><p class="sub center" style="margin-top:20px">Beta: accounts are saved in this browser on this device only.</p></div>`;
-  $('#signup').onsubmit=e=>{e.preventDefault();const name=$('#su_name').value.trim(),pin=$('#su_pin').value.trim();if(!name)return;if(pin&&!/^\d{4}$/.test(pin)){$('#su_msg').textContent='The PIN needs to be 4 numbers, or leave it empty.';return}
-    const id='p'+Date.now().toString(36);ACCOUNT.save({id,name,year:$('#su_year').value,pin:pin||null,placed:false,created:Date.now()});ACCOUNT.use(id,'placement')};
+  const kid=()=>$('#su_year').value!=='Adult / tutor';const syncParent=()=>{$('#su_parent_row').hidden=!kid();$('#su_parent').required=kid()};$('#su_year').onchange=syncParent;syncParent();
+  $('#signup').onsubmit=e=>{e.preventDefault();const name=$('#su_name').value.trim(),pin=$('#su_pin').value.trim();if(!name)return;if(kid()&&!$('#su_parent').checked){$('#su_msg').textContent='A parent, guardian or tutor needs to tick the box first.';return}if(pin&&!/^\d{4}$/.test(pin)){$('#su_msg').textContent='The PIN needs to be 4 numbers, or leave it empty.';return}
+    const id='p'+Date.now().toString(36);ACCOUNT.save({id,name,year:$('#su_year').value,pin:pin||null,placed:false,created:Date.now(),consent:{terms:'2026-12-01',adult:kid()?'parent-guardian-tutor':'self',at:Date.now()}});ACCOUNT.use(id,'placement')};
   let pick=null;view.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>{const p=ACCOUNT.all()[b.dataset.id];pick=p;view.querySelectorAll('.pbtn').forEach(x=>x.classList.toggle('on',x===b));if(p.pin){$('#pinbox').hidden=false;$('#li_pin').focus()}else ACCOUNT.use(p.id,p.placed?'home':'placement')});
   const li=$('#li_go');if(li)li.onclick=()=>{if(!pick)return;if($('#li_pin').value===pick.pin)ACCOUNT.use(pick.id,pick.placed?'home':'placement');else $('#li_msg').textContent='That PIN doesn’t match. Try again.'};
   $('#testgo').onclick=()=>ACCOUNT.use('test','home')}
