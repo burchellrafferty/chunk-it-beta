@@ -584,6 +584,7 @@ body.dark .g{background:none;color:var(--hl)}
 <script src="units.js"></script>
 <script src="help.js"></script>
 <script src="train.js"></script>
+<script src="fuel.js"></script>
 <script>
 // ---------- WORDS ----------
 // c = chunks (Lisa's style), p = how each chunk is said when stretching, v = key vowel index (right before "shun"), s = short/long
@@ -996,7 +997,7 @@ const ARCADE=[{h:'hoops',pic:'cover_hoops',tag:'Basketball',name:'Hoops',desc:'7
   {h:'footy',pic:'cover_footy',tag:'Aussie rules',name:'Set Shot',desc:'Ten kicks through the big sticks, with real wind. Goal is 6, behind is 1.',best:'best_footy'},
   {h:'slice',pic:'hero',tag:'Real time · chunking',name:'Chunk Slice',desc:'Words fly up the screen. Swipe through them at the chunk lines before they fall.',best:'best_slice'},
   {h:'guesstrain',pic:'cover_train',tag:'3D · chunk and flip',name:'Guess Train',desc:'Real 3D. Steer onto the track that chunks the word right, and stay ahead of the red Guess Train.',best:'best_train'},
-  {h:'runner',pic:'motion',tag:'Real time · vowels',name:'Vowel Run',desc:'A night road at speed. Steer into the short or long gate for each word.',best:'best_runner'}];
+  {h:'fuel',pic:'cover_fuel',tag:'3D racing · chunk and flip',name:'Fuel Rush',desc:'Keep your tank full. Read the word at every petrol station, or the police close in.',best:'best_fuel'}];
 const arcadeCards=()=>`<div class="arcade-grid">${ARCADE.map(g=>`<a class="acard" href="#${g.h}"><img src="img/${g.pic}.jpg" alt="" onerror="this.remove()"><div class="txt"><span class="eyebrow">${g.tag} · ${diffName(gd(g.h==='hoops'?'hoops':g.h==='rush'?'rush':g.h).d)}</span><h3>${g.name}</h3><p>${g.desc}</p><div class="row"><span class="btn pri">Play</span><span class="best">Best ${store.get(g.best,0)}</span></div></div></a>`).join('')}</div>`;
 function modeTile(go,pic,eyebrow,title,desc,demo,feature){return `<button class="tile ${feature?'feature':''}" data-go="${go}"><div class="timg"><img src="img/${pic}.jpg" alt="" loading="lazy"></div><div class="tbody"><span class="eyebrow">${eyebrow}</span><h3>${title}</h3><p>${desc}</p><div class="demo">${demo}</div><span class="more">${feature?'Start a mission':'Play'} ›</span></div></button>`}
 function segHTML(){return `<div class="seg" role="group" aria-label="Word level">${Object.entries(SETS).map(([k,v])=>`<button data-set="${k}" aria-pressed="${S.set===k}">${v.name}<small>${v.sub}</small></button>`).join('')}</div>`}
@@ -1082,8 +1083,8 @@ function timesUp(){const a=$('#arena');stopGames();hsfx.buzzer();if(!a)return;a.
   $('#tuRead').onclick=()=>{go('train');setTimeout(()=>mission(),60)}}
 
 // ---------- ROUTER ----------
-const DARK=new Set(['arcade','hoops','rush','penalty','footy','slice','runner','guesstrain']);
-const TITLES={home:'Chunk It · Don\'t guess. Chunk it. Flip it.',train:'Train · Chunk It',stories:'Stories · Chunk It',arcade:'Arcade · Chunk It',units:'Units · Chunk It',progress:'Progress · Chunk It',placement:'Quick check · Chunk It',terms:'Terms of Use · Chunk It',privacy:'Privacy Policy · Chunk It',login:'Sign up or log in · Chunk It',hoops:'Hoops · Chunk It',rush:'Rush Hour · Chunk It',penalty:'Penalty Shootout · Chunk It',footy:'Set Shot · Chunk It',slice:'Chunk Slice · Chunk It',runner:'Vowel Run · Chunk It',guesstrain:'Guess Train · Chunk It'};
+const DARK=new Set(['arcade','hoops','rush','penalty','footy','slice','runner','guesstrain','fuel']);
+const TITLES={home:'Chunk It · Don\'t guess. Chunk it. Flip it.',train:'Train · Chunk It',stories:'Stories · Chunk It',arcade:'Arcade · Chunk It',units:'Units · Chunk It',progress:'Progress · Chunk It',placement:'Quick check · Chunk It',terms:'Terms of Use · Chunk It',privacy:'Privacy Policy · Chunk It',login:'Sign up or log in · Chunk It',hoops:'Hoops · Chunk It',rush:'Rush Hour · Chunk It',penalty:'Penalty Shootout · Chunk It',footy:'Set Shot · Chunk It',slice:'Chunk Slice · Chunk It',runner:'Vowel Run · Chunk It',guesstrain:'Guess Train · Chunk It',fuel:'Fuel Rush · Chunk It'};
 function route(){stopGames();stopGameClock();document.querySelectorAll('.wb').forEach(x=>x.remove());window.WB_OPEN=false;setCurWord(null);document.querySelectorAll('body > .sheet').forEach(s=>s.remove());BOT.onFlag=null;GUARD.ctx=null;if('speechSynthesis' in window)speechSynthesis.cancel();if(SAY.d&&SAY.d.active())SAY.d.stop();
   const h=location.hash.slice(1);document.body.classList.toggle('dark',DARK.has(h));document.title=h.startsWith('story-')?'Story · Chunk It':(!ACCOUNT.current()&&!['terms','privacy'].includes(h)&&!(window.PUBLIC_ROUTES&&PUBLIC_ROUTES[h||'home']))?TITLES.login:(TITLES[h]||TITLES.home);document.querySelectorAll('#pmenu').forEach(x=>x.remove());
   if(h==='terms'||h==='privacy'){legalPage(h);scrollTo({top:0});markNav(h);return}
@@ -1091,9 +1092,9 @@ function route(){stopGames();stopGameClock();document.querySelectorAll('.wb').fo
   if(!ACCOUNT.current()||h==='login'){welcomePage();scrollTo({top:0});markNav('login');return}
   if(window.EXTRA_ROUTES&&EXTRA_ROUTES[h||'home']){EXTRA_ROUTES[h||'home']();scrollTo({top:0});markNav(h||'home');return}
   if(h==='placement'){placementPage();scrollTo({top:0});return}
-  if(h.startsWith('story-'))storyView(h.slice(6));else({home:homePage,train:trainPage,stories:storiesPage,arcade:arcadePage,hoops,rush,penalty:()=>kick('soccer'),footy:()=>kick('footy'),slice,runner,guesstrain:guessTrain,units:unitsPage,progress:progressPage}[h]||homePage)();
+  if(h.startsWith('story-'))storyView(h.slice(6));else({home:homePage,train:trainPage,stories:storiesPage,arcade:arcadePage,hoops,rush,penalty:()=>kick('soccer'),footy:()=>kick('footy'),slice,runner,guesstrain:guessTrain,fuel:fuelRush,units:unitsPage,progress:progressPage}[h]||homePage)();
   markNav(h);scrollTo({top:0})}
-const NAVMAP={'':'home',train:'reading',units:'reading',progress:'reading',placement:'reading',hoops:'arcade',rush:'arcade',penalty:'arcade',footy:'arcade',slice:'arcade',runner:'arcade',guesstrain:'arcade',dice:'maths'};
+const NAVMAP={'':'home',train:'reading',units:'reading',progress:'reading',placement:'reading',hoops:'arcade',rush:'arcade',penalty:'arcade',footy:'arcade',slice:'arcade',runner:'arcade',guesstrain:'arcade',fuel:'arcade',dice:'maths'};
 function markNav(h){const k=h.startsWith('story-')?'stories':(NAVMAP[h]||h);document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k))}
 function home(){saveReport();route()}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
@@ -1105,5 +1106,6 @@ addEventListener('DOMContentLoaded',()=>{if(ACCOUNT.current()&&!ACCOUNT.profile(
 </script>
 <script src="pages.js"></script>
 <script src="premium.js"></script>
+<script src="experience.js"></script>
 </body>
 </html>
