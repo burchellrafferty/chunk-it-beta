@@ -1,6 +1,6 @@
 // HELP: an assistant that answers questions (Claude inside the Claude app, a built-in guide everywhere else),
 // bug reports, the cookie and storage notice, and the beta Terms of Use and Privacy Policy.
-const SUPPORT_EMAIL='transcendlearningau@gmail.com';
+const SUPPORT_EMAIL='kingraffy@outlook.com';
 let SAMPLE=null;if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>SAMPLE=s).catch(()=>{});
 const HELP_GUIDE=`Chunk It is a reading app by Transcend Learning and Raff HQ for teenagers learning to read multi-syllable words.
 Method: Don't guess. Chunk it. Flip it. Chunk = draw lines to split a word into chunks (always one line just before the "shun" ending, then groups of 2 or 3 letters; many chunkings are fine). Flip it = find the vowel, try it short then long, and pick the one that makes a real word.
