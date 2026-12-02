@@ -10,7 +10,7 @@ The method, in Transcend Learning's words: "Don't guess. Chunk it. Flip it."
 ## What's inside
 - Guided practice: chunk, flip, spell and read aloud, with an adaptive level.
 - Stories built from the target words.
-- Arcade games (Hoops, Rush Hour, Penalty Shootout, Set Shot, Chunk Slice, Vowel Run, and Guess Train in 3D). Every game asks a reading question before you can play on, and game time runs one minute at a go.
+- Games: Chunk Island (explore a 3D island and read word stones), Fuel Rush (3D racing), Guess Train (3D trains), Hoops, Penalty Shootout, Set Shot, Chunk Slice and Rush Hour, plus Dice Times for maths. Every game asks a reading question before you can play on, and most games run one minute at a go, then three quick words unlock the next.
 - Progress tracking for students, tutors and parents.
 
 ## Notes

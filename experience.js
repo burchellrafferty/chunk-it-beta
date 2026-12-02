@@ -3,15 +3,16 @@
 // Loaded last; overrides routes from pages.js and premium.js.
 
 // ---------- shared bits ----------
-(function(){const pri=['fuel','guesstrain','hoops','slice','penalty','footy','rush'];ARCADE.sort((x,y)=>(pri.indexOf(x.h)+99)%99-(pri.indexOf(y.h)+99)%99)})();
+(function(){const pri=['island','fuel','guesstrain','hoops','slice','penalty','footy','rush'];ARCADE.sort((x,y)=>(pri.indexOf(x.h)+99)%99-(pri.indexOf(y.h)+99)%99)})();
 const GAME_ORDER=()=>ARCADE.map(g=>g.h);
 const coverOf=h=>(ARCADE.find(g=>g.h===h)||{}).pic||'hero';
 const nameOf=h=>(ARCADE.find(g=>g.h===h)||{}).name||'Game';
 FAQ.unshift(
+ [/island|explore|walk|crystal|lighthouse|stone/i,'Chunk Island: walk around with WASD or the arrow keys (or the joystick on a tablet) and drag to look around. Find the glowing word stones, press E and read the word to earn a crystal. 3 crystals open the bridge, 6 open the cliff gate, and 8 light the lighthouse.'],
  [/fuel|racing|race|car|petrol|police/i,'Fuel Rush: drive the highway and dodge traffic. Your petrol runs down, so at each station you read the word and pick the right chunks or vowel sound to fill up. Wrong answers, an empty tank or a too-fast guess bring the police closer. Three strikes and you\'re busted.'],
  [/what is chunk|what.*about|how does (it|chunk it) work/i,'Chunk It helps you read big words without guessing. Chunk the word into pieces, flip the vowel short or long, then read it out loud. You earn game time by reading.'],
  [/why.*read|read first|game time|minute/i,'Games are the reward for reading. Each game runs for a minute, then you read three quick words to unlock the next one. That way you get better at reading while you play.'],
- [/which game|best game|favourite|favorite|games/i,'Try Fuel Rush (racing) or Guess Train (3D trains) first. Hoops, Penalty Shootout and Set Shot are sports games, Chunk Slice is fast swiping, and Dice Times is maths.']);
+ [/which game|best game|favourite|favorite|games/i,'Try Chunk Island (explore a 3D island), Fuel Rush (racing) or Guess Train (3D trains) first. Hoops, Penalty Shootout and Set Shot are sports games, Chunk Slice is fast swiping, and Dice Times is maths.']);
 
 // ---------- GET STARTED (logged out) ----------
 function getStarted(){
@@ -204,4 +205,14 @@ html.a-font body,html.a-font p,html.a-font button,html.a-font input,html.a-font 
 html.a-hc body{background:#fff!important;color:#000}html.a-hc .card,html.a-hc .si-card,html.a-hc .db-tile,html.a-hc .ncard,html.a-hc .h4-card{border:2px solid #000}html.a-hc .sub,html.a-hc p{color:#000!important}html.a-hc a{color:#0033cc}
 html.a-rm *,html.a-rm *::before,html.a-rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a-ul a{text-decoration:underline!important}
+.ci-arena{background:#5aa7ee}.ci-hud{position:absolute;top:14px;left:14px;right:14px;z-index:5;display:flex;justify-content:space-between;gap:10px;pointer-events:none;flex-wrap:wrap}
+.ci-cry{display:flex;gap:6px;background:rgba(0,0,0,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;padding:10px 12px}.ci-cry i{width:14px;height:18px;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);background:rgba(255,255,255,.3)}.ci-cry i.on{background:#5fd0ff;box-shadow:0 0 10px #5fd0ff}
+.ci-obj{background:rgba(0,0,0,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;padding:8px 14px;text-align:right;color:#fff}.ci-obj b{display:block;font-size:15px}.ci-obj span{font-size:13px;opacity:.85}
+.ci-compass{position:absolute;top:74px;left:50%;transform:translateX(-50%);z-index:5;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.42);backdrop-filter:blur(14px);display:grid;place-items:center;pointer-events:none;transition:opacity .3s}
+.ci-compass i{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:20px solid #ffd60a;transition:transform .1s}
+.ci-prompt{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:6;background:rgba(255,255,255,.95);color:#161616;border-radius:999px;padding:10px 18px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);pointer-events:none}.ci-prompt kbd{background:#161616;color:#fff;border-radius:6px;padding:2px 7px;font:700 13px Inter,sans-serif}
+.ci-stick{position:absolute;left:20px;bottom:20px;z-index:6;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);display:none;place-items:center;touch-action:none}.ci-stick i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.85)}
+.ci-act{position:absolute;right:22px;bottom:30px;z-index:6;width:84px;height:84px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font:700 16px Inter,sans-serif;display:none}.ci-act.on{background:#ffd60a;color:#161616}
+@media (pointer:coarse){.ci-stick{display:grid}.ci-act{display:block}.ci-prompt{bottom:130px}}
+.ci-card .ci-hear{margin-top:8px}
 `;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)})();
