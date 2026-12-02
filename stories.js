@@ -33,8 +33,8 @@ function storyView(id){
   const html=sentences.map((sen,i)=>`<span class="sen" data-i="${i}">${sen.split(/(\[\[.+?\]\])/).map(part=>{const m=part.match(/^\[\[(.+?)\]\]$/);return m?`<button class="tw" data-w="${m[1]}">${shunHL(m[1])}</button>`:shunHL(part)}).join('')}</span>`).join(' ');
   view.innerHTML=`<div class="enter story-view"><div class="gamehead"><a class="back" href="#stories">‹ Stories</a><h2>${s.title}</h2><span class="count">Level ${s.lv}</span></div>
    <div class="story-photo"><img src="img/${s.pic}.jpg" alt=""></div>
-   <div class="story-tools"><button class="btn pri" id="readme">Read it to me</button><span class="hunt" id="hunt">Shun words found: <b>0</b> of ${new Set(targets.map(t=>t.toLowerCase())).size}</span></div>
-   ${SHUN_KEY}<article class="story-text" id="stext">${html}</article>
+   <div class="story-tools"><button class="btn pri" id="readme">Read it to me</button><span class="hunt" id="hunt"${targets.length?'':' hidden'}>Shun words found: <b>0</b> of ${new Set(targets.map(t=>t.toLowerCase())).size}</span>${s.focus?`<span class="hunt">Focus: <b>${s.focus}</b></span>`:''}</div>
+   ${targets.length?SHUN_KEY:''}<article class="story-text" id="stext">${html}</article>
    <div class="sheet" id="sheet" hidden></div>
    <section class="quiz card" id="quiz"><span class="eyebrow">After you read</span><h3>Three quick questions.</h3><div id="qs"></div></section></div>`;
   document.body.appendChild($('#sheet'));
