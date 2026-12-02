@@ -215,4 +215,7 @@ html.a-ul a{text-decoration:underline!important}
 .ci-act{position:absolute;right:22px;bottom:30px;z-index:6;width:84px;height:84px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font:700 16px Inter,sans-serif;display:none}.ci-act.on{background:#ffd60a;color:#161616}
 @media (pointer:coarse){.ci-stick{display:grid}.ci-act{display:block}.ci-prompt{bottom:130px}}
 .ci-card .ci-hear{margin-top:8px}
+.ci-flash{position:absolute;inset:0;z-index:4;pointer-events:none;background:rgba(255,59,48,.0)}.ci-flash.on{animation:ciflash .6s ease-out}@keyframes ciflash{0%{background:rgba(255,59,48,.45)}100%{background:rgba(255,59,48,0)}}
+.ci-who{display:flex;flex-direction:column;gap:2px;text-align:left;background:#f2f2f7;border-radius:16px;padding:10px 14px;margin-bottom:10px}.ci-who b{font-size:14px}.ci-who span{font-size:15px;color:#3a3a3c}
+
 `;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)})();
