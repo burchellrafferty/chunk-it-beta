@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T05:57:49.575Z",
+ "updated": "2026-12-03T20:08:28.647Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -8,44 +8,156 @@
  ],
  "items": [
   {
-   "title": "APOD: 2026 December 2 – The Curious Case of Abell 35",
-   "summary": "APOD Science APOD APOD: 2026 December 2 – The… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
-   "link": "https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/",
+   "title": "Mountain Match",
+   "summary": "Mountain Match Two friends broke a Guinness world record by playing chess atop a 20,000-foot mountain. Americans Joshua Host, 44, and Adam Wininger, 32…",
+   "link": "https://www.timeforkids.com/g34/mountain-match/",
+   "source": "Time for Kids",
+   "topic": "The world",
+   "date": "2026-12-03T20:06:23.000Z"
+  },
+  {
+   "title": "Pixels & Parcels – Managing New Mexico’s Water with Landsat",
+   "summary": "When water is scarce, knowing exactly how it’s been used can make all the difference.",
+   "link": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-03T19:27:00.000Z"
+  },
+  {
+   "title": "First Portion of NASA Hybrid Jet Engine Project Yields Successes",
+   "summary": "For years, NASA has worked with industry partners to enable a hybrid aircraft engine that runs more efficiently than modern best-in-class engines. Now, with…",
+   "link": "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-03T18:00:00.000Z"
+  },
+  {
+   "title": "I Am Artemis: Patricia Ortiz",
+   "summary": "When the Orion capsule reentered Earth’s atmosphere during the historic Artemis II test flight, Patricia Ortiz was focused on the heat shield. Her team…",
+   "link": "https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-03T17:00:00.000Z"
+  },
+  {
+   "title": "Astronaut Installs IROSA",
+   "summary": "NASA astronaut Anil Menon installs an undeployed International Space Station Roll-Out Solar Array (IROSA) panel on the station’s exterior in this Nov. 5. 2026…",
+   "link": "https://www.nasa.gov/image-article/astronaut-installs-irosa/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-03T15:40:36.000Z"
+  },
+  {
+   "title": "KABOOM! How to study the science of explosions",
+   "summary": "Better understanding explosions' powerful bursts of energy could help protect people — and answer deep questions about the universe.",
+   "link": "https://www.snexplores.org/article/explosion-science",
+   "source": "Science News Explores",
+   "topic": "Environment",
+   "date": "2026-12-03T11:30:00.000Z"
+  },
+  {
+   "title": "Curiosity Blog, Sols 5084–5090: A Thanksgiving Plan Overflowing With Great Science",
+   "summary": "Written by Catherine O’Connell-Cooper, Research Scientist, APXS Strategic Planner and Payload Uplink/Downlink Lead, University New Brunswick, NB, Canada Earth…",
+   "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5084-5090-a-thanksgiving-plan-overflowing-with-great-science/",
    "source": "NASA",
    "topic": "Science",
-   "date": "2026-12-02T05:05:00.000Z"
+   "date": "2026-12-03T07:56:43.000Z"
   },
   {
-   "title": "Shades of Autumn and Winter in Japan",
-   "summary": "Early-season snowfall topped mountains whose slopes were still tinged with fall color.",
-   "link": "https://science.nasa.gov/earth/earth-observatory/shades-of-autumn-and-winter-in-japan/",
+   "title": "Curiosity Blog, Sols 5077-5083: Investigating the Layers",
+   "summary": "Written by Amelie Roberts, Research Scientist at Johns Hopkins University Earth planning date: Friday, Nov. 19, 2026 This week, Curiosity dedicated a large…",
+   "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5077-5083-investigating-the-layers/",
    "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-02T05:01:00.000Z"
+   "topic": "Science",
+   "date": "2026-12-03T07:12:31.000Z"
   },
   {
-   "title": "NASA Launches Foundation Model to Support Medical Research",
-   "summary": "Scientists at NASA have created BridgeRNA, an open-source machine learning model trained on biological data, opening the door for studies that could improve…",
-   "link": "https://science.nasa.gov/science-research/biological-foundation-model-open-source/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-01T20:00:48.000Z"
+   "title": "What is the Special Olympics?",
+   "summary": "More than 6,500 athletes will compete in 22 different sports across 12 days.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqj3k8vpve38o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Sport",
+   "date": "2026-12-03T06:35:00.000Z"
   },
   {
-   "title": "What’s Up: December 2026 Skywatching Tips from NASA",
-   "summary": "A Spacecraft Visit, a Meteor Shower, and a Supermoon Europa Clipper swings past Earth, the Geminids meteor shower peaks under dark skies, and a supermoon…",
-   "link": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/",
+   "title": "APOD: 2026 December 3 – The Dragon’s Egg",
+   "summary": "APOD Science APOD APOD: 2026 December 3 – The… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-3-the-dragons-egg/",
    "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-01T17:00:05.000Z"
+   "topic": "Science",
+   "date": "2026-12-03T05:05:00.000Z"
   },
   {
-   "title": "Hubble Spots Sea of Stars",
-   "summary": "An expanse of stars gleams in a rainbow of colors in this Nov. 25, 2026, image from NASA’s Hubble Space Telescope. This image, along with two others, focuses…",
-   "link": "https://www.nasa.gov/image-article/hubble-spots-sea-of-stars/",
+   "title": "America’s First Homestead Claim",
+   "summary": "The rectangular grid that covers portions of the U.S. Great Plains region is partly the result of the Homestead Act of 1862.",
+   "link": "https://science.nasa.gov/earth/earth-observatory/americas-first-homestead-claim/",
    "source": "NASA",
    "topic": "Space",
-   "date": "2026-12-01T16:13:32.000Z"
+   "date": "2026-12-03T05:01:00.000Z"
+  },
+  {
+   "title": "Kamille announced as UK entry for Eurovision 2027",
+   "summary": "The performer, whose real name is Camille Purcell, said she was \"still taking in\" the news, but that she was \"so ready\" to perform at the contest.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cv4gn9y9yy1zo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Music",
+   "date": "2026-12-02T22:44:38.000Z"
+  },
+  {
+   "title": "Spectacular stargazing sights to expect in December",
+   "summary": "The night sky is set to have some sights to behold in December for even a beginner stargazer with no telescope needed. There are four big events happening this…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cq23jekxp7jgo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Space",
+   "date": "2026-12-02T12:18:09.000Z"
+  },
+  {
+   "title": "Short-term help from AI can come with longer-term costs",
+   "summary": "Using AI for easy shortcuts makes it harder to later complete tasks without help — and more likely we’ll just give up.",
+   "link": "https://www.snexplores.org/article/ai-help-long-term-costs",
+   "source": "Science News Explores",
+   "topic": "Tech",
+   "date": "2026-12-02T11:30:00.000Z"
+  },
+  {
+   "title": "Meet the kids who've designed their town's Christmas lights",
+   "summary": "These creations have been put up in Walworth, London, as part of a special new project.",
+   "link": "https://www.bbc.co.uk/newsround/videos/cm3wg7q164plo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-02T10:41:35.000Z"
+  },
+  {
+   "title": "Women's World Cup play-offs: How did the home nations get on?",
+   "summary": "England, Scotland and Wales were all in World Cup qualifying action last night, but how did they do?",
+   "link": "https://www.bbc.co.uk/newsround/articles/c920xkpvgpx1o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Sport",
+   "date": "2026-12-02T09:40:00.000Z"
+  },
+  {
+   "title": "Homes flooded in parts of Wales after heavy rain",
+   "summary": "Wales has amber weather earning in place as heavy rain moves across the UK.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cw30gjj9z632o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Environment",
+   "date": "2026-12-02T09:35:35.000Z"
+  },
+  {
+   "title": "What are concert ticket touts, and why does the government want to stop them?",
+   "summary": "The government says it wants to make changes to the way concert and event tickets are resold, to stop very high prices and ticket touts grabbing tickets before…",
+   "link": "https://www.bbc.co.uk/newsround/articles/c60evdwge9nlo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Music",
+   "date": "2026-12-01T17:17:48.000Z"
+  },
+  {
+   "title": "King's Foundation: Can building dens help build confidence?",
+   "summary": "How the Grit residential teaches children and young people survival and resilience.",
+   "link": "https://www.bbc.co.uk/newsround/videos/cmn4k1xv72l8o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-01T16:31:06.000Z"
   },
   {
    "title": "Your Planet: Environmental news from around the world",
@@ -54,6 +166,14 @@
    "source": "BBC Newsround",
    "topic": "Environment",
    "date": "2026-12-01T15:53:51.000Z"
+  },
+  {
+   "title": "Send in your questions for author Holly Webb",
+   "summary": "Newsround is going to meet Holly to find out more and ask her your questions. What is it you would like to ask her? Let us know in the comments.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cm4gn95ezkylo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-01T14:39:29.000Z"
   },
   {
    "title": "Powerful storm brings flood risk to parts of California",
@@ -72,6 +192,38 @@
    "date": "2026-12-01T14:00:04.000Z"
   },
   {
+   "title": "The Cat in the Hat stars answer YOUR questions!",
+   "summary": "Shanequa met up with some of the of the main characters, America Ferrera who plays Carmen, Xochitl Gomez who plays Gabby and Bill Hader who plays the Cat in…",
+   "link": "https://www.bbc.co.uk/newsround/videos/cmedq6epzd0go?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Space",
+   "date": "2026-12-01T12:48:41.000Z"
+  },
+  {
+   "title": "Is your Christmas tree up? Send us a photo of your decorations!",
+   "summary": "Is your Christmas tree up? Have you got other festive decorations up around your home? Send us a photo and it might feature on Newsround!",
+   "link": "https://www.bbc.co.uk/newsround/articles/cr930w5vwv3jo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-01T12:48:35.000Z"
+  },
+  {
+   "title": "Queen Camilla to appear on official UK coin for first time",
+   "summary": "A new £5 coin will celebrate Queen Camilla's 80th birthday in 2027 and will be the first official UK coin to feature her portrait.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c8g463e2zy11o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-01T12:23:25.000Z"
+  },
+  {
+   "title": "Five famous football clubs get the stamp of approval",
+   "summary": "Royal Mail is releasing 10 stamps to celebrate five famous football clubs, featuring badges and legendary players and managers.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cm3egpppd580o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Sport",
+   "date": "2026-12-01T12:22:39.000Z"
+  },
+  {
    "title": "Dazzling award-winning photos reveal tiny hidden worlds",
    "summary": "Winners of this year’s Nikon Small World contest captured flying ink droplets, a molting tardigrade, an adorable jumping spider and more.",
    "link": "https://www.snexplores.org/article/dazzling-science-photos-nikon-2026",
@@ -88,52 +240,12 @@
    "date": "2026-12-01T09:36:25.000Z"
   },
   {
-   "title": "Oxford word of the year 2026: What is 'slopaganda'?",
-   "summary": "Oxford University Press has announced 'slopaganda' is its 2026 word of the year. But what does it mean?",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmglrgry6919o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-01T07:46:38.000Z"
-  },
-  {
-   "title": "Do you have a Christmas elf? We want to see your pictures.",
+   "title": "Do you have a Christmas elf? We want to see your pictures",
    "summary": "If you've been spotting any naughty elves around your home, we want to see what they've been doing. Send in a photo, and it might feature on Newsround.",
    "link": "https://www.bbc.co.uk/newsround/articles/cr1exeg7y95xo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-01T06:36:01.000Z"
-  },
-  {
-   "title": "APOD: 2026 December 1 – Asteroids Didymos and Dimorphos After Impact",
-   "summary": "APOD Science APOD APOD: 2026 December 1 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day…",
-   "link": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-01T05:05:00.000Z"
-  },
-  {
-   "title": "Nor’easter Churns Atlantic Waters",
-   "summary": "Coastal waters off North Carolina and the Mid-Atlantic appear colored with sediment in the wake of the potent November 2026 storm.",
-   "link": "https://science.nasa.gov/earth/earth-observatory/noreaster-churns-atlantic-waters/",
-   "source": "NASA",
-   "topic": "Environment",
-   "date": "2026-12-01T05:00:00.000Z"
-  },
-  {
-   "title": "Hubble Studies Galaxy Similar to Milky Way",
-   "summary": "A brilliant galaxy with a distinct galactic bar called NGC 4394 takes center stage in this NASA/ESA Hubble Space Telescope image released Nov. 24, 2026. With…",
-   "link": "https://www.nasa.gov/image-article/hubble-studies-galaxy-similar-to-milky-way/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-11-30T16:16:57.000Z"
-  },
-  {
-   "title": "Who could be BBC Young Sports Personality of the Year 2026?",
-   "summary": "The contenders, all aged 19, were announced live on the BBC Radio 1 Breakfast Show with Greg James and are champion cyclist Erin Boothman, snowboarding…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cq143ppvl0ndo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Sport",
-   "date": "2026-11-30T14:43:51.000Z"
   },
   {
    "title": "Government plans big changes to GCSEs for pupils in England",
@@ -160,14 +272,6 @@
    "date": "2026-11-30T11:30:00.000Z"
   },
   {
-   "title": "Spain looks set to get a new prime minister after election",
-   "summary": "Spain's conservative People's Party (PP) has claimed victory, ending Prime Minister Pedro Sánchez's eight years in power.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqx2wpkrx1p3o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-11-30T10:13:12.000Z"
-  },
-  {
    "title": "Who made it through to the Strictly 2026 quarter-finals?",
    "summary": "There are now just three competition weeks left of this series, before the Grand Final takes place on Saturday 19 December.",
    "link": "https://www.bbc.co.uk/newsround/articles/cwn70edyjvk8o?at_medium=RSS&at_campaign=rss",
@@ -192,28 +296,12 @@
    "date": "2026-11-30T06:25:18.000Z"
   },
   {
-   "title": "Delayed NY Thanksgiving parade beats the weather",
-   "summary": "The 100th Macy's Thanksgiving Day Parade made its way through New York City on Saturday 28 November, and big crowds turned out to watch celebrities, marching…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqvg2nyx2805o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-11-29T10:22:10.000Z"
-  },
-  {
    "title": "How often do you read just for fun?",
    "summary": "There's a plan to tell schools in England to give children more time in class to read for pleasure. We want to hear from you whether you love to read for fun…",
    "link": "https://www.bbc.co.uk/newsround/articles/c6greq2ex2xpo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-11-28T11:04:19.000Z"
-  },
-  {
-   "title": "What happens when you deliberately crash into an asteroid",
-   "summary": "Nasa conducted an experiment in 2022 to see if we could get asteroids out of the way of planet Earth should we ever need to. They did this by crashing into one…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqm2jkrj1x4do?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Space",
-   "date": "2026-11-27T16:22:46.000Z"
   },
   {
    "title": "Is a Christmas Day family smartphone ban a good idea?",
@@ -224,12 +312,12 @@
    "date": "2026-11-27T15:55:12.000Z"
   },
   {
-   "title": "Meet the new judge of Junior Bake Off for 2027",
-   "summary": "Ruby Bhogal is Junior Bake Off's brand new judge for the next series, which will air on Channel 4 in early 2027. She was a finalist on The Great British Bake…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cq8j4pxkrx4yo?at_medium=RSS&at_campaign=rss",
+   "title": "Five Gladiators who won't be back for new series",
+   "summary": "Five fan favourites will not be entering the Gladiators arena for series four in 2027",
+   "link": "https://www.bbc.co.uk/newsround/articles/cmn4k735817vo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2026-11-27T11:04:38.000Z"
+   "date": "2026-11-27T15:40:27.000Z"
   },
   {
    "title": "Strange News: The weirdest stories of the week",
@@ -248,44 +336,12 @@
    "date": "2026-11-27T06:19:32.000Z"
   },
   {
-   "title": "Are you decorating your room for Christmas?",
-   "summary": "With less than a month until the big day, the countdown to Christmas is well and truly on. Christmas trees are going up, fairy lights are twinkling and tinsel…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cwr7g4vlr5xgo?at_medium=RSS&at_campaign=rss",
+   "title": "What's your favourite Christmas carol?",
+   "summary": "A new poll has found that 'Silent Night' is Britain's favourite Christmas carol, while six in 10 people say they prefer carols over festive pop songs. So we…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqj9mwn4ln4ko?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-11-26T14:35:32.000Z"
-  },
-  {
-   "title": "How YOUR school can help report the weather",
-   "summary": "How your school can help report the weather this winter.",
-   "link": "https://www.bbc.co.uk/newsround/articles/ckx27qg9y9pqo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-11-26T06:22:17.000Z"
-  },
-  {
-   "title": "Why are energy costs rising in the UK?",
-   "summary": "Many households across the UK will see their energy bills increase from January 2027 but why are they rising and what's being done about it?",
-   "link": "https://www.bbc.co.uk/newsround/articles/c30rkvp24kxpo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-11-25T17:16:08.000Z"
-  },
-  {
-   "title": "Meet the boy who built a game based on Snake Island",
-   "summary": "Lots of us love playing games online and 9-year-old Leo learned about an incredible place called Snake Island. He thought it was so cool he made a game all…",
-   "link": "https://www.bbc.co.uk/newsround/videos/c3x29vrnj9j2o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-11-25T16:16:48.000Z"
-  },
-  {
-   "title": "Everything we know so far about the Strictly \"All Stars\" Christmas Special",
-   "summary": "Six celebrities will be feeling festive and foxtrotting into our front rooms on Christmas Day. For the first time in seven years, all of the celebrity…",
-   "link": "https://www.bbc.co.uk/newsround/articles/ck782wz8vv29o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Space",
-   "date": "2026-11-25T15:14:28.000Z"
+   "topic": "Music",
+   "date": "2026-11-27T06:18:44.000Z"
   },
   {
    "title": "Winning Medicine",
@@ -304,36 +360,12 @@
    "date": "2026-11-25T11:30:00.000Z"
   },
   {
-   "title": "What's Advent all about?",
-   "summary": "December is just around the corner, which means lots of you might be getting ready to open the first door of your Advent Calendar. Find out more here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqvg2dg1j4n8o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-11-24T16:53:43.000Z"
-  },
-  {
    "title": "Are you getting an Advent Calendar this year?",
    "summary": "December is just around the corner, which means lots of you might be getting ready to open the first door of your Advent Calendar. Find out more here.",
    "link": "https://www.bbc.co.uk/newsround/articles/cqvg2dg1j4n8o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-11-24T16:53:43.000Z"
-  },
-  {
-   "title": "Festive film sequels: Is a new Home Alone on the way?",
-   "summary": "Could Kevin be home alone again? Here’s what we know about the possible Home Alone sequel and what festive films would YOU like to see return.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmg46rqzzy2vo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-11-24T16:38:26.000Z"
-  },
-  {
-   "title": "Five songs racing for the UK's Christmas Number 1",
-   "summary": "Who will sleigh the competition? Which is your festive favourite from the five we've selected, all racing to become the UK’s Christmas Number 1.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmlydndywez6o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Music",
-   "date": "2026-11-24T14:30:49.000Z"
   },
   {
    "title": "Is Remote Work Good for Society?",
@@ -366,22 +398,6 @@
    "source": "Science News Explores",
    "topic": "Environment",
    "date": "2026-11-24T11:30:00.000Z"
-  },
-  {
-   "title": "What is snow and how does it happen?",
-   "summary": "Learn what snow is, how clouds make snowflakes, and when schools might close.",
-   "link": "https://www.bbc.co.uk/newsround/articles/ckpdw4jwz5pgo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-11-23T17:46:26.000Z"
-  },
-  {
-   "title": "The Women's World Cup is coming to the UK",
-   "summary": "It will be the first Fifa World Cup to be held in the UK in almost 70 years. Find out when it's happening and where the matches will be, right here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cwm2jyxpzg1vo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Sport",
-   "date": "2026-11-23T17:30:24.000Z"
   },
   {
    "title": "Weather Beat",
@@ -488,28 +504,12 @@
    "date": "2026-11-16T14:04:15.000Z"
   },
   {
-   "title": "Several types of black holes exist. Here’s how they differ",
-   "summary": "These mysterious objects, which scientists have sorted into four different varieties, continue to challenge our understanding of the universe.",
-   "link": "https://www.snexplores.org/article/types-of-black-holes",
-   "source": "Science News Explores",
-   "topic": "Science",
-   "date": "2026-11-16T11:30:00.000Z"
-  },
-  {
    "title": "What is the Weather?",
    "summary": "What is the Weather? Step outside. What is it like? The day might be sunny and dry. It might be damp and cool. That is the weather. Here are some ways to talk…",
    "link": "https://www.timeforkids.com/k1/what-is-the-weather-k1/",
    "source": "Time for Kids",
    "topic": "Environment",
    "date": "2026-11-13T14:10:38.000Z"
-  },
-  {
-   "title": "How brain-eating amoebas may wriggle into someone’s brain",
-   "summary": "Naegleria amoebas are dogged explorers, especially in tight spaces. These behaviors might help these brain-eating microbes crawl into our heads.",
-   "link": "https://www.snexplores.org/article/how-brain-eating-amoebas-infect",
-   "source": "Science News Explores",
-   "topic": "Science",
-   "date": "2026-11-13T11:30:00.000Z"
   },
   {
    "title": "Towering Spires",
@@ -592,20 +592,20 @@
    "date": "2026-11-10T14:03:40.000Z"
   },
   {
-   "title": "Strong Finish",
-   "summary": "Strong Finish Kenya’s Sheila Chepkirui wins the women’s race at the New York City Marathon on November 1. She ran it in two hours and 24 minutes. This year…",
-   "link": "https://www.timeforkids.com/g34/strong-finish/",
-   "source": "Time for Kids",
-   "topic": "The world",
-   "date": "2026-11-10T14:00:29.000Z"
-  },
-  {
    "title": "How to get in touch with Newsround",
    "summary": "Newsround wouldn't be the show all we know and love without you guys watching and getting involved - here's how you can contact us.",
    "link": "https://www.bbc.co.uk/newsround/articles/cx2j79w5239o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-07-21T13:55:42.000Z"
+  },
+  {
+   "title": "International Day of Persons with Disabilities: Six incredible people to know about",
+   "summary": "3 December is International Day of Persons with Disabilities. It's a day to highlight the achievements of disabled people around the world as well as to…",
+   "link": "https://www.bbc.co.uk/newsround/articles/c9d9qyqxjv6o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2025-12-03T08:57:39.000Z"
   }
  ]
 }
