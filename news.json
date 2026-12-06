@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:40:19.255Z",
+ "updated": "2026-12-06T00:51:58.166Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,14 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "APOD: 2026 December 5 – MESSENGER’s First Day",
+   "summary": "APOD Science APOD APOD: 2026 December 5 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day…",
+   "link": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
+   "source": "NASA",
+   "topic": "Science",
+   "date": "2026-12-05T05:05:00.000Z"
+  },
   {
    "title": "Sols 5091-5096: The Little Camera That Could",
    "summary": "Written by Michelle Minitti, MAHLI Deputy Principal Investigator Earth planning date: Friday, Dec. 4, 2026 When Curiosity descended into Gale Crater more than…",
@@ -46,6 +54,14 @@
    "source": "Time for Kids",
    "topic": "Space",
    "date": "2026-12-04T14:00:38.000Z"
+  },
+  {
+   "title": "Can you guess Radio 1's biggest song of the year?",
+   "summary": "Can you guess Radio 1's biggest song of the year?",
+   "link": "https://www.bbc.co.uk/newsround/articles/cwx2ep43g3g8o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Music",
+   "date": "2026-12-04T12:46:40.000Z"
   },
   {
    "title": "Scorpion hairs inspired a device that detects breathing problems",
@@ -112,20 +128,20 @@
    "date": "2026-12-03T20:06:23.000Z"
   },
   {
-   "title": "Pixels & Parcels – Managing New Mexico’s Water with Landsat",
-   "summary": "When water is scarce, knowing exactly how it’s been used can make all the difference.",
-   "link": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-03T19:27:00.000Z"
-  },
-  {
    "title": "What is the Geminid meteor shower and when can I see it?",
    "summary": "The Geminid meteor shower is about to start, but what is it?",
    "link": "https://www.bbc.co.uk/newsround/videos/crlyew3914ddo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-03T16:08:05.000Z"
+  },
+  {
+   "title": "Queen to give every Year 6 child a book for Christmas",
+   "summary": "If you're turning 11 this school year, you'll get a special free copy of a fantasy adventure book chosen by Queen Camilla.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cx7v20edn23yo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-03T13:09:51.000Z"
   },
   {
    "title": "KABOOM! How to study the science of explosions",
@@ -150,6 +166,22 @@
    "source": "BBC Newsround",
    "topic": "Music",
    "date": "2026-12-02T22:44:38.000Z"
+  },
+  {
+   "title": "Photos: Christmas elf mischief",
+   "summary": "Some of the best elf photos that Newsround viewers have sent us.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6e3dz53nklvo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-02T15:54:44.000Z"
+  },
+  {
+   "title": "Meet the Antarctic worm named after a music legend",
+   "summary": "Scientists decided to name the worm Bathyadmetella dollypartonae, because its long, pale, hair-like features reminded them of Dolly's famous big blonde…",
+   "link": "https://www.bbc.co.uk/newsround/articles/c64gn4r10lp7o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Music",
+   "date": "2026-12-02T15:14:57.000Z"
   },
   {
    "title": "Why have scientists sent wood into space?",
@@ -182,14 +214,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-02T10:41:35.000Z"
-  },
-  {
-   "title": "Women's World Cup play-offs: How did the home nations get on?",
-   "summary": "England, Scotland and Wales were all in World Cup qualifying action last night, but how did they do?",
-   "link": "https://www.bbc.co.uk/newsround/articles/c920xkpvgpx1o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Sport",
-   "date": "2026-12-02T09:40:00.000Z"
   },
   {
    "title": "What are concert ticket touts, and why does the government want to stop them?",
@@ -294,14 +318,6 @@
    "source": "Science News Explores",
    "topic": "Science",
    "date": "2026-11-30T11:30:00.000Z"
-  },
-  {
-   "title": "Sewers and fatbergs - Nina goes on a 'magical toilet tour' at London Museum",
-   "summary": "Nina takes a look at a piece of monster fatberg at London Museum.",
-   "link": "https://www.bbc.co.uk/newsround/videos/cmp86z4ll139o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-11-30T06:45:35.000Z"
   },
   {
    "title": "Happy News: Stories to make you smile",
