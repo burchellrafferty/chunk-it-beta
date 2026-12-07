@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:51:58.166Z",
+ "updated": "2026-12-07T01:06:08.802Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,22 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "Lionesses qualify for World Cup 2027",
+   "summary": "England will be in Brazil for next year's Women's World Cup, but will Wales and Scotland join them?",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6ly7zlq78dro?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Sport",
+   "date": "2026-12-06T10:49:13.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
+   "summary": "APOD Science APOD APOD: 2026 December 6: Parker:… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/",
+   "source": "NASA",
+   "topic": "Environment",
+   "date": "2026-12-06T05:05:00.000Z"
+  },
   {
    "title": "APOD: 2026 December 5 – MESSENGER’s First Day",
    "summary": "APOD Science APOD APOD: 2026 December 5 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day…",
@@ -30,6 +46,14 @@
    "source": "NASA",
    "topic": "Space",
    "date": "2026-12-04T17:19:39.000Z"
+  },
+  {
+   "title": "Dolphin sightings increasing on Scottish coast, say researchers",
+   "summary": "The Hebridean Whale and Dolphin Trust says sightings of common dolphins are - on average - 80 times higher than they were in 2003.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6930ve0l0djo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-04T15:54:11.000Z"
   },
   {
    "title": "NASA, Italy to Provide Update on Moon Base Plans",
@@ -112,14 +136,6 @@
    "date": "2026-12-04T05:01:00.000Z"
   },
   {
-   "title": "NASA Head of Human Spaceflight Lori Glaze to Retire After 19 Years",
-   "summary": "Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective…",
-   "link": "https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-03T21:14:28.000Z"
-  },
-  {
    "title": "Mountain Match",
    "summary": "Mountain Match Two friends broke a Guinness world record by playing chess atop a 20,000-foot mountain. Americans Joshua Host, 44, and Adam Wininger, 32…",
    "link": "https://www.timeforkids.com/g34/mountain-match/",
@@ -134,6 +150,14 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-03T16:08:05.000Z"
+  },
+  {
+   "title": "World's largest wildlife crossing opens",
+   "summary": "The Wallis Annenberg wildlife crossing is a bridge to help animals cross a 10-lane freeway in California.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cr782v6jw07po?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-03T15:23:27.000Z"
   },
   {
    "title": "Queen to give every Year 6 child a book for Christmas",
@@ -184,6 +208,14 @@
    "date": "2026-12-02T15:14:57.000Z"
   },
   {
+   "title": "Schoolgirl is made chess master at just 10 years old",
+   "summary": "Tara has been awarded the title of Woman Candidate Master by the International Chess Federation.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cq99e7jgkvlgo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-02T14:55:29.000Z"
+  },
+  {
    "title": "Why have scientists sent wood into space?",
    "summary": "Swiss wood samples were sent to the International Space Station (ISS) to test whether the material could be used to build satellites in the future.",
    "link": "https://www.bbc.co.uk/newsround/articles/cm2d9z7wd14wo?at_medium=RSS&at_campaign=rss",
@@ -214,22 +246,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-02T10:41:35.000Z"
-  },
-  {
-   "title": "What are concert ticket touts, and why does the government want to stop them?",
-   "summary": "The government says it wants to make changes to the way concert and event tickets are resold, to stop very high prices and ticket touts grabbing tickets before…",
-   "link": "https://www.bbc.co.uk/newsround/articles/c60evdwge9nlo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Music",
-   "date": "2026-12-01T17:17:48.000Z"
-  },
-  {
-   "title": "King's Foundation: Can building dens help build confidence?",
-   "summary": "How the Grit residential teaches children and young people survival and resilience.",
-   "link": "https://www.bbc.co.uk/newsround/videos/cmn4k1xv72l8o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-01T16:31:06.000Z"
   },
   {
    "title": "Your Planet: Environmental news from around the world",
@@ -326,14 +342,6 @@
    "source": "BBC Newsround",
    "topic": "Animals",
    "date": "2026-11-30T06:25:18.000Z"
-  },
-  {
-   "title": "How often do you read just for fun?",
-   "summary": "There's a plan to tell schools in England to give children more time in class to read for pleasure. We want to hear from you whether you love to read for fun…",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6greq2ex2xpo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-11-28T11:04:19.000Z"
   },
   {
    "title": "Is a Christmas Day family smartphone ban a good idea?",
@@ -590,14 +598,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-07-21T13:55:42.000Z"
-  },
-  {
-   "title": "International Day of Persons with Disabilities: Six incredible people to know about",
-   "summary": "3 December is International Day of Persons with Disabilities. It's a day to highlight the achievements of disabled people around the world as well as to…",
-   "link": "https://www.bbc.co.uk/newsround/articles/c9d9qyqxjv6o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2025-12-03T08:57:39.000Z"
   },
   {
    "title": "What is Hanukkah and how is it celebrated?",
