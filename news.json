@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:24:41.826Z",
+ "updated": "2026-12-09T04:04:13.703Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -8,76 +8,132 @@
  ],
  "items": [
   {
+   "title": "Perseverance Update: When Hearing Hoofbeats, Think… Zebras",
+   "summary": "Written by Hayley O’Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains…",
+   "link": "https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/",
+   "source": "NASA",
+   "topic": "Science",
+   "date": "2026-12-09T02:03:37.000Z"
+  },
+  {
+   "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
+   "summary": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on…",
+   "link": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-08T22:09:10.000Z"
+  },
+  {
+   "title": "December 2026 Satellite Puzzler",
+   "summary": "Your challenge is to tell us the location of the satellite image and why it is interesting.",
+   "link": "https://science.nasa.gov/earth/earth-observatory/december-2026-satellite-puzzler/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-08T22:08:54.000Z"
+  },
+  {
+   "title": "NASA Selects First Vendors for Space Weather Constellation",
+   "summary": "The first vendors to work with NASA’s reformulated Geospace Dynamics Constellation mission are Rocket Lab and Impulse Space, the agency announced Tuesday. Two…",
+   "link": "https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-08T21:00:31.000Z"
+  },
+  {
+   "title": "Your Planet: Environmental news from around the world",
+   "summary": "Otis has this week's Your Planet, Newsround's regular round-up of environmental stories from across the globe. This week, we discover how a prehistoric sunken…",
+   "link": "https://www.bbc.co.uk/newsround/videos/cn007drpeq5o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Environment",
+   "date": "2026-12-08T18:23:09.000Z"
+  },
+  {
+   "title": "Minister answers kids' questions on social media ban",
+   "summary": "A group of children, accompanied by Newsround presenter De-Graft, went to Downing Street to quiz the government about the plans. Find out what they asked, and…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cmze72p20yz2o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-08T18:06:36.000Z"
+  },
+  {
+   "title": "NASA’s Perseverance Views Layered Slopes of ‘Singing Canyon’",
+   "summary": "Description NASA’s Perseverance Mars rover captured this mosaic looking toward the layered slopes of an area nicknamed “Singing Canyon.” Bands of light-toned…",
+   "link": "https://science.nasa.gov/photojournal/nasas-perseverance-views-layered-slopes-of-singing-canyon/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-08T18:04:11.000Z"
+  },
+  {
+   "title": "NASA’s IMAP Reveals New Structures at Solar System’s Edge",
+   "summary": "Summary Results from the first six months of NASA’s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the…",
+   "link": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-08T18:00:51.000Z"
+  },
+  {
+   "title": "NASA’s Perseverance Views Boulder-Strewn ‘Idubi’ Region",
+   "summary": "Description NASA’s Perseverance Mars rover captured this mosaic looking toward a rocky area nicknamed “Idubi.” The composite was generated using 88 images…",
+   "link": "https://science.nasa.gov/photojournal/nasas-perseverance-views-boulder-strewn-idubi-region/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-08T17:50:34.000Z"
+  },
+  {
+   "title": "Perseverance Captures Close-Up of ‘Mafotini’ Impact Breccia",
+   "summary": "Description NASA’s Perseverance Mars rover captured this close-up view of a rock target nicknamed “Mafotini” on Oct. 4, 2026, the 1,999th Martian day, or sol…",
+   "link": "https://science.nasa.gov/photojournal/perseverance-captures-close-up-of-mafotini-impact-breccia/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-08T17:49:50.000Z"
+  },
+  {
    "title": "Social media to be banned for under-16s from May 2027",
    "summary": "The UK is banning social media accounts for under-16s in May 2027. Find out what will happen and which online services you can still use.",
    "link": "https://www.bbc.co.uk/newsround/articles/cjdx1kgny6n0o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2026-12-08T06:21:12.000Z"
+   "date": "2026-12-08T15:32:20.000Z"
   },
   {
-   "title": "NASA’s Roman Space Telescope First Images Revealed",
-   "summary": "NASA administrator Jared Isaacman presents one of the first images from NASA’s Nancy Grace Roman Space Telescope to the American Geophysical Union (AGU)…",
-   "link": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-07T23:12:16.000Z"
+   "title": "UK social media ban: Children ask questions at Downing Street",
+   "summary": "Newsround had exclusive access to Downing Street where children questioned online minister Ian Murray.",
+   "link": "https://www.bbc.co.uk/newsround/videos/c8x2r19g32gpo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-08T14:41:07.000Z"
   },
   {
-   "title": "NASA Releases First Images From Nancy Grace Roman Space Telescope",
-   "summary": "Seven new views from NASA’s Nancy Grace Roman Space Telescope showcase the power of rapidly surveying the universe in high resolution and prove new…",
-   "link": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-07T20:37:09.000Z"
+   "title": "A Library of Memories",
+   "summary": "A Library of Memories TFK Kid Reporter Rosalie Barham read Trunk No. 3 and interviewed its author, Allie Millington. Read Rosalie’s thoughts below. Earl Grey…",
+   "link": "https://www.timeforkids.com/g34/a-library-of-memories/",
+   "source": "Time for Kids",
+   "topic": "The world",
+   "date": "2026-12-08T14:00:18.000Z"
   },
   {
-   "title": "NASA’s Roman Image of Orion Nebula Showcases Widespread Star Birth",
-   "summary": "Explore Roman’s Orion image to learn how the observatory extends the patchwork of small, high-res windows from previous telescopes over the entire nebula…",
-   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-07T20:36:30.000Z"
+   "title": "'My parents took away my social media: It has upsides and downsides'",
+   "summary": "We hear the thoughts of some of the kids who got to quiz the government minister in charge of the social media ban, about whether or not they think it's a good…",
+   "link": "https://www.bbc.co.uk/newsround/videos/cq20x275r6y3o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-08T11:46:40.000Z"
   },
   {
-   "title": "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole",
-   "summary": "A new image from NASA’s Nancy Grace Roman Space Telescope showcases a large chunk of the band of the Milky Way, our edge-on view of our own spiral galaxy. The…",
-   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-07T20:36:13.000Z"
+   "title": "Meet the ‘fire amoeba,’ which thrives in record-breaking heat",
+   "summary": "Able to reproduce at 145 °F, the amoeba breaks the heat-tolerance record for eukaryotes — a domain of life that also includes plants, animals and fungi.",
+   "link": "https://www.snexplores.org/article/fire-amoeba-heat-record",
+   "source": "Science News Explores",
+   "topic": "Animals",
+   "date": "2026-12-08T11:30:00.000Z"
   },
   {
-   "title": "NASA’s Roman Reveals Cosmic Confetti Sprinkled in Distant Galaxy Cluster",
-   "summary": "With just a single snapshot, Roman revealed an incredibly rich new view of Abell 3128, a cluster of galaxies over 800 million light-years away.",
-   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-07T20:34:40.000Z"
-  },
-  {
-   "title": "In Single New Image, NASA’s Roman Captures Galaxy in Flux",
-   "summary": "On the outskirts of the Fornax Cluster, a new member galaxy shows signs of a turbulent move into the cosmic neighborhood in this Roman image.",
-   "link": "https://science.nasa.gov/missions/roman-space-telescope/in-single-new-image-nasas-roman-captures-galaxy-in-flux/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-07T20:32:40.000Z"
-  },
-  {
-   "title": "NASA’s Roman Successfully Masks Glare of Nearby Star Beta Carinae",
-   "summary": "See a display of the starlight suppressing prowess from NASA’s Nancy Grace Roman Space Telescope. Using the Coronagraph Instrument, astronomers cancelled out…",
-   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-07T20:31:28.000Z"
-  },
-  {
-   "title": "NASA’s Roman Captures Oddball Stars Blinking in Large Magellanic Cloud",
-   "summary": "The Large Magellanic Cloud, imaged here by NASA’s Nancy Grace Roman Space Telescope, is a satellite galaxy of our Milky Way. The Roman team targeted it for…",
-   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-captures-oddball-stars-blinking-in-large-magellanic-cloud/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-07T20:31:11.000Z"
+   "title": "Let’s learn about fireworks chemistry",
+   "summary": "Why are some fireworks big booms of red sparks, while others are whistling ribbons of blue? Chemistry.",
+   "link": "https://www.snexplores.org/article/lets-learn-about-fireworks-chemistry",
+   "source": "Science News Explores",
+   "topic": "Science",
+   "date": "2026-12-08T11:30:00.000Z"
   },
   {
    "title": "Women's World Cup 2027: Meet the new mascot",
@@ -134,14 +190,6 @@
    "source": "BBC Newsround",
    "topic": "Animals",
    "date": "2026-12-07T06:47:13.000Z"
-  },
-  {
-   "title": "Who has reached the Strictly Come Dancing semi-final?",
-   "summary": "SPOILER WARNING! Find out who left the dancefloor on Strictly this week.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6qj595wgvnqo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-07T06:29:35.000Z"
   },
   {
    "title": "Lionesses qualify for World Cup 2027",
@@ -302,14 +350,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-02T10:41:35.000Z"
-  },
-  {
-   "title": "Your Planet: Environmental news from around the world",
-   "summary": "Jenny has this week's Your Planet, with a poo-sniffing pup, a big ancient tree rescue and otters making a splash in Malaysia.",
-   "link": "https://www.bbc.co.uk/newsround/videos/cn007drpeq5o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-12-01T15:53:51.000Z"
   },
   {
    "title": "More Than a Video Game",
@@ -480,22 +520,6 @@
    "date": "2026-11-20T14:00:02.000Z"
   },
   {
-   "title": "Meet Swiftiephylus, a group of insects named after Taylor Swift",
-   "summary": "Four newly described species of Australian plant bug have been named in honor of world-famous pop star Taylor Swift.",
-   "link": "https://www.snexplores.org/article/new-taylor-swift-insects",
-   "source": "Science News Explores",
-   "topic": "Space",
-   "date": "2026-11-20T11:30:00.000Z"
-  },
-  {
-   "title": "Peru’s penguins are in trouble. A super El Niño could worsen things",
-   "summary": "Bird flu, overfishing and warming seas have crashed the world’s largest colony of Humboldt penguins. Scientists are working to help them bounce back.",
-   "link": "https://www.snexplores.org/article/peru-penguins-el-nino-trouble",
-   "source": "Science News Explores",
-   "topic": "Animals",
-   "date": "2026-11-19T11:30:00.000Z"
-  },
-  {
    "title": "TFK at New York Comic Con",
    "summary": "TFK at New York Comic Con TFK Kid Reporter Shaiyar Dhillon attended New York Comic Con in October. In this article, he shares his experience with TIME for Kids…",
    "link": "https://www.timeforkids.com/g34/tfk-at-new-york-comic-con/",
@@ -576,28 +600,12 @@
    "date": "2026-11-12T12:50:19.000Z"
   },
   {
-   "title": "TIME’s Kid of the Year: Ledger!",
-   "summary": "TIME’s Kid of the Year: Ledger! Remember Ledger Mann, the 9-year-old who helps first responders care for kids with autism? We featured him in our October 23…",
-   "link": "https://www.timeforkids.com/g34/times-kid-of-the-year-ledger/",
-   "source": "Time for Kids",
-   "topic": "Space",
-   "date": "2026-11-10T14:06:48.000Z"
-  },
-  {
    "title": "How to get in touch with Newsround",
    "summary": "Newsround wouldn't be the show all we know and love without you guys watching and getting involved - here's how you can contact us.",
    "link": "https://www.bbc.co.uk/newsround/articles/cx2j79w5239o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-07-21T13:55:42.000Z"
-  },
-  {
-   "title": "What is Hanukkah and how is it celebrated?",
-   "summary": "Hanukkah, or Chanukah in Hebrew, is the Jewish festival of light and is celebrated around the world.",
-   "link": "https://www.bbc.co.uk/newsround/67646851?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2023-12-07T11:26:52.000Z"
   }
  ]
 }
