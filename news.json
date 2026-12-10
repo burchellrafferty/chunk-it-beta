@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T04:04:13.703Z",
+ "updated": "2026-12-10T08:10:06.189Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -8,36 +8,132 @@
  ],
  "items": [
   {
-   "title": "Perseverance Update: When Hearing Hoofbeats, Think… Zebras",
-   "summary": "Written by Hayley O’Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains…",
-   "link": "https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/",
+   "title": "Tiny tracker on hummingbird reveals incredible 4,000-mile trip",
+   "summary": "The longest recorded hummingbird migration showed it had travelled 4,000 miles in 38 days.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6x28p20g43ro?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-10T06:46:20.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 10 – Toward the Galactic Center Roman",
+   "summary": "APOD Science APOD APOD: 2026 December 10 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
    "source": "NASA",
    "topic": "Science",
-   "date": "2026-12-09T02:03:37.000Z"
+   "date": "2026-12-10T05:05:00.000Z"
   },
   {
-   "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
-   "summary": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on…",
-   "link": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
+   "title": "A Wet Turnaround for the Four Corners",
+   "summary": "Satellite-based groundwater maps show how quickly fall rains reversed drought in much of the Southwest.",
+   "link": "https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/",
    "source": "NASA",
    "topic": "Space",
-   "date": "2026-12-08T22:09:10.000Z"
+   "date": "2026-12-10T05:01:00.000Z"
   },
   {
-   "title": "December 2026 Satellite Puzzler",
-   "summary": "Your challenge is to tell us the location of the satellite image and why it is interesting.",
-   "link": "https://science.nasa.gov/earth/earth-observatory/december-2026-satellite-puzzler/",
+   "title": "NASA Science Activation Program Supports Young Scientists from Kindergarten Through Life",
+   "summary": "In 2012, kindergartner Teslin Brannan, who grew up in a small rural community nestled against the boreal forest of interior Alaska, began her participation in…",
+   "link": "https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/",
    "source": "NASA",
    "topic": "Space",
-   "date": "2026-12-08T22:08:54.000Z"
+   "date": "2026-12-09T23:16:19.000Z"
   },
   {
-   "title": "NASA Selects First Vendors for Space Weather Constellation",
-   "summary": "The first vendors to work with NASA’s reformulated Geospace Dynamics Constellation mission are Rocket Lab and Impulse Space, the agency announced Tuesday. Two…",
-   "link": "https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/",
+   "title": "NASA Awards Moon Base Transportation Engineering Support Contract",
+   "summary": "NASA has selected a.i. solutions Inc. to provide engineering and mission operations support to the Moon Base Transportation Office at the agency’s Kennedy…",
+   "link": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
    "source": "NASA",
    "topic": "Space",
-   "date": "2026-12-08T21:00:31.000Z"
+   "date": "2026-12-09T21:58:09.000Z"
+  },
+  {
+   "title": "NASA Upgrades Weather Models for Weeks, Months Ahead",
+   "summary": "NASA’s newly upgraded modeling system uses satellite observations and a cutting-edge atmosphere-ocean model to help bridge a gap in our weather knowledge.",
+   "link": "https://science.nasa.gov/earth/nasa-upgrades-weather-models-for-weeks-months-ahead/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-09T20:41:16.000Z"
+  },
+  {
+   "title": "How did this tiny bird become a Christmas superstar?",
+   "summary": "Robins are one of the most recognisable birds we see out and about in the UK but how much do you know about this festive bird?",
+   "link": "https://www.bbc.co.uk/newsround/videos/c6rmgppd0xexo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-09T20:10:43.000Z"
+  },
+  {
+   "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
+   "summary": "Media accreditation is open for activities surrounding NASA’s Artemis III short stack tanking test at the agency’s Kennedy Space Center in Florida. This is the…",
+   "link": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-09T19:47:42.000Z"
+  },
+  {
+   "title": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
+   "summary": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory…",
+   "link": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-09T19:46:11.000Z"
+  },
+  {
+   "title": "Texas A&M University Opens Space Institute Near NASA Johnson",
+   "summary": "The future of space exploration is taking shape in Houston. The Texas A&M University Space Institute opened on Nov. 20 at Exploration Park near NASA’s Johnson…",
+   "link": "https://www.nasa.gov/centers-and-facilities/johnson/texas-am-university-opens-space-institute-near-nasa-johnson/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-09T19:26:45.000Z"
+  },
+  {
+   "title": "What do you love about Christmas?",
+   "summary": "We asked a group of Newsround viewers what they love about Christmas and what they are looking forward to the most this festive period",
+   "link": "https://www.bbc.co.uk/newsround/videos/cq7027y8pknwo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-09T14:26:02.000Z"
+  },
+  {
+   "title": "Think before gifting axoltls say animal welfare charities",
+   "summary": "An animal sanctuary has said they get weekly requests from owners wanting to give up the amphibians which need specialised care.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c9p83pdg0xr6o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-09T14:17:59.000Z"
+  },
+  {
+   "title": "Watch these tiny snakes cartwheel to escape danger",
+   "summary": "New videos offer a closer look at a rare escape behavior in some small Southeast Asian snakes.",
+   "link": "https://www.snexplores.org/article/video-tiny-snakes-cartwheel",
+   "source": "Science News Explores",
+   "topic": "Science",
+   "date": "2026-12-09T11:30:00.000Z"
+  },
+  {
+   "title": "Send in your questions about the social media ban",
+   "summary": "The UK government has announced that, from May next year, under-16s will no longer be allowed to have accounts on many of the biggest social media platforms…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqdj1pnr8d8mo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-09T09:34:07.000Z"
+  },
+  {
+   "title": "How can one telescope find 100,000 planets?",
+   "summary": "Nasa's Nancy Grace Roman Telescope can capture photos containing billions of pixels - making them some of the most detailed pictures ever taken of our…",
+   "link": "https://www.bbc.co.uk/newsround/articles/ck5y173z678wo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Space",
+   "date": "2026-12-09T07:18:10.000Z"
+  },
+  {
+   "title": "Christmas jumper day: Send us a pic!",
+   "summary": "Are you wearing a Christmas jumper for Christmas Jumper Day, why not send us a photo.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c68x0wjy9ddvo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-09T07:12:06.000Z"
   },
   {
    "title": "Your Planet: Environmental news from around the world",
@@ -56,38 +152,6 @@
    "date": "2026-12-08T18:06:36.000Z"
   },
   {
-   "title": "NASA’s Perseverance Views Layered Slopes of ‘Singing Canyon’",
-   "summary": "Description NASA’s Perseverance Mars rover captured this mosaic looking toward the layered slopes of an area nicknamed “Singing Canyon.” Bands of light-toned…",
-   "link": "https://science.nasa.gov/photojournal/nasas-perseverance-views-layered-slopes-of-singing-canyon/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-08T18:04:11.000Z"
-  },
-  {
-   "title": "NASA’s IMAP Reveals New Structures at Solar System’s Edge",
-   "summary": "Summary Results from the first six months of NASA’s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the…",
-   "link": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-08T18:00:51.000Z"
-  },
-  {
-   "title": "NASA’s Perseverance Views Boulder-Strewn ‘Idubi’ Region",
-   "summary": "Description NASA’s Perseverance Mars rover captured this mosaic looking toward a rocky area nicknamed “Idubi.” The composite was generated using 88 images…",
-   "link": "https://science.nasa.gov/photojournal/nasas-perseverance-views-boulder-strewn-idubi-region/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-08T17:50:34.000Z"
-  },
-  {
-   "title": "Perseverance Captures Close-Up of ‘Mafotini’ Impact Breccia",
-   "summary": "Description NASA’s Perseverance Mars rover captured this close-up view of a rock target nicknamed “Mafotini” on Oct. 4, 2026, the 1,999th Martian day, or sol…",
-   "link": "https://science.nasa.gov/photojournal/perseverance-captures-close-up-of-mafotini-impact-breccia/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-08T17:49:50.000Z"
-  },
-  {
    "title": "Social media to be banned for under-16s from May 2027",
    "summary": "The UK is banning social media accounts for under-16s in May 2027. Find out what will happen and which online services you can still use.",
    "link": "https://www.bbc.co.uk/newsround/articles/cjdx1kgny6n0o?at_medium=RSS&at_campaign=rss",
@@ -96,12 +160,12 @@
    "date": "2026-12-08T15:32:20.000Z"
   },
   {
-   "title": "UK social media ban: Children ask questions at Downing Street",
-   "summary": "Newsround had exclusive access to Downing Street where children questioned online minister Ian Murray.",
-   "link": "https://www.bbc.co.uk/newsround/videos/c8x2r19g32gpo?at_medium=RSS&at_campaign=rss",
+   "title": "Social media ban: What do children think?",
+   "summary": "Many of you have been telling Newsround what you think of the social media ban for under-16s due to happen from May next year. Speaking about the social media…",
+   "link": "https://www.bbc.co.uk/newsround/videos/cm62px6l5g9go?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2026-12-08T14:41:07.000Z"
+   "date": "2026-12-08T15:21:35.000Z"
   },
   {
    "title": "A Library of Memories",
@@ -112,12 +176,28 @@
    "date": "2026-12-08T14:00:18.000Z"
   },
   {
-   "title": "'My parents took away my social media: It has upsides and downsides'",
-   "summary": "We hear the thoughts of some of the kids who got to quiz the government minister in charge of the social media ban, about whether or not they think it's a good…",
-   "link": "https://www.bbc.co.uk/newsround/videos/cq20x275r6y3o?at_medium=RSS&at_campaign=rss",
+   "title": "Ready to rock! One of world's largest diamonds to make global tour",
+   "summary": "The unpolished diamond will go on display before experts decide how best to cut it, in order to create some of the biggest polished gemstones ever offered for…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cmx294rzryxvo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2026-12-08T11:46:40.000Z"
+   "date": "2026-12-08T12:30:34.000Z"
+  },
+  {
+   "title": "Christmas trees from around the world",
+   "summary": "With December well and truly here, festive decorations are popping up in countries around the world. Let's take a closer look at some of the spectacular…",
+   "link": "https://www.bbc.co.uk/newsround/articles/c5kg7wzpmx4no?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-08T11:55:10.000Z"
+  },
+  {
+   "title": "Could UK rainforests help prevent flooding?",
+   "summary": "Restoring temperate rainforests could reduce downstream flood risks scientists say.",
+   "link": "https://www.bbc.co.uk/newsround/articles/crgj3p4vgx55o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Environment",
+   "date": "2026-12-08T11:30:52.000Z"
   },
   {
    "title": "Meet the ‘fire amoeba,’ which thrives in record-breaking heat",
@@ -136,20 +216,12 @@
    "date": "2026-12-08T11:30:00.000Z"
   },
   {
-   "title": "Women's World Cup 2027: Meet the new mascot",
-   "summary": "Zanara the macaw has been revealed as the new mascot for the 2027 Brazil Women's World Cup. Find out more here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c9vg208nd4nvo?at_medium=RSS&at_campaign=rss",
+   "title": "Beyond the Spider-Verse: Trailer shows Miles caught in a new web of trouble",
+   "summary": "Miles Morales faces his mysterious double and races to save his family in the first trailer for the final Spider-Verse adventure. Find out more here...",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6d71jjx02xpo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
-   "topic": "Sport",
-   "date": "2026-12-07T16:24:21.000Z"
-  },
-  {
-   "title": "Who will win BBC Sports Personality of the Year 2026?",
-   "summary": "From record-breaking achievements to trophy-lifting moments, six sporting stars have been shortlisted for the BBC Sports Personality of the Year 2026 award…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cj62p4065477o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Space",
-   "date": "2026-12-07T12:59:01.000Z"
+   "topic": "Animals",
+   "date": "2026-12-07T18:31:38.000Z"
   },
   {
    "title": "AI players team up and defeat Minecraft’s Ender Dragon",
@@ -168,14 +240,6 @@
    "date": "2026-12-07T11:30:00.000Z"
   },
   {
-   "title": "New Harry Potter stars prepare for 'brilliant magical storm' this Christmas",
-   "summary": "Wands at the ready! Harry Potter’s new young cast reveal what life is like filming at Hogwarts while juggling magic, nerves and real life maths lessons.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmy0e5j7je27o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Space",
-   "date": "2026-12-07T07:09:32.000Z"
-  },
-  {
    "title": "Christmas elf: Your naughty festive friends getting up to mischief",
    "summary": "You've been sending in photos of your Christmas elves getting up to mischief.",
    "link": "https://www.bbc.co.uk/newsround/videos/cm62p0gnpy93o?at_medium=RSS&at_campaign=rss",
@@ -192,30 +256,6 @@
    "date": "2026-12-07T06:47:13.000Z"
   },
   {
-   "title": "Lionesses qualify for World Cup 2027",
-   "summary": "England will be in Brazil for next year's Women's World Cup, but will Wales and Scotland join them?",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6ly7zlq78dro?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Sport",
-   "date": "2026-12-06T10:49:13.000Z"
-  },
-  {
-   "title": "Traditions from around the world recognised by Unesco",
-   "summary": "The traditions have been given special recognition by Unesco, the United Nations' cultural agency, and officially added to its list of \"Intangible Cultural…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cxe89g7n69e4o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-04T17:34:52.000Z"
-  },
-  {
-   "title": "Dolphin sightings increasing on Scottish coast, say researchers",
-   "summary": "The Hebridean Whale and Dolphin Trust says sightings of common dolphins are - on average - 80 times higher than they were in 2003.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6930ve0l0djo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-04T15:54:11.000Z"
-  },
-  {
    "title": "Star Power: Declan Chang",
    "summary": "Star Power: Declan Chang Meet Service Star Declan Chang, 13. Declan uses his involvement with tae kwon do to serve his community. TFK Kid Reporter Adam Sadi…",
    "link": "https://www.timeforkids.com/g34/service-stars-star-power-declan-chang/",
@@ -224,36 +264,12 @@
    "date": "2026-12-04T14:00:38.000Z"
   },
   {
-   "title": "Hundreds of new plant and animal species discovered in East Africa",
-   "summary": "The discoveries include a multi-coloured fish, a mysterious mountain toad and a pink plant identified using a photo of one collected almost 150 years ago.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cx8dv025qv07o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-04T13:08:53.000Z"
-  },
-  {
    "title": "Scorpion hairs inspired a device that detects breathing problems",
    "summary": "By copying the ultrasensitive hairs that help scorpions hunt in darkness, this sensor can pick up signs of lung disease from a single breath.",
    "link": "https://www.snexplores.org/article/scorpion-hair-detect-breathing-problems",
    "source": "Science News Explores",
    "topic": "Science",
    "date": "2026-12-04T11:30:00.000Z"
-  },
-  {
-   "title": "Tree-mendous Christmas decorations from Newsrounders across the UK",
-   "summary": "You've been sending in your Christmas decorations and they're looking great. Check out some of your top tree selection and send in your own Xmas tree, too.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6n4k13ejz72o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-04T10:58:28.000Z"
-  },
-  {
-   "title": "Reindeer food warning: How to keep Christmas safe for wildlife",
-   "summary": "Some shop-bought and homemade reindeer food mixtures contain plastic glitter, sequins or foil. These may sparkle, but they are not safe for animals to eat.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c9ly4m1xyl1zo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-04T10:50:33.000Z"
   },
   {
    "title": "Strange News: The weirdest stories of the week",
@@ -288,30 +304,6 @@
    "date": "2026-12-03T20:06:23.000Z"
   },
   {
-   "title": "What is the Geminid meteor shower and when can I see it?",
-   "summary": "The Geminid meteor shower is about to start, but what is it?",
-   "link": "https://www.bbc.co.uk/newsround/videos/crlyew3914ddo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-03T16:08:05.000Z"
-  },
-  {
-   "title": "European Space Agency telescope reveals 3D map of Milky Way",
-   "summary": "Gaia has released its biggest survey of our galaxy from 11 years of scanning space.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmg46ez3n03do?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Space",
-   "date": "2026-12-03T15:30:08.000Z"
-  },
-  {
-   "title": "World's largest wildlife crossing opens",
-   "summary": "The Wallis Annenberg wildlife crossing is a bridge to help animals cross a 10-lane freeway in California.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cr782v6jw07po?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-03T15:23:27.000Z"
-  },
-  {
    "title": "Can this Minecraft world get more young people reading?",
    "summary": "The team behind the build hope to encourage young people to learn about history, encourage reading and enjoy storytelling through gaming.",
    "link": "https://www.bbc.co.uk/newsround/articles/c6gm34ykx8kgo?at_medium=RSS&at_campaign=rss",
@@ -328,12 +320,12 @@
    "date": "2026-12-03T11:30:00.000Z"
   },
   {
-   "title": "Schoolgirl is made chess master at just 10 years old",
-   "summary": "Tara has been awarded the title of Woman Candidate Master by the International Chess Federation.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cq99e7jgkvlgo?at_medium=RSS&at_campaign=rss",
+   "title": "Photos: Christmas elf mischief",
+   "summary": "Some of the best elf photos that Newsround viewers have sent us.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6e3dz53nklvo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2026-12-02T14:55:29.000Z"
+   "date": "2026-12-02T15:54:44.000Z"
   },
   {
    "title": "Short-term help from AI can come with longer-term costs",
@@ -342,14 +334,6 @@
    "source": "Science News Explores",
    "topic": "Tech",
    "date": "2026-12-02T11:30:00.000Z"
-  },
-  {
-   "title": "Meet the kids who've designed their town's Christmas lights",
-   "summary": "These creations have been put up in Walworth, London, as part of a special new project.",
-   "link": "https://www.bbc.co.uk/newsround/videos/cm3wg7q164plo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-02T10:41:35.000Z"
   },
   {
    "title": "More Than a Video Game",
@@ -488,14 +472,6 @@
    "date": "2026-11-23T11:30:00.000Z"
   },
   {
-   "title": "Analyze This: Color might explain baboon’s link to Egyptian god",
-   "summary": "Ancient Egyptians might have linked hamadryas baboons with the moon god Thoth due to their silvery fur.",
-   "link": "https://www.snexplores.org/article/baboon-color-egyptian-moon-god",
-   "source": "Science News Explores",
-   "topic": "Space",
-   "date": "2026-11-23T11:30:00.000Z"
-  },
-  {
    "title": "A World Without Imagination",
    "summary": "A World Without Imagination TFK Kid Reporter Adam Sadi read Building 903 and interviewed its author, Lois Lowry. Lowry also wrote The Giver, a 1993 Newbery…",
    "link": "https://www.timeforkids.com/g34/a-world-without-imagination/",
@@ -606,6 +582,14 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-07-21T13:55:42.000Z"
+  },
+  {
+   "title": "'Why Christmas is special to me'",
+   "summary": "For lots of Christians, the Christmas season has an important meaning which is all to do with the birth of Jesus Christ.",
+   "link": "https://www.bbc.co.uk/newsround/63960113?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2022-12-24T09:20:53.000Z"
   }
  ]
 }
