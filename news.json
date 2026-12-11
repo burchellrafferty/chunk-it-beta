@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:10:06.189Z",
+ "updated": "2026-12-11T09:39:15.237Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,118 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "Maths after Quidditch - new Draco and Neville on 'exhilarating' Harry Potter series",
+   "summary": "De-Graft got to meet the actors playing Neville Longbottom and Draco Malfoy on the set of the new Harry Potter series.",
+   "link": "https://www.bbc.co.uk/newsround/videos/cr62p643ndldo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-11T06:41:54.000Z"
+  },
+  {
+   "title": "Strange News: The weirdest stories of the week",
+   "summary": "We bring you the most odd and unusual stories from the last seven days. There's a family's very old Christmas pudding, a Christmas tractor convoy and a festive…",
+   "link": "https://www.bbc.co.uk/newsround/videos/czdd1p9ejxno?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-11T06:40:34.000Z"
+  },
+  {
+   "title": "Quiz of the Week: Have you been following this week's news?",
+   "summary": "It's been a busy week of big stories and headlines. Have you been keeping up with the news over the last seven days? Test your knowledge of the latest top…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cldyny3ypnko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-11T06:39:43.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 11 – Galaxies in the Furnace",
+   "summary": "APOD Science APOD APOD: 2026 December 11 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-11T05:05:00.000Z"
+  },
+  {
+   "title": "Twin Cyclones, Opposite Spin",
+   "summary": "Separated by the equator, tropical cyclones Kaani and Bertrand spun over the Indian Ocean as near-mirror images.",
+   "link": "https://science.nasa.gov/earth/earth-observatory/twin-cyclones-opposite-spin/",
+   "source": "NASA",
+   "topic": "Environment",
+   "date": "2026-12-11T05:00:00.000Z"
+  },
+  {
+   "title": "More Than 1000 NASA Volunteers Have Co-Authored Scientific Papers",
+   "summary": "After a recent count, NASA is proud to report that more than 1000 people who have volunteered for NASA science projects have co-authored peer-reviewed research…",
+   "link": "https://science.nasa.gov/get-involved/citizen-science/1000-nasa-volunteers-have-co-authored-scientific-papers/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-10T22:55:00.000Z"
+  },
+  {
+   "title": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
+   "summary": "Getting humans to the Moon and Mars is one challenge. Staying there is another, requiring new ways to build habitats, manufacture materials, and repair…",
+   "link": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-10T16:30:00.000Z"
+  },
+  {
+   "title": "Replica Spacesuit at Embassy of Italy",
+   "summary": "A spacesuit replica is seen at Italian Space Day at the Embassy of Italy in Washington, Tuesday, Dec. 8, 2026. NASA Administrator Jared Isaacman and Ambassador…",
+   "link": "https://www.nasa.gov/image-article/replica-spacesuit-at-embassy-of-italy/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-10T16:12:40.000Z"
+  },
+  {
+   "title": "NASA’s HiCAM Project Advances Aircraft Manufacturing Technologies",
+   "summary": "NASA’s Hi-Rate Composite Aircraft Manufacturing (HiCAM) project reached a key milestone in advancing faster aircraft production when its manufacturing teams…",
+   "link": "https://www.nasa.gov/centers-and-facilities/langley/nasas-hicam-project-advances-aircraft-manufacturing-technologies/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-10T14:40:16.000Z"
+  },
+  {
+   "title": "Have you got what it takes to be a festive code breaker?",
+   "summary": "Do you enjoy solving puzzles, spotting clues and cracking codes? Then this Christmas card might be for you...",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqdr14xnzeyzo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-10T14:05:44.000Z"
+  },
+  {
+   "title": "Strictly Come Dancing pro Neil Jones to leave the ballroom",
+   "summary": "Strictly Come Dancing professional dancer Neil Jones is set to leave the show at the end of the year.",
+   "link": "https://www.bbc.co.uk/newsround/articles/ckd61ejzpd0lo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-10T13:57:55.000Z"
+  },
+  {
+   "title": "How one writer explored what brain rot does to us",
+   "summary": "Kathryn Hulick’s award-winning writing on tech and AI aims to help people build a healthy relationship with their devices.",
+   "link": "https://www.snexplores.org/article/writer-explored-what-brain-rot-does",
+   "source": "Science News Explores",
+   "topic": "Tech",
+   "date": "2026-12-10T11:30:00.000Z"
+  },
+  {
+   "title": "Is the Southwest’s megadrought here to stay?",
+   "summary": "After experiencing a historic drought lasting more than a quarter century, this vast region might face a long stretch of even drier years ahead.",
+   "link": "https://www.snexplores.org/article/us-southwest-megadrought-climate",
+   "source": "Science News Explores",
+   "topic": "Science",
+   "date": "2026-12-10T11:30:00.000Z"
+  },
+  {
+   "title": "Why 2027 could be the hottest year on record",
+   "summary": "Average temperatures across the world are expected to be warmer than any year scientists have ever measured before.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cvglr3y36xg9o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Science",
+   "date": "2026-12-10T09:22:06.000Z"
+  },
   {
    "title": "Tiny tracker on hummingbird reveals incredible 4,000-mile trip",
    "summary": "The longest recorded hummingbird migration showed it had travelled 4,000 miles in 38 days.",
@@ -32,30 +144,6 @@
    "date": "2026-12-10T05:01:00.000Z"
   },
   {
-   "title": "NASA Science Activation Program Supports Young Scientists from Kindergarten Through Life",
-   "summary": "In 2012, kindergartner Teslin Brannan, who grew up in a small rural community nestled against the boreal forest of interior Alaska, began her participation in…",
-   "link": "https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-09T23:16:19.000Z"
-  },
-  {
-   "title": "NASA Awards Moon Base Transportation Engineering Support Contract",
-   "summary": "NASA has selected a.i. solutions Inc. to provide engineering and mission operations support to the Moon Base Transportation Office at the agency’s Kennedy…",
-   "link": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-09T21:58:09.000Z"
-  },
-  {
-   "title": "NASA Upgrades Weather Models for Weeks, Months Ahead",
-   "summary": "NASA’s newly upgraded modeling system uses satellite observations and a cutting-edge atmosphere-ocean model to help bridge a gap in our weather knowledge.",
-   "link": "https://science.nasa.gov/earth/nasa-upgrades-weather-models-for-weeks-months-ahead/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-09T20:41:16.000Z"
-  },
-  {
    "title": "How did this tiny bird become a Christmas superstar?",
    "summary": "Robins are one of the most recognisable birds we see out and about in the UK but how much do you know about this festive bird?",
    "link": "https://www.bbc.co.uk/newsround/videos/c6rmgppd0xexo?at_medium=RSS&at_campaign=rss",
@@ -64,28 +152,12 @@
    "date": "2026-12-09T20:10:43.000Z"
   },
   {
-   "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
-   "summary": "Media accreditation is open for activities surrounding NASA’s Artemis III short stack tanking test at the agency’s Kennedy Space Center in Florida. This is the…",
-   "link": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-09T19:47:42.000Z"
-  },
-  {
-   "title": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
-   "summary": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory…",
-   "link": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-09T19:46:11.000Z"
-  },
-  {
-   "title": "Texas A&M University Opens Space Institute Near NASA Johnson",
-   "summary": "The future of space exploration is taking shape in Houston. The Texas A&M University Space Institute opened on Nov. 20 at Exploration Park near NASA’s Johnson…",
-   "link": "https://www.nasa.gov/centers-and-facilities/johnson/texas-am-university-opens-space-institute-near-nasa-johnson/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-09T19:26:45.000Z"
+   "title": "'You looking at me?' - Check out the hilarious Wildlife Comedy Photo Award winners",
+   "summary": "Check out these hilarious pictures from the the Wildlife Comedy Photo Awards.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cm0rk2x427v9o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-09T14:49:14.000Z"
   },
   {
    "title": "What do you love about Christmas?",
@@ -120,6 +192,14 @@
    "date": "2026-12-09T09:34:07.000Z"
   },
   {
+   "title": "Which book should every child read?",
+   "summary": "Author Katherine Rundell on how giving a copy of Impossible Creatures to every 11 year old is a \"shared community moment\".",
+   "link": "https://www.bbc.co.uk/newsround/articles/cq7027nny33go?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-09T09:31:34.000Z"
+  },
+  {
    "title": "How can one telescope find 100,000 planets?",
    "summary": "Nasa's Nancy Grace Roman Telescope can capture photos containing billions of pixels - making them some of the most detailed pictures ever taken of our…",
    "link": "https://www.bbc.co.uk/newsround/articles/ck5y173z678wo?at_medium=RSS&at_campaign=rss",
@@ -142,22 +222,6 @@
    "source": "BBC Newsround",
    "topic": "Environment",
    "date": "2026-12-08T18:23:09.000Z"
-  },
-  {
-   "title": "Minister answers kids' questions on social media ban",
-   "summary": "A group of children, accompanied by Newsround presenter De-Graft, went to Downing Street to quiz the government about the plans. Find out what they asked, and…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmze72p20yz2o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-08T18:06:36.000Z"
-  },
-  {
-   "title": "Social media to be banned for under-16s from May 2027",
-   "summary": "The UK is banning social media accounts for under-16s in May 2027. Find out what will happen and which online services you can still use.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cjdx1kgny6n0o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-08T15:32:20.000Z"
   },
   {
    "title": "Social media ban: What do children think?",
@@ -184,22 +248,6 @@
    "date": "2026-12-08T12:30:34.000Z"
   },
   {
-   "title": "Christmas trees from around the world",
-   "summary": "With December well and truly here, festive decorations are popping up in countries around the world. Let's take a closer look at some of the spectacular…",
-   "link": "https://www.bbc.co.uk/newsround/articles/c5kg7wzpmx4no?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-08T11:55:10.000Z"
-  },
-  {
-   "title": "Could UK rainforests help prevent flooding?",
-   "summary": "Restoring temperate rainforests could reduce downstream flood risks scientists say.",
-   "link": "https://www.bbc.co.uk/newsround/articles/crgj3p4vgx55o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-12-08T11:30:52.000Z"
-  },
-  {
    "title": "Meet the ‘fire amoeba,’ which thrives in record-breaking heat",
    "summary": "Able to reproduce at 145 °F, the amoeba breaks the heat-tolerance record for eukaryotes — a domain of life that also includes plants, animals and fungi.",
    "link": "https://www.snexplores.org/article/fire-amoeba-heat-record",
@@ -216,14 +264,6 @@
    "date": "2026-12-08T11:30:00.000Z"
   },
   {
-   "title": "Beyond the Spider-Verse: Trailer shows Miles caught in a new web of trouble",
-   "summary": "Miles Morales faces his mysterious double and races to save his family in the first trailer for the final Spider-Verse adventure. Find out more here...",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6d71jjx02xpo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-07T18:31:38.000Z"
-  },
-  {
    "title": "AI players team up and defeat Minecraft’s Ender Dragon",
    "summary": "The AI t played for more than 27 hours, dying 605 times. Researchers watched the bots’ collaboration to understand how they might solve real-world problems.",
    "link": "https://www.snexplores.org/article/ai-defeats-minecraft-ender-dragon",
@@ -238,14 +278,6 @@
    "source": "Science News Explores",
    "topic": "Science",
    "date": "2026-12-07T11:30:00.000Z"
-  },
-  {
-   "title": "Christmas elf: Your naughty festive friends getting up to mischief",
-   "summary": "You've been sending in photos of your Christmas elves getting up to mischief.",
-   "link": "https://www.bbc.co.uk/newsround/videos/cm62p0gnpy93o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-07T06:50:20.000Z"
   },
   {
    "title": "Happy News: Stories to make you smile",
@@ -272,22 +304,6 @@
    "date": "2026-12-04T11:30:00.000Z"
   },
   {
-   "title": "Strange News: The weirdest stories of the week",
-   "summary": "We bring you the most odd and unusual stories from the last seven days. There are people dressed as Santa descending down the Eiffel Tower, a marvellous…",
-   "link": "https://www.bbc.co.uk/newsround/videos/czdd1p9ejxno?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Space",
-   "date": "2026-12-04T06:38:09.000Z"
-  },
-  {
-   "title": "Quiz of the Week: Have you been following this week's news?",
-   "summary": "It's been a busy week of big stories and headlines. Have you been keeping up with the news over the last seven days? Test your knowledge of the latest top…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cldyny3ypnko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-04T06:37:31.000Z"
-  },
-  {
    "title": "Which songs have you listened to most this year?",
    "summary": "Music streaming services like Spotify and Apple Music have released their most listened to songs and albums of the year. Tell us what song you've had on repeat…",
    "link": "https://www.bbc.co.uk/newsround/articles/cqrlgeddz2kjo?at_medium=RSS&at_campaign=rss",
@@ -302,14 +318,6 @@
    "source": "Time for Kids",
    "topic": "The world",
    "date": "2026-12-03T20:06:23.000Z"
-  },
-  {
-   "title": "Can this Minecraft world get more young people reading?",
-   "summary": "The team behind the build hope to encourage young people to learn about history, encourage reading and enjoy storytelling through gaming.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6gm34ykx8kgo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Gaming",
-   "date": "2026-12-03T14:58:19.000Z"
   },
   {
    "title": "KABOOM! How to study the science of explosions",
@@ -440,14 +448,6 @@
    "date": "2026-11-24T11:30:00.000Z"
   },
   {
-   "title": "Hydrogels could help stop wildfires from reigniting, teens find",
-   "summary": "The brothers custom built a nozzle to spray their fire-retardant hydrogels up to 60 feet.",
-   "link": "https://www.snexplores.org/article/hydrogels-stop-wildfire-reigniting-jic",
-   "source": "Science News Explores",
-   "topic": "Environment",
-   "date": "2026-11-24T11:30:00.000Z"
-  },
-  {
    "title": "Weather Beat",
    "summary": "Weather Beat When Ethan Pilson was in fifth grade, in 2012, Hurricane Sandy hit the Caribbean and eastern U.S. One place that felt the effects was New…",
    "link": "https://www.timeforkids.com/g34/your-hot-job-weather-beat/",
@@ -462,14 +462,6 @@
    "source": "Time for Kids",
    "topic": "Sport",
    "date": "2026-11-23T14:09:30.000Z"
-  },
-  {
-   "title": "Scientists Say: Noise",
-   "summary": "To analyze a messy set of data, scientists must distinguish real information from background “noise.”",
-   "link": "https://www.snexplores.org/article/scientists-say-noise-definition-pronunciation",
-   "source": "Science News Explores",
-   "topic": "Science",
-   "date": "2026-11-23T11:30:00.000Z"
   },
   {
    "title": "A World Without Imagination",
