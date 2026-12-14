@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T07:55:25.988Z",
+ "updated": "2026-12-14T08:33:53.036Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,54 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "Harry Kane wins Sports Personality of the Year 2026",
+   "summary": "He's scored goals, broken records and lifted trophies, but now Harry Kane has something else to celebrate - being named BBC Sport Personality of the Year 2026.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cwe85ezj672ko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Sport",
+   "date": "2026-12-14T07:59:09.000Z"
+  },
+  {
+   "title": "Happy News: Stories to make you smile",
+   "summary": "This week's Happy News has the festive feeling with De-Graft. We meet some seals being returned to the wild, the dogs enjoying classical music, and head to a…",
+   "link": "https://www.bbc.co.uk/newsround/videos/c0ddx03wmwmo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-14T06:32:32.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 14 – Wings of the Seagull Nebula",
+   "summary": "APOD Science APOD APOD: 2026 December 14 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
+   "link": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
+   "source": "NASA",
+   "topic": "Science",
+   "date": "2026-12-14T05:05:00.000Z"
+  },
+  {
+   "title": "Record Heat in California’s Coastal Waters",
+   "summary": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
+   "link": "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-14T05:01:00.000Z"
+  },
+  {
+   "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+   "summary": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United…",
+   "link": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-13T16:59:26.000Z"
+  },
+  {
+   "title": "Lacey Turner out of Strictly 2026 due to injury",
+   "summary": "The announcement left Dani Dyer and Nikita Kuzmin, Tabby Stoecker and Mark Karmalita, Delta Goodrem and Kai Widdrington, and John Nellis and Katya Jones to…",
+   "link": "https://www.bbc.co.uk/newsround/articles/ckedqjq1npwlo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-13T08:15:06.000Z"
+  },
   {
    "title": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
    "summary": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
@@ -22,6 +70,14 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-12T12:31:39.000Z"
+  },
+  {
+   "title": "Five famous Christmas traditions explained",
+   "summary": "Shanequa's been digging into the history books to uncover the surprising origins behind some well-known Christmas traditions.",
+   "link": "https://www.bbc.co.uk/newsround/videos/cjy5xdpdy146o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-12T10:42:29.000Z"
   },
   {
    "title": "APOD: 2026 December 12 – Phaethon’s Brood",
@@ -56,28 +112,12 @@
    "date": "2026-12-11T17:04:57.000Z"
   },
   {
-   "title": "Free Fall without Air Resistance",
-   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Free Fall without Air Resistance Weight Equation An object that falls through a vacuum is subjected to only one external force…",
-   "link": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/free-fall-without-air-resistance/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-11T17:04:40.000Z"
-  },
-  {
-   "title": "Falling Object with Air Resistance",
-   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Falling Object with Air Resistance Force An object that is falling through the atmosphere is subjected to two external forces…",
-   "link": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/falling-object-with-air-resistance/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-11T17:04:24.000Z"
-  },
-  {
-   "title": "Aircraft Motion – Newton’s first law",
-   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Motion – Newton’s First Law Newton’s Laws of Motion Sir Isaac Newton first presented his three laws of motion in the…",
-   "link": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-motion-newtons-first-law/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-11T17:03:30.000Z"
+   "title": "Baboons may enjoy learning for the sake of it, scientists say",
+   "summary": "Just like humans, some baboons enjoy learning for the sake of it according to a new study.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cvx2x13xp3p7o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Science",
+   "date": "2026-12-11T16:26:15.000Z"
   },
   {
    "title": "Christmas Crafts with De-Graft",
@@ -120,6 +160,14 @@
    "date": "2026-12-11T11:52:34.000Z"
   },
   {
+   "title": "We answer some of your questions on the social media ban",
+   "summary": "A new ban for social media accounts for under-16s will come into force in the UK from May 2027. We've been answering some of your questions about the plans.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cmvg247z89qgo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-11T11:35:08.000Z"
+  },
+  {
    "title": "A choir of ancient insects filled Jurassic rainforests with song",
    "summary": "Sound-making structures on preserved wings reveal the ancient insects’ mating calls. This allowed scientists to re-create part of a Jurassic soundscape.",
    "link": "https://www.snexplores.org/article/ancient-jurassic-sound-insect-songs",
@@ -160,14 +208,6 @@
    "date": "2026-12-10T15:36:10.000Z"
   },
   {
-   "title": "Have you got what it takes to be a festive code breaker?",
-   "summary": "Do you enjoy solving puzzles, spotting clues and cracking codes? Then this Christmas card might be for you...",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqdr14xnzeyzo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-10T14:05:44.000Z"
-  },
-  {
    "title": "How one writer explored what brain rot does to us",
    "summary": "Kathryn Hulick’s award-winning writing on tech and AI aims to help people build a healthy relationship with their devices.",
    "link": "https://www.snexplores.org/article/writer-explored-what-brain-rot-does",
@@ -184,12 +224,12 @@
    "date": "2026-12-10T11:30:00.000Z"
   },
   {
-   "title": "How did this tiny bird become a Christmas superstar?",
-   "summary": "Robins are one of the most recognisable birds we see out and about in the UK but how much do you know about this festive bird?",
-   "link": "https://www.bbc.co.uk/newsround/videos/c6rmgppd0xexo?at_medium=RSS&at_campaign=rss",
+   "title": "Paws off the pudding - animal charity warns of festive food dangers",
+   "summary": "What not to feed your pet this Christmas and safe festive food to treat them.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cmz6q229yp7qo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "Animals",
-   "date": "2026-12-09T20:10:43.000Z"
+   "date": "2026-12-09T14:57:33.000Z"
   },
   {
    "title": "'You looking at me?' - Check out the hilarious Wildlife Comedy Photo Award winners",
@@ -240,14 +280,6 @@
    "date": "2026-12-09T09:31:34.000Z"
   },
   {
-   "title": "The endangered animals making a comeback from near extinction",
-   "summary": "The Arabian oryx, an antelope native that was once extinct in the wild, is making a comeback thanks to conservation efforts.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cwlymprx413xo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-09T07:06:03.000Z"
-  },
-  {
    "title": "Your Planet: Environmental news from around the world",
    "summary": "Otis has this week's Your Planet, Newsround's regular round-up of environmental stories from across the globe. This week, we discover how a prehistoric sunken…",
    "link": "https://www.bbc.co.uk/newsround/videos/cn007drpeq5o?at_medium=RSS&at_campaign=rss",
@@ -280,14 +312,6 @@
    "date": "2026-12-08T11:30:00.000Z"
   },
   {
-   "title": "Are these the 'ulti-mutt' Christmas jumpers?",
-   "summary": "Around 150 corgis donned their best Christmas jumpers for the annual corgi parade. Find out more here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c9e854rgvyj6o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-07T16:45:46.000Z"
-  },
-  {
    "title": "AI players team up and defeat Minecraft’s Ender Dragon",
    "summary": "The AI t played for more than 27 hours, dying 605 times. Researchers watched the bots’ collaboration to understand how they might solve real-world problems.",
    "link": "https://www.snexplores.org/article/ai-defeats-minecraft-ender-dragon",
@@ -302,22 +326,6 @@
    "source": "Science News Explores",
    "topic": "Science",
    "date": "2026-12-07T11:30:00.000Z"
-  },
-  {
-   "title": "Otters return to Wales' rivers over past 50 years",
-   "summary": "The Otter Survey of Wales has identified otter signs at 93% of sites surveyed between 2024 and 2026 compared to just 20% nearly 50 years ago.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmd71j287yg7o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-07T09:29:44.000Z"
-  },
-  {
-   "title": "Happy News: Stories to make you smile",
-   "summary": "In this week's festive Happy News, we head to New York for the Rockefeller Centre Christmas Tree switch on, animals at Whipsnade Zoo are getting ready for…",
-   "link": "https://www.bbc.co.uk/newsround/videos/c0ddx03wmwmo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-07T06:47:13.000Z"
   },
   {
    "title": "Star Power: Declan Chang",
@@ -590,14 +598,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-07-21T13:55:42.000Z"
-  },
-  {
-   "title": "'Why Christmas is special to me'",
-   "summary": "For lots of Christians, the Christmas season has an important meaning which is all to do with the birth of Jesus Christ.",
-   "link": "https://www.bbc.co.uk/newsround/63960113?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2022-12-24T09:20:53.000Z"
   }
  ]
 }
