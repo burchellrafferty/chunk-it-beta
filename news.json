@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:37:55.370Z",
+ "updated": "2026-12-16T08:55:10.837Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,78 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "How is the BBC paid for and why are people talking about it?",
+   "summary": "The government wants to change the way people pay for the BBC.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c920x384xj36o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-16T08:23:16.000Z"
+  },
+  {
+   "title": "Medallions released to celebrate new Harry Potter series",
+   "summary": "The launch comes as fans get ready for the brand new Harry Potter series, which is set to arrive over Christmas.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c64gn1wkgg5ko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-16T06:29:03.000Z"
+  },
+  {
+   "title": "Your Planet: Environmental news from around the world",
+   "summary": "This week, we discover a tropical marine forest in Brazil, watch a muddy bison rescue in Poland and it's a welcome home for crayfish in Australia.",
+   "link": "https://www.bbc.co.uk/newsround/videos/cn007drpeq5o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Environment",
+   "date": "2026-12-16T06:27:11.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula",
+   "summary": "APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
+   "source": "NASA",
+   "topic": "Science",
+   "date": "2026-12-16T05:05:00.000Z"
+  },
+  {
+   "title": "Aqua Satellite Eyes Punjab Fires",
+   "summary": "The aging satellite’s changing orbit provided an unusual glimpse of late-afternoon crop fires in northern India.",
+   "link": "https://science.nasa.gov/earth/earth-observatory/aqua-satellite-eyes-punjab-fires/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T05:01:00.000Z"
+  },
+  {
+   "title": "Making an Impact: Johnson Recognizes Fall 2026 Interns and Mentors",
+   "summary": "Through NASA’s Office of STEM Engagement, interns contribute to agency projects while learning from NASA mentors and gaining the technical skills and hands-on…",
+   "link": "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T00:30:35.000Z"
+  },
+  {
+   "title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
+   "summary": "Editor’s note: This advisory was updated on Dec. 15, 2026, to correct the number of Dragon port relocations at the International Space Station. Four crew…",
+   "link": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-15T18:21:41.000Z"
+  },
+  {
+   "title": "Great Egret at NASA Kennedy",
+   "summary": "A great egret takes flight on Nov. 24, 2026, over the wetlands of the Merritt Island Wildlife Refuge. The refuge shares a border with NASA’s Kennedy Space…",
+   "link": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-15T16:32:13.000Z"
+  },
+  {
+   "title": "Multimedia: NASA Finds New Structures at Solar System’s Edge",
+   "summary": "During the first six months of its mission, NASA’s IMAP (Interstellar Mapping and Acceleration Probe) found new structures and details about the shape of the…",
+   "link": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-15T14:49:30.000Z"
+  },
   {
    "title": "Milky Way Mapped",
    "summary": "Milky Way Mapped A new 3D map of the Milky Way reveals trillions of galactic treasures, including stars, black holes, and possible planets. The European Space…",
@@ -40,6 +112,14 @@
    "date": "2026-12-15T13:25:33.000Z"
   },
   {
+   "title": "Check out the world's tiniest Christmas tree",
+   "summary": "The festive creation, named Christmascene, measures around 1.3 nanometres tall - that's the same as 0.00000013 centimetres.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cw8dv3l5jqqmo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-15T11:17:56.000Z"
+  },
+  {
    "title": "How is Christmas celebrated in Bethlehem?",
    "summary": "How do people celebrate Christmas in Bethlehem, the place where Christians believe Jesus was born? BBC reporter Yolande Knell takes us on a tour of the city to…",
    "link": "https://www.bbc.co.uk/newsround/videos/cm4gn1pej9xgo?at_medium=RSS&at_campaign=rss",
@@ -54,38 +134,6 @@
    "source": "NASA",
    "topic": "Science",
    "date": "2026-12-15T05:05:00.000Z"
-  },
-  {
-   "title": "Many Shades of Lake Magadi",
-   "summary": "The hypersaline lake in southern Kenya displays various pinks, greens, and reds.",
-   "link": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-15T05:01:00.000Z"
-  },
-  {
-   "title": "NASA Invites Media to Boeing’s Starliner Launch",
-   "summary": "Media accreditation now is open for the launch of NASA’s Boeing Starliner-1 mission to the International Space Station. NASA and Boeing are preparing to fly an…",
-   "link": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-14T21:57:22.000Z"
-  },
-  {
-   "title": "Cyclones Spinning in Opposite Directions",
-   "summary": "The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned…",
-   "link": "https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-14T19:08:48.000Z"
-  },
-  {
-   "title": "NASA Data to Discovery Challenge",
-   "summary": "The NASA Data to Discovery Challenge invites researchers to mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help…",
-   "link": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-14T14:44:48.000Z"
   },
   {
    "title": "What's gone wrong at Manchester United?",
@@ -128,30 +176,6 @@
    "date": "2026-12-14T11:30:00.000Z"
   },
   {
-   "title": "Rangers win Scottish League Cup",
-   "summary": "The win is Rangers' first trophy since 2023 and their 29th Scottish League Cup victory in total.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c3qj5kgek9dlo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Sport",
-   "date": "2026-12-14T11:03:17.000Z"
-  },
-  {
-   "title": "Who has made it to the Strictly final?",
-   "summary": "After weeks of dancing, glittering costumes and exciting performances, three celebrity dancers and their professional partners have made it through to the…",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6pw4lky0we7o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-14T09:20:34.000Z"
-  },
-  {
-   "title": "Harry Kane wins Sports Personality of the Year 2026",
-   "summary": "He's scored goals, broken records and lifted trophies, but now Harry Kane has something else to celebrate - being named BBC Sport Personality of the Year 2026.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cwe85ezj672ko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Sport",
-   "date": "2026-12-14T07:59:09.000Z"
-  },
-  {
    "title": "Happy News: Stories to make you smile",
    "summary": "This week's Happy News has the festive feeling with De-Graft. We meet some seals being returned to the wild, the dogs enjoying classical music, and head to a…",
    "link": "https://www.bbc.co.uk/newsround/videos/c0ddx03wmwmo?at_medium=RSS&at_campaign=rss",
@@ -160,20 +184,12 @@
    "date": "2026-12-14T06:32:32.000Z"
   },
   {
-   "title": "APOD: 2026 December 14 – Wings of the Seagull Nebula",
-   "summary": "APOD Science APOD APOD: 2026 December 14 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
-   "link": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
-   "source": "NASA",
-   "topic": "Science",
-   "date": "2026-12-14T05:05:00.000Z"
-  },
-  {
-   "title": "Record Heat in California’s Coastal Waters",
-   "summary": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
-   "link": "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-14T05:01:00.000Z"
+   "title": "Deep-sea snails are pretty fussy about how they decorate their shells",
+   "summary": "Carrier snails spend up to 10 hours cementing shells, rocks and pieces of coral permanently onto their shells - but now experts say they don't pick items at…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cm3egqjd7epqo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-13T12:25:22.000Z"
   },
   {
    "title": "Top picks to watch this Christmas",
@@ -200,14 +216,6 @@
    "date": "2026-12-11T16:37:30.000Z"
   },
   {
-   "title": "Baboons may enjoy learning for the sake of it, scientists say",
-   "summary": "Just like humans, some baboons enjoy learning for the sake of it according to a new study.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cvx2x13xp3p7o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Science",
-   "date": "2026-12-11T16:26:15.000Z"
-  },
-  {
    "title": "Christmas Crafts with De-Graft",
    "summary": "Christmas is here and that means some decorations are called for But why go and buy something when you can make something? De-Graft is here to walk you through…",
    "link": "https://www.bbc.co.uk/newsround/videos/cjg46wxvnxkzo?at_medium=RSS&at_campaign=rss",
@@ -222,6 +230,14 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-11T15:16:09.000Z"
+  },
+  {
+   "title": "Four children win big in new photography competition",
+   "summary": "The Rainforest Explorers Photography Competition aims to shed light on one of the UK's rarest habitats.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c5m2ljl0v023o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-11T14:53:21.000Z"
   },
   {
    "title": "Star Power: Teigan Brassil",
@@ -256,14 +272,6 @@
    "date": "2026-12-11T11:09:08.000Z"
   },
   {
-   "title": "Maths after Quidditch - new Draco and Neville on 'exhilarating' Harry Potter series",
-   "summary": "De-Graft got to meet the actors playing Neville Longbottom and Draco Malfoy on the set of the new Harry Potter series.",
-   "link": "https://www.bbc.co.uk/newsround/videos/cr62p643ndldo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-11T06:41:54.000Z"
-  },
-  {
    "title": "Strange News: The weirdest stories of the week",
    "summary": "We bring you the most odd and unusual stories from the last seven days. There's a family's very old Christmas pudding, a Christmas tractor convoy and a festive…",
    "link": "https://www.bbc.co.uk/newsround/videos/czdd1p9ejxno?at_medium=RSS&at_campaign=rss",
@@ -280,14 +288,6 @@
    "date": "2026-12-11T06:39:43.000Z"
   },
   {
-   "title": "Health check reveals two lion cubs born at Edinburgh Zoo are brother and sister",
-   "summary": "Health checks have revealed that two lion cubs born at Edinburgh Zoo this year are a boy and a girl.",
-   "link": "https://www.bbc.co.uk/newsround/articles/ckz745ljv7weo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-10T15:36:10.000Z"
-  },
-  {
    "title": "How one writer explored what brain rot does to us",
    "summary": "Kathryn Hulick’s award-winning writing on tech and AI aims to help people build a healthy relationship with their devices.",
    "link": "https://www.snexplores.org/article/writer-explored-what-brain-rot-does",
@@ -302,14 +302,6 @@
    "source": "Science News Explores",
    "topic": "Science",
    "date": "2026-12-10T11:30:00.000Z"
-  },
-  {
-   "title": "Paws off the pudding - animal charity warns of festive food dangers",
-   "summary": "What not to feed your pet this Christmas and safe festive food to treat them.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmz6q229yp7qo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-09T14:57:33.000Z"
   },
   {
    "title": "What do you love about Christmas?",
@@ -334,14 +326,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-09T09:31:34.000Z"
-  },
-  {
-   "title": "Your Planet: Environmental news from around the world",
-   "summary": "Otis has this week's Your Planet, Newsround's regular round-up of environmental stories from across the globe. This week, we discover how a prehistoric sunken…",
-   "link": "https://www.bbc.co.uk/newsround/videos/cn007drpeq5o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-12-08T18:23:09.000Z"
   },
   {
    "title": "A Library of Memories",
