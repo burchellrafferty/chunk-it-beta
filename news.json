@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:50:45.853Z",
+ "updated": "2026-12-17T22:43:19.607Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,102 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "Curiosity Blog, Sols 5097–5103: Flaky Layers and a Sprinkling of Dark Pebbles",
+   "summary": "Written by Lucy Lim, Planetary Scientist at NASA’s Goddard Space Flight Center Earth planning date: Friday, Dec. 11, 2026 This week we had to say goodbye to…",
+   "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5097-5103-flaky-layers-and-a-sprinkling-of-dark-pebbles/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-17T22:05:52.000Z"
+  },
+  {
+   "title": "What is the House of Lords?",
+   "summary": "The Prime Minister wants to replace the House of Lords as part of his 10-year plan for the country.",
+   "link": "https://www.bbc.co.uk/newsround/articles/ckvg22v7lp4xo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-17T17:29:18.000Z"
+  },
+  {
+   "title": "Northern Coalsack Nebula",
+   "summary": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. First identified in images from…",
+   "link": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-17T17:13:58.000Z"
+  },
+  {
+   "title": "NASA Updates Exploration Architecture to Align with Space Policy",
+   "summary": "NASA released key documents Thursdaythat align NASA’s human exploration architecture with National Space Policy priorities. The documents signal a need to…",
+   "link": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-17T16:52:46.000Z"
+  },
+  {
+   "title": "A planet beyond our solar system may glow like Earth’s northern lights",
+   "summary": "Radio waves from the distant gas giant may hint at its auroral glow — and the superstrong magnetic field behind it.",
+   "link": "https://www.snexplores.org/article/radio-waves-exoplanet-aurora-glow",
+   "source": "Science News Explores",
+   "topic": "Environment",
+   "date": "2026-12-17T14:58:43.000Z"
+  },
+  {
+   "title": "When should you get your first smartphone?",
+   "summary": "We want to know what you think about one of the big ideas from the Prime Minister's 10-year plan. Just when do you think is the right age to get a smartphone?",
+   "link": "https://www.bbc.co.uk/newsround/articles/cr3wgg4653e0o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Tech",
+   "date": "2026-12-17T14:06:42.000Z"
+  },
+  {
+   "title": "A Place for Puppets",
+   "summary": "A Place for Puppets There’s a place where you can peek into a drawer full of eyes. You can take pictures with beloved monsters. You can watch an actor…",
+   "link": "https://www.timeforkids.com/g56/a-place-for-puppets-g5/",
+   "source": "Time for Kids",
+   "topic": "The world",
+   "date": "2026-12-17T14:04:37.000Z"
+  },
+  {
+   "title": "Experiment: Which materials block a Wi-Fi signal?",
+   "summary": "Spotty Wi-Fi can be a big pain. Try testing different materials to see if they block internet connectivity.",
+   "link": "https://www.snexplores.org/article/materials-block-wi-fi-signal",
+   "source": "Science News Explores",
+   "topic": "Tech",
+   "date": "2026-12-17T11:30:00.000Z"
+  },
+  {
+   "title": "Met Office says 2026 will be the UK's warmest year on record",
+   "summary": "You're not alone if you think 2026 has been hotter than previous years. It's been an especially hot one for England, with temperatures set to break the…",
+   "link": "https://www.bbc.co.uk/newsround/articles/c94gnn2nrzrxo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-17T09:25:59.000Z"
+  },
+  {
+   "title": "Jumanji stars take on Newsround's Christmas challenge",
+   "summary": "Mustafa and Khadijah put the stars of Jumanji to the test with Newsround Christmas challenges, from unwrapping presents to finishing festive song lyrics.",
+   "link": "https://www.bbc.co.uk/newsround/videos/c60ev0gpwp5xo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Space",
+   "date": "2026-12-17T06:26:55.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees",
+   "summary": "APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
+   "source": "NASA",
+   "topic": "Science",
+   "date": "2026-12-17T05:05:00.000Z"
+  },
+  {
+   "title": "Terra’s Parting Shot",
+   "summary": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.",
+   "link": "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-17T05:00:00.000Z"
+  },
   {
    "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
    "summary": "Written by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero…",
@@ -30,22 +126,6 @@
    "source": "NASA",
    "topic": "Space",
    "date": "2026-12-16T18:53:01.000Z"
-  },
-  {
-   "title": "OSIRIS-APEX Sees Earth from a Distance",
-   "summary": "NASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface. In comparison, satellites in low Earth orbit are…",
-   "link": "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T16:45:01.000Z"
-  },
-  {
-   "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
-   "summary": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid…",
-   "link": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T16:00:54.000Z"
   },
   {
    "title": "How is the BBC paid for and why are people talking about it?",
@@ -80,28 +160,12 @@
    "date": "2026-12-16T14:00:43.000Z"
   },
   {
-   "title": "Contractor to Civil Servant: NASA Welcomes Micah Jones",
-   "summary": "What does a highly specialized plumber for rockets look like? Meet Micah Jones. He will humbly tell you he, “puts tubing and components together to make things…",
-   "link": "https://www.nasa.gov/centers-and-facilities/stennis/contractor-to-civil-servant-micah-jones/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T13:16:11.000Z"
-  },
-  {
-   "title": "NASA’s Hubble Catches an Exploding Star",
-   "summary": "This Hubble image builds on one of the mission’s defining scientific legacies: measuring the expansion rate of the universe, or the Hubble Constant.",
-   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T13:06:22.000Z"
-  },
-  {
-   "title": "Jane Austen: 251 years since famous British author's birth",
-   "summary": "Today marks 251 years since the birth of famous English author Jane Austen. Find out a bit more about her life and books here",
-   "link": "https://www.bbc.co.uk/newsround/articles/cyv3rv6evd3o?at_medium=RSS&at_campaign=rss",
+   "title": "Would you like your shopping delivered by drone?",
+   "summary": "The drone would hover above a customer's garden, lowering the groceries to the ground in a small cardboard box attached to a cable before flying away.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cmkgke5ee32xo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2026-12-16T12:14:42.000Z"
+   "date": "2026-12-16T12:12:52.000Z"
   },
   {
    "title": "This comedy professor teaches students to be funnier",
@@ -128,12 +192,12 @@
    "date": "2026-12-16T06:27:11.000Z"
   },
   {
-   "title": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula",
-   "summary": "APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of…",
-   "link": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
-   "source": "NASA",
-   "topic": "Science",
-   "date": "2026-12-16T05:05:00.000Z"
+   "title": "Im-press-ive! New press-up world record for 98-year-old man",
+   "summary": "A 98-year-old man has set a new world record for oldest man to perform 25 press-ups.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqzjrx3l729vo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-15T14:34:04.000Z"
   },
   {
    "title": "Milky Way Mapped",
@@ -160,6 +224,14 @@
    "date": "2026-12-15T14:08:57.000Z"
   },
   {
+   "title": "Everything you need to know about the Ursid meteor shower",
+   "summary": "The Ursids are final meteor shower to peak this year and they will start lighting up the sky later this week. Find out everything you need to know here.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqjg9pnx07yo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-15T12:20:30.000Z"
+  },
+  {
    "title": "Check out the world's tiniest Christmas tree",
    "summary": "The festive creation, named Christmascene, measures around 1.3 nanometres tall - that's the same as 0.00000013 centimetres.",
    "link": "https://www.bbc.co.uk/newsround/articles/cw8dv3l5jqqmo?at_medium=RSS&at_campaign=rss",
@@ -182,14 +254,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-14T14:31:55.000Z"
-  },
-  {
-   "title": "Why is the weather so unusually mild this week?",
-   "summary": "Unusually warm air is heading across the UK this week - bringing much higher temperatures than we'd normally expect at this time of year. Find out more here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cw9870p61j16o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-12-14T14:15:13.000Z"
   },
   {
    "title": "TIME Person of the Year",
@@ -272,12 +336,12 @@
    "date": "2026-12-11T14:00:09.000Z"
   },
   {
-   "title": "We answer some of your questions on the social media ban",
-   "summary": "A new ban for social media accounts for under-16s will come into force in the UK from May 2027. We've been answering some of your questions about the plans.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmvg247z89qgo?at_medium=RSS&at_campaign=rss",
+   "title": "Check out these Newsrounders' Christmas jumpers",
+   "summary": "Christmas Jumper Day raises money for Save the Children - here are some pictures of you taking part.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cwy7r3zredvpo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2026-12-11T11:35:08.000Z"
+   "date": "2026-12-11T12:39:31.000Z"
   },
   {
    "title": "A choir of ancient insects filled Jurassic rainforests with song",
@@ -286,14 +350,6 @@
    "source": "Science News Explores",
    "topic": "Animals",
    "date": "2026-12-11T11:30:00.000Z"
-  },
-  {
-   "title": "Nasa reveals plans for first human home on the Moon",
-   "summary": "The US space agency will work with Italy's space agency to develop a special living space, known as a habitat, for future lunar missions. Find out more here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqrlgwwdj633o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Space",
-   "date": "2026-12-11T11:09:08.000Z"
   },
   {
    "title": "Strange News: The weirdest stories of the week",
@@ -358,14 +414,6 @@
    "source": "Time for Kids",
    "topic": "The world",
    "date": "2026-12-08T14:00:18.000Z"
-  },
-  {
-   "title": "Sir David Attenborough's first children's book arriving next year",
-   "summary": "Renowned naturalist Sir David Attenborough's book Ocean: Earth's Last Wilderness has been adapted for children.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmq5vqej1e44o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-12-08T11:45:22.000Z"
   },
   {
    "title": "Meet the ‘fire amoeba,’ which thrives in record-breaking heat",
@@ -448,44 +496,12 @@
    "date": "2026-12-03T11:30:00.000Z"
   },
   {
-   "title": "Short-term help from AI can come with longer-term costs",
-   "summary": "Using AI for easy shortcuts makes it harder to later complete tasks without help — and more likely we’ll just give up.",
-   "link": "https://www.snexplores.org/article/ai-help-long-term-costs",
-   "source": "Science News Explores",
-   "topic": "Tech",
-   "date": "2026-12-02T11:30:00.000Z"
-  },
-  {
    "title": "More Than a Video Game",
    "summary": "More Than a Video Game TFK Kid Reporter Leonardo Popovic read Game On and interviewed its author, Sina Grace. Read Leonardo’s thoughts below. “I’m itching to…",
    "link": "https://www.timeforkids.com/g34/more-than-a-video-game/",
    "source": "Time for Kids",
    "topic": "Gaming",
    "date": "2026-12-01T14:00:04.000Z"
-  },
-  {
-   "title": "Is your Christmas tree up? Send us a photo of your decorations!",
-   "summary": "Is your Christmas tree up? Have you got other festive decorations up around your home? Send us a photo and it might feature on Newsround!",
-   "link": "https://www.bbc.co.uk/newsround/articles/cr930w5vwv3jo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-01T12:48:35.000Z"
-  },
-  {
-   "title": "Dazzling award-winning photos reveal tiny hidden worlds",
-   "summary": "Winners of this year’s Nikon Small World contest captured flying ink droplets, a molting tardigrade, an adorable jumping spider and more.",
-   "link": "https://www.snexplores.org/article/dazzling-science-photos-nikon-2026",
-   "source": "Science News Explores",
-   "topic": "Animals",
-   "date": "2026-12-01T11:30:00.000Z"
-  },
-  {
-   "title": "Do you have a Christmas elf? We want to see your pictures",
-   "summary": "If you've been spotting any naughty elves around your home, we want to see what they've been doing. Send in a photo, and it might feature on Newsround.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cr1exeg7y95xo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-01T06:36:01.000Z"
   },
   {
    "title": "Is a Christmas Day family smartphone ban a good idea?",
@@ -574,22 +590,6 @@
    "source": "Time for Kids",
    "topic": "The world",
    "date": "2026-11-16T18:55:49.000Z"
-  },
-  {
-   "title": "What is the Weather?",
-   "summary": "What is the Weather? Step outside. What is it like? The day might be sunny and dry. It might be damp and cool. That is the weather. Here are some ways to talk…",
-   "link": "https://www.timeforkids.com/k1/what-is-the-weather-k1/",
-   "source": "Time for Kids",
-   "topic": "Environment",
-   "date": "2026-11-13T14:10:38.000Z"
-  },
-  {
-   "title": "Towering Spires",
-   "summary": "Towering Spires The United States has a new national park. Chiricahua National Park is in southeastern Arizona. The historic place became a national park on…",
-   "link": "https://www.timeforkids.com/g2/towering-spires-g2/",
-   "source": "Time for Kids",
-   "topic": "The world",
-   "date": "2026-11-12T14:30:50.000Z"
   },
   {
    "title": "How to get in touch with Newsround",
