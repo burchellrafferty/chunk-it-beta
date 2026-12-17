@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T08:55:10.837Z",
+ "updated": "2026-12-17T00:50:45.853Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -8,12 +8,108 @@
  ],
  "items": [
   {
+   "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
+   "summary": "Written by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero…",
+   "link": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T23:03:19.000Z"
+  },
+  {
+   "title": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!",
+   "summary": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in…",
+   "link": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T21:08:26.000Z"
+  },
+  {
+   "title": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites",
+   "summary": "Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape campaign. BioSCape is…",
+   "link": "https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T18:53:01.000Z"
+  },
+  {
+   "title": "OSIRIS-APEX Sees Earth from a Distance",
+   "summary": "NASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface. In comparison, satellites in low Earth orbit are…",
+   "link": "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T16:45:01.000Z"
+  },
+  {
+   "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
+   "summary": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid…",
+   "link": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T16:00:54.000Z"
+  },
+  {
    "title": "How is the BBC paid for and why are people talking about it?",
-   "summary": "The government wants to change the way people pay for the BBC.",
+   "summary": "The government wants to change the way people pay for the BBC. Find out more here.",
    "link": "https://www.bbc.co.uk/newsround/articles/c920x384xj36o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2026-12-16T08:23:16.000Z"
+   "date": "2026-12-16T15:40:47.000Z"
+  },
+  {
+   "title": "Girls 'play football too' - sports shop changes signs after comedian speaks out",
+   "summary": "Sports Direct says it will change the wording from \"junior boys\" to simply \"juniors\", making it clear the boots are for all children.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c6x29wdj84ezo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Sport",
+   "date": "2026-12-16T14:23:34.000Z"
+  },
+  {
+   "title": "Mission: Raise Money",
+   "summary": "Mission: Raise Money Join a community of kids who are making the world a better and brighter place. TFK Service Stars know that even the smallest actions can…",
+   "link": "https://www.timeforkids.com/g34/service-stars-mission-of-the-month-raise-money/",
+   "source": "Time for Kids",
+   "topic": "Space",
+   "date": "2026-12-16T14:10:03.000Z"
+  },
+  {
+   "title": "Future-Focused",
+   "summary": "Future-Focused In May, Andrew Knudsen hosted Andrew’s Amazing Fundraiser. The event brought in money for Raise the Future. It’s a group in Nevada that helps…",
+   "link": "https://www.timeforkids.com/g34/service-stars-future-focused-g3/",
+   "source": "Time for Kids",
+   "topic": "Music",
+   "date": "2026-12-16T14:00:43.000Z"
+  },
+  {
+   "title": "Contractor to Civil Servant: NASA Welcomes Micah Jones",
+   "summary": "What does a highly specialized plumber for rockets look like? Meet Micah Jones. He will humbly tell you he, “puts tubing and components together to make things…",
+   "link": "https://www.nasa.gov/centers-and-facilities/stennis/contractor-to-civil-servant-micah-jones/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T13:16:11.000Z"
+  },
+  {
+   "title": "NASA’s Hubble Catches an Exploding Star",
+   "summary": "This Hubble image builds on one of the mission’s defining scientific legacies: measuring the expansion rate of the universe, or the Hubble Constant.",
+   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-16T13:06:22.000Z"
+  },
+  {
+   "title": "Jane Austen: 251 years since famous British author's birth",
+   "summary": "Today marks 251 years since the birth of famous English author Jane Austen. Find out a bit more about her life and books here",
+   "link": "https://www.bbc.co.uk/newsround/articles/cyv3rv6evd3o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-16T12:14:42.000Z"
+  },
+  {
+   "title": "This comedy professor teaches students to be funnier",
+   "summary": "Anne Libera helps students learn to build focus, listening and response skills as a group through improv and comedy.",
+   "link": "https://www.snexplores.org/article/comedy-professor-teach-funny-humor",
+   "source": "Science News Explores",
+   "topic": "Science",
+   "date": "2026-12-16T11:30:00.000Z"
   },
   {
    "title": "Medallions released to celebrate new Harry Potter series",
@@ -40,46 +136,6 @@
    "date": "2026-12-16T05:05:00.000Z"
   },
   {
-   "title": "Aqua Satellite Eyes Punjab Fires",
-   "summary": "The aging satellite’s changing orbit provided an unusual glimpse of late-afternoon crop fires in northern India.",
-   "link": "https://science.nasa.gov/earth/earth-observatory/aqua-satellite-eyes-punjab-fires/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T05:01:00.000Z"
-  },
-  {
-   "title": "Making an Impact: Johnson Recognizes Fall 2026 Interns and Mentors",
-   "summary": "Through NASA’s Office of STEM Engagement, interns contribute to agency projects while learning from NASA mentors and gaining the technical skills and hands-on…",
-   "link": "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T00:30:35.000Z"
-  },
-  {
-   "title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
-   "summary": "Editor’s note: This advisory was updated on Dec. 15, 2026, to correct the number of Dragon port relocations at the International Space Station. Four crew…",
-   "link": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-15T18:21:41.000Z"
-  },
-  {
-   "title": "Great Egret at NASA Kennedy",
-   "summary": "A great egret takes flight on Nov. 24, 2026, over the wetlands of the Merritt Island Wildlife Refuge. The refuge shares a border with NASA’s Kennedy Space…",
-   "link": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-15T16:32:13.000Z"
-  },
-  {
-   "title": "Multimedia: NASA Finds New Structures at Solar System’s Edge",
-   "summary": "During the first six months of its mission, NASA’s IMAP (Interstellar Mapping and Acceleration Probe) found new structures and details about the shape of the…",
-   "link": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-15T14:49:30.000Z"
-  },
-  {
    "title": "Milky Way Mapped",
    "summary": "Milky Way Mapped A new 3D map of the Milky Way reveals trillions of galactic treasures, including stars, black holes, and possible planets. The European Space…",
    "link": "https://www.timeforkids.com/g34/milky-way-mapped/",
@@ -104,14 +160,6 @@
    "date": "2026-12-15T14:08:57.000Z"
   },
   {
-   "title": "Hubble Reveals the Darker Side of Star Formation",
-   "summary": "This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.",
-   "link": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-15T13:25:33.000Z"
-  },
-  {
    "title": "Check out the world's tiniest Christmas tree",
    "summary": "The festive creation, named Christmascene, measures around 1.3 nanometres tall - that's the same as 0.00000013 centimetres.",
    "link": "https://www.bbc.co.uk/newsround/articles/cw8dv3l5jqqmo?at_medium=RSS&at_campaign=rss",
@@ -126,14 +174,6 @@
    "source": "BBC Newsround",
    "topic": "Science",
    "date": "2026-12-15T08:15:15.000Z"
-  },
-  {
-   "title": "APOD: 2026 December 15 – Filaments on the Rotating Sun",
-   "summary": "APOD Science APOD APOD: 2026 December 15 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
-   "link": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
-   "source": "NASA",
-   "topic": "Science",
-   "date": "2026-12-15T05:05:00.000Z"
   },
   {
    "title": "What's gone wrong at Manchester United?",
@@ -200,14 +240,6 @@
    "date": "2026-12-12T10:47:47.000Z"
   },
   {
-   "title": "Five famous Christmas traditions explained",
-   "summary": "Shanequa's been digging into the history books to uncover the surprising origins behind some well-known Christmas traditions.",
-   "link": "https://www.bbc.co.uk/newsround/videos/cjy5xdpdy146o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-12T10:42:29.000Z"
-  },
-  {
    "title": "How was your end of year show?",
    "summary": "If you have already taken part in a Christmas show or concert, we want to hear all about it!",
    "link": "https://www.bbc.co.uk/newsround/articles/c3y0x40k2kv7o?at_medium=RSS&at_campaign=rss",
@@ -222,14 +254,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-11T15:49:29.000Z"
-  },
-  {
-   "title": "Will it be a white Christmas in 2026?",
-   "summary": "Snow has fallen somewhere in the UK on Christmas Day in 41 of the past 65 years. Will it happen again in 2026?",
-   "link": "https://www.bbc.co.uk/newsround/articles/ckd61e9xy113o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-11T15:16:09.000Z"
   },
   {
    "title": "Four children win big in new photography competition",
@@ -392,6 +416,14 @@
    "date": "2026-12-04T11:30:00.000Z"
   },
   {
+   "title": "Reindeer food warning: How to keep Christmas safe for wildlife",
+   "summary": "Some shop-bought and homemade reindeer food mixtures contain plastic glitter, sequins or foil. These may sparkle, but they are not safe for animals to eat.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c9ly4m1xyl1zo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-04T10:50:33.000Z"
+  },
+  {
    "title": "Which songs have you listened to most this year?",
    "summary": "Music streaming services like Spotify and Apple Music have released their most listened to songs and albums of the year. Tell us what song you've had on repeat…",
    "link": "https://www.bbc.co.uk/newsround/articles/cqrlgeddz2kjo?at_medium=RSS&at_campaign=rss",
@@ -454,14 +486,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-01T06:36:01.000Z"
-  },
-  {
-   "title": "Our solar system may have gotten a big jump-start from magnetism",
-   "summary": "Roughly 4.5-billion-year-old meteorites reveal that a powerful magnetic field may have helped fuel our sun’s early growth and kick off the solar system.",
-   "link": "https://www.snexplores.org/article/magnetic-field-start-solar-system",
-   "source": "Science News Explores",
-   "topic": "Environment",
-   "date": "2026-11-30T11:30:00.000Z"
   },
   {
    "title": "Is a Christmas Day family smartphone ban a good idea?",
@@ -566,30 +590,6 @@
    "source": "Time for Kids",
    "topic": "The world",
    "date": "2026-11-12T14:30:50.000Z"
-  },
-  {
-   "title": "Measuring Weather",
-   "summary": "Measuring Weather Handy tools help us measure weather. They give us numbers to describe it. Have you seen any of these tools? Thermometer This tool (above)…",
-   "link": "https://www.timeforkids.com/k1/measuring-weather-k1/",
-   "source": "Time for Kids",
-   "topic": "Environment",
-   "date": "2026-11-12T14:30:27.000Z"
-  },
-  {
-   "title": "50 Years Running",
-   "summary": "50 Years Running The New York City Marathon was held on November 1. A record number of runners took part in the 26.2-mile race. They ran through New York…",
-   "link": "https://www.timeforkids.com/g2/50-years-running-g2/",
-   "source": "Time for Kids",
-   "topic": "The world",
-   "date": "2026-11-12T14:10:35.000Z"
-  },
-  {
-   "title": "New Dino Discovered",
-   "summary": "New Dino Discovered This illustration shows a newly identified dinosaur enjoying a meal. The dinosaur is called Invictibellatrix amberina. It was introduced in…",
-   "link": "https://www.timeforkids.com/g2/new-dino-discovered-g2/",
-   "source": "Time for Kids",
-   "topic": "Animals",
-   "date": "2026-11-12T14:05:01.000Z"
   },
   {
    "title": "How to get in touch with Newsround",
