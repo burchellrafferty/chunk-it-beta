@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:43:19.607Z",
+ "updated": "2026-12-18T22:41:05.870Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -8,12 +8,92 @@
  ],
  "items": [
   {
-   "title": "Curiosity Blog, Sols 5097–5103: Flaky Layers and a Sprinkling of Dark Pebbles",
-   "summary": "Written by Lucy Lim, Planetary Scientist at NASA’s Goddard Space Flight Center Earth planning date: Friday, Dec. 11, 2026 This week we had to say goodbye to…",
-   "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5097-5103-flaky-layers-and-a-sprinkling-of-dark-pebbles/",
+   "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+   "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration…",
+   "link": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
    "source": "NASA",
    "topic": "Space",
-   "date": "2026-12-17T22:05:52.000Z"
+   "date": "2026-12-18T20:21:49.000Z"
+  },
+  {
+   "title": "NASA Takes Quantum Communications to Skies",
+   "summary": "In a first for U.S. researchers, NASA experts sent individual particles of light between an aircraft and a ground station, advancing research aimed to help…",
+   "link": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-18T19:22:10.000Z"
+  },
+  {
+   "title": "Space Station Festivities",
+   "summary": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday…",
+   "link": "https://www.nasa.gov/image-article/space-station-festivities/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-18T17:10:13.000Z"
+  },
+  {
+   "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
+   "summary": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for…",
+   "link": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-18T16:56:28.000Z"
+  },
+  {
+   "title": "EIC: Earth Science Technology Office",
+   "summary": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of…",
+   "link": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-18T16:00:00.000Z"
+  },
+  {
+   "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+   "summary": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to…",
+   "link": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-18T15:42:24.000Z"
+  },
+  {
+   "title": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
+   "summary": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct…",
+   "link": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-18T15:27:54.000Z"
+  },
+  {
+   "title": "The Ribbon: Structure Free Sail for Solar Polar Observation",
+   "summary": "Gyula GreschikTentGuild Engineering Co The diffractive ribbon sail concept which breaks free from the engineering constraints of all other sail paradigms is…",
+   "link": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/the-ribbon-structure-free-sail-for-solar-polar-observation-2/",
+   "source": "NASA",
+   "topic": "Environment",
+   "date": "2026-12-18T15:26:35.000Z"
+  },
+  {
+   "title": "Math’s biggest mystery appears solved — with some help from AI",
+   "summary": "The proof apparently settles math's 167-year-old Riemann hypothesis, which is related to prime numbers.",
+   "link": "https://www.snexplores.org/article/ai-solved-riemann-proof-math-mystery",
+   "source": "Science News Explores",
+   "topic": "Tech",
+   "date": "2026-12-18T11:30:00.000Z"
+  },
+  {
+   "title": "Quiz of the Week: Have you been following this week's news?",
+   "summary": "It's been a busy week of big stories and headlines. Have you been keeping up with the news over the last seven days? Test your knowledge of the latest top…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cldyny3ypnko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-18T06:21:05.000Z"
+  },
+  {
+   "title": "Strange News: The weirdest stories of the week",
+   "summary": "We bring you the most odd and unusual stories from the last seven days. There's a running race for robots, a marathon in Ikea and an underground Christmas…",
+   "link": "https://www.bbc.co.uk/newsround/videos/czdd1p9ejxno?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Tech",
+   "date": "2026-12-18T06:19:18.000Z"
   },
   {
    "title": "What is the House of Lords?",
@@ -22,22 +102,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-17T17:29:18.000Z"
-  },
-  {
-   "title": "Northern Coalsack Nebula",
-   "summary": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. First identified in images from…",
-   "link": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-17T17:13:58.000Z"
-  },
-  {
-   "title": "NASA Updates Exploration Architecture to Align with Space Policy",
-   "summary": "NASA released key documents Thursdaythat align NASA’s human exploration architecture with National Space Policy priorities. The documents signal a need to…",
-   "link": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-17T16:52:46.000Z"
   },
   {
    "title": "A planet beyond our solar system may glow like Earth’s northern lights",
@@ -64,6 +128,14 @@
    "date": "2026-12-17T14:04:37.000Z"
   },
   {
+   "title": "Gruffalo author Julia Donaldson receives damehood from King Charles",
+   "summary": "Children's author Julia Donaldson, has received one of the UK's highest honours for her services to literature. Find out more here.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cm7922q9ddd7o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-17T13:11:06.000Z"
+  },
+  {
    "title": "Experiment: Which materials block a Wi-Fi signal?",
    "summary": "Spotty Wi-Fi can be a big pain. Try testing different materials to see if they block internet connectivity.",
    "link": "https://www.snexplores.org/article/materials-block-wi-fi-signal",
@@ -88,44 +160,12 @@
    "date": "2026-12-17T06:26:55.000Z"
   },
   {
-   "title": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees",
-   "summary": "APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
-   "link": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
-   "source": "NASA",
-   "topic": "Science",
-   "date": "2026-12-17T05:05:00.000Z"
-  },
-  {
-   "title": "Terra’s Parting Shot",
-   "summary": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.",
-   "link": "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-17T05:00:00.000Z"
-  },
-  {
-   "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
-   "summary": "Written by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero…",
-   "link": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T23:03:19.000Z"
-  },
-  {
-   "title": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!",
-   "summary": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in…",
-   "link": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T21:08:26.000Z"
-  },
-  {
-   "title": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites",
-   "summary": "Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape campaign. BioSCape is…",
-   "link": "https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-16T18:53:01.000Z"
+   "title": "Will it be a white Christmas?",
+   "summary": "Will it be a White Christmas? Here are our weather experts to give you an answer",
+   "link": "https://www.bbc.co.uk/newsround/videos/ckwy8qq56dwwo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Environment",
+   "date": "2026-12-16T15:55:08.000Z"
   },
   {
    "title": "How is the BBC paid for and why are people talking about it?",
@@ -176,28 +216,12 @@
    "date": "2026-12-16T11:30:00.000Z"
   },
   {
-   "title": "Medallions released to celebrate new Harry Potter series",
-   "summary": "The launch comes as fans get ready for the brand new Harry Potter series, which is set to arrive over Christmas.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c64gn1wkgg5ko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-16T06:29:03.000Z"
-  },
-  {
    "title": "Your Planet: Environmental news from around the world",
    "summary": "This week, we discover a tropical marine forest in Brazil, watch a muddy bison rescue in Poland and it's a welcome home for crayfish in Australia.",
    "link": "https://www.bbc.co.uk/newsround/videos/cn007drpeq5o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "Environment",
    "date": "2026-12-16T06:27:11.000Z"
-  },
-  {
-   "title": "Im-press-ive! New press-up world record for 98-year-old man",
-   "summary": "A 98-year-old man has set a new world record for oldest man to perform 25 press-ups.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqzjrx3l729vo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-15T14:34:04.000Z"
   },
   {
    "title": "Milky Way Mapped",
@@ -224,36 +248,12 @@
    "date": "2026-12-15T14:08:57.000Z"
   },
   {
-   "title": "Everything you need to know about the Ursid meteor shower",
-   "summary": "The Ursids are final meteor shower to peak this year and they will start lighting up the sky later this week. Find out everything you need to know here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqjg9pnx07yo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-15T12:20:30.000Z"
-  },
-  {
    "title": "Check out the world's tiniest Christmas tree",
    "summary": "The festive creation, named Christmascene, measures around 1.3 nanometres tall - that's the same as 0.00000013 centimetres.",
    "link": "https://www.bbc.co.uk/newsround/articles/cw8dv3l5jqqmo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-15T11:17:56.000Z"
-  },
-  {
-   "title": "How is Christmas celebrated in Bethlehem?",
-   "summary": "How do people celebrate Christmas in Bethlehem, the place where Christians believe Jesus was born? BBC reporter Yolande Knell takes us on a tour of the city to…",
-   "link": "https://www.bbc.co.uk/newsround/videos/cm4gn1pej9xgo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Science",
-   "date": "2026-12-15T08:15:15.000Z"
-  },
-  {
-   "title": "What's gone wrong at Manchester United?",
-   "summary": "Manchester United are facing a relegation battle. With fans protesting and pressure mounting on players and owners, how did things get this bad?",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmn0l7ypynp1o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-14T14:31:55.000Z"
   },
   {
    "title": "TIME Person of the Year",
@@ -286,14 +286,6 @@
    "source": "BBC Newsround",
    "topic": "Animals",
    "date": "2026-12-14T06:32:32.000Z"
-  },
-  {
-   "title": "Deep-sea snails are pretty fussy about how they decorate their shells",
-   "summary": "Carrier snails spend up to 10 hours cementing shells, rocks and pieces of coral permanently onto their shells - but now experts say they don't pick items at…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cm3egqjd7epqo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-13T12:25:22.000Z"
   },
   {
    "title": "Top picks to watch this Christmas",
@@ -352,20 +344,12 @@
    "date": "2026-12-11T11:30:00.000Z"
   },
   {
-   "title": "Strange News: The weirdest stories of the week",
-   "summary": "We bring you the most odd and unusual stories from the last seven days. There's a family's very old Christmas pudding, a Christmas tractor convoy and a festive…",
-   "link": "https://www.bbc.co.uk/newsround/videos/czdd1p9ejxno?at_medium=RSS&at_campaign=rss",
+   "title": "Tiny footprints reveal new hazel dormice sites in Wales",
+   "summary": "Volunteers spent six months searching for the shy woodland animals in the Gower Peninsula, after they were first spotted there two years ago.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cw4gnye1e19ko?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-11T06:40:34.000Z"
-  },
-  {
-   "title": "Quiz of the Week: Have you been following this week's news?",
-   "summary": "It's been a busy week of big stories and headlines. Have you been keeping up with the news over the last seven days? Test your knowledge of the latest top…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cldyny3ypnko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-11T06:39:43.000Z"
+   "topic": "Animals",
+   "date": "2026-12-10T11:54:18.000Z"
   },
   {
    "title": "How one writer explored what brain rot does to us",
@@ -488,14 +472,6 @@
    "date": "2026-12-03T20:06:23.000Z"
   },
   {
-   "title": "KABOOM! How to study the science of explosions",
-   "summary": "Better understanding explosions' powerful bursts of energy could help protect people — and answer deep questions about the universe.",
-   "link": "https://www.snexplores.org/article/explosion-science",
-   "source": "Science News Explores",
-   "topic": "Environment",
-   "date": "2026-12-03T11:30:00.000Z"
-  },
-  {
    "title": "More Than a Video Game",
    "summary": "More Than a Video Game TFK Kid Reporter Leonardo Popovic read Game On and interviewed its author, Sina Grace. Read Leonardo’s thoughts below. “I’m itching to…",
    "link": "https://www.timeforkids.com/g34/more-than-a-video-game/",
@@ -590,6 +566,14 @@
    "source": "Time for Kids",
    "topic": "The world",
    "date": "2026-11-16T18:55:49.000Z"
+  },
+  {
+   "title": "Newsround Quiz of the Year 2026: Test yourself on this year's news!",
+   "summary": "It's been a massive year for news, with Artemis II blasting off, a total solar eclipse, the Bayeux Tapestry returning to the UK and some important elections at…",
+   "link": "https://www.bbc.co.uk/newsround/articles/cmvgxx0gredvo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Environment",
+   "date": "2026-11-06T16:52:38.000Z"
   },
   {
    "title": "How to get in touch with Newsround",
