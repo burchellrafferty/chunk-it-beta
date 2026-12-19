@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:41:05.870Z",
+ "updated": "2026-12-19T21:58:13.087Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,30 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
+   "summary": "APOD Science APOD APOD: 2026 December 19 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
+   "source": "NASA",
+   "topic": "Science",
+   "date": "2026-12-19T05:05:00.000Z"
+  },
+  {
+   "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
+   "summary": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging from…",
+   "link": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-19T03:21:02.000Z"
+  },
+  {
+   "title": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released",
+   "summary": "The National Aeronautics and Space Administration (NASA) Headquarters has released the solicitation Early Stage Innovations – SmallSat Technology Partnerships…",
+   "link": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-18T23:22:21.000Z"
+  },
   {
    "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
    "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration…",
@@ -48,36 +72,20 @@
    "date": "2026-12-18T16:00:00.000Z"
   },
   {
-   "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
-   "summary": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to…",
-   "link": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-18T15:42:24.000Z"
-  },
-  {
-   "title": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
-   "summary": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct…",
-   "link": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-18T15:27:54.000Z"
-  },
-  {
-   "title": "The Ribbon: Structure Free Sail for Solar Polar Observation",
-   "summary": "Gyula GreschikTentGuild Engineering Co The diffractive ribbon sail concept which breaks free from the engineering constraints of all other sail paradigms is…",
-   "link": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/the-ribbon-structure-free-sail-for-solar-polar-observation-2/",
-   "source": "NASA",
-   "topic": "Environment",
-   "date": "2026-12-18T15:26:35.000Z"
-  },
-  {
    "title": "Math’s biggest mystery appears solved — with some help from AI",
    "summary": "The proof apparently settles math's 167-year-old Riemann hypothesis, which is related to prime numbers.",
    "link": "https://www.snexplores.org/article/ai-solved-riemann-proof-math-mystery",
    "source": "Science News Explores",
    "topic": "Tech",
    "date": "2026-12-18T11:30:00.000Z"
+  },
+  {
+   "title": "Donkey gives birth to rare twins",
+   "summary": "Twin donkey births are very rare and just before Christmas Annabel's owner is calling it a \"miracle\".",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqm2lde930mwo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-18T07:09:15.000Z"
   },
   {
    "title": "Quiz of the Week: Have you been following this week's news?",
@@ -112,6 +120,14 @@
    "date": "2026-12-17T14:58:43.000Z"
   },
   {
+   "title": "Gnawsome foursome! What would you name these cute beaver kits?",
+   "summary": "We'd love to hear your name suggestions for four adorable baby kits.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cm0l334e7jl8o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-17T14:49:31.000Z"
+  },
+  {
    "title": "When should you get your first smartphone?",
    "summary": "We want to know what you think about one of the big ideas from the Prime Minister's 10-year plan. Just when do you think is the right age to get a smartphone?",
    "link": "https://www.bbc.co.uk/newsround/articles/cr3wgg4653e0o?at_medium=RSS&at_campaign=rss",
@@ -126,14 +142,6 @@
    "source": "Time for Kids",
    "topic": "The world",
    "date": "2026-12-17T14:04:37.000Z"
-  },
-  {
-   "title": "Gruffalo author Julia Donaldson receives damehood from King Charles",
-   "summary": "Children's author Julia Donaldson, has received one of the UK's highest honours for her services to literature. Find out more here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cm7922q9ddd7o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-17T13:11:06.000Z"
   },
   {
    "title": "Experiment: Which materials block a Wi-Fi signal?",
@@ -200,14 +208,6 @@
    "date": "2026-12-16T14:00:43.000Z"
   },
   {
-   "title": "Would you like your shopping delivered by drone?",
-   "summary": "The drone would hover above a customer's garden, lowering the groceries to the ground in a small cardboard box attached to a cable before flying away.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmkgke5ee32xo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-16T12:12:52.000Z"
-  },
-  {
    "title": "This comedy professor teaches students to be funnier",
    "summary": "Anne Libera helps students learn to build focus, listening and response skills as a group through improv and comedy.",
    "link": "https://www.snexplores.org/article/comedy-professor-teach-funny-humor",
@@ -222,6 +222,14 @@
    "source": "BBC Newsround",
    "topic": "Environment",
    "date": "2026-12-16T06:27:11.000Z"
+  },
+  {
+   "title": "In pictures: Christmas tree festivals light up cathedrals",
+   "summary": "Christmas tree festivals have been taking place in cathedrals and churches all across the UK.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cvj6lj73k04ko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-15T15:54:18.000Z"
   },
   {
    "title": "Milky Way Mapped",
@@ -310,14 +318,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-11T15:49:29.000Z"
-  },
-  {
-   "title": "Four children win big in new photography competition",
-   "summary": "The Rainforest Explorers Photography Competition aims to shed light on one of the UK's rarest habitats.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c5m2ljl0v023o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-11T14:53:21.000Z"
   },
   {
    "title": "Star Power: Teigan Brassil",
@@ -582,6 +582,14 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-07-21T13:55:42.000Z"
+  },
+  {
+   "title": "Why do we have Christmas trees?",
+   "summary": "Many of you will have Christmas trees in your houses over the festive period, but where does the tradition come from?",
+   "link": "https://www.bbc.co.uk/newsround/16074521?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2022-12-20T08:22:27.000Z"
   }
  ]
 }
