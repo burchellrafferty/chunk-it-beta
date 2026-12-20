@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:58:13.087Z",
+ "updated": "2026-12-20T22:14:01.805Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,22 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "Strictly Come Dancing 2026: Who won the glitterball trophy?",
+   "summary": "Strictly Come Dancing 2026 has crowned its winner! Find out who lifted the glitterball trophy, and let us know what you thought about this series.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqzjjy9n94l9o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-20T10:09:54.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+   "summary": "APOD Science APOD APOD: 2026 December 20 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+   "source": "NASA",
+   "topic": "Science",
+   "date": "2026-12-20T05:05:00.000Z"
+  },
   {
    "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
    "summary": "APOD Science APOD APOD: 2026 December 19 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
@@ -64,12 +80,12 @@
    "date": "2026-12-18T16:56:28.000Z"
   },
   {
-   "title": "EIC: Earth Science Technology Office",
-   "summary": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of…",
-   "link": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-18T16:00:00.000Z"
+   "title": "Actors Karen Gillan and Paapa Essiedu to read festive CBeebies Bedtime Stories",
+   "summary": "Christmas is just around the corner, and two familiar faces are getting ready to bring a little extra magic to bedtime. Find out more here.",
+   "link": "https://www.bbc.co.uk/newsround/articles/crz6qqzp2x9xo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-18T11:56:57.000Z"
   },
   {
    "title": "Math’s biggest mystery appears solved — with some help from AI",
@@ -176,22 +192,6 @@
    "date": "2026-12-16T15:55:08.000Z"
   },
   {
-   "title": "How is the BBC paid for and why are people talking about it?",
-   "summary": "The government wants to change the way people pay for the BBC. Find out more here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c920x384xj36o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-16T15:40:47.000Z"
-  },
-  {
-   "title": "Girls 'play football too' - sports shop changes signs after comedian speaks out",
-   "summary": "Sports Direct says it will change the wording from \"junior boys\" to simply \"juniors\", making it clear the boots are for all children.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c6x29wdj84ezo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Sport",
-   "date": "2026-12-16T14:23:34.000Z"
-  },
-  {
    "title": "Mission: Raise Money",
    "summary": "Mission: Raise Money Join a community of kids who are making the world a better and brighter place. TFK Service Stars know that even the smallest actions can…",
    "link": "https://www.timeforkids.com/g34/service-stars-mission-of-the-month-raise-money/",
@@ -254,6 +254,14 @@
    "source": "Time for Kids",
    "topic": "Animals",
    "date": "2026-12-15T14:08:57.000Z"
+  },
+  {
+   "title": "Meet the cute baby gibbon helping to save its species",
+   "summary": "A tiny pink baby gibbon has been born at Twycross Zoo. Find out why this adorable arrival is bringing big hope for one of the world's rarest apes.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c9zr5dl05e22o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-15T12:43:50.000Z"
   },
   {
    "title": "Check out the world's tiniest Christmas tree",
@@ -344,14 +352,6 @@
    "date": "2026-12-11T11:30:00.000Z"
   },
   {
-   "title": "Tiny footprints reveal new hazel dormice sites in Wales",
-   "summary": "Volunteers spent six months searching for the shy woodland animals in the Gower Peninsula, after they were first spotted there two years ago.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cw4gnye1e19ko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-10T11:54:18.000Z"
-  },
-  {
    "title": "How one writer explored what brain rot does to us",
    "summary": "Kathryn Hulick’s award-winning writing on tech and AI aims to help people build a healthy relationship with their devices.",
    "link": "https://www.snexplores.org/article/writer-explored-what-brain-rot-does",
@@ -398,6 +398,14 @@
    "source": "Time for Kids",
    "topic": "The world",
    "date": "2026-12-08T14:00:18.000Z"
+  },
+  {
+   "title": "Christmas trees from around the world",
+   "summary": "With December well and truly here, festive decorations are popping up in countries around the world. Let's take a closer look at some of the spectacular…",
+   "link": "https://www.bbc.co.uk/newsround/articles/c5kg7wzpmx4no?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-08T11:55:10.000Z"
   },
   {
    "title": "Meet the ‘fire amoeba,’ which thrives in record-breaking heat",
@@ -478,22 +486,6 @@
    "source": "Time for Kids",
    "topic": "Gaming",
    "date": "2026-12-01T14:00:04.000Z"
-  },
-  {
-   "title": "Is a Christmas Day family smartphone ban a good idea?",
-   "summary": "You might use your phone to take pictures of your new gifts or say 'Merry Christmas' to family and friends - but what if you weren't able to your phone at all…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cwj3klp2pz0do?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Tech",
-   "date": "2026-11-27T15:55:12.000Z"
-  },
-  {
-   "title": "What's your favourite Christmas carol?",
-   "summary": "A new poll has found that 'Silent Night' is Britain's favourite Christmas carol, while six in 10 people say they prefer carols over festive pop songs. So we…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqj9mwn4ln4ko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Music",
-   "date": "2026-11-27T06:18:44.000Z"
   },
   {
    "title": "Winning Medicine",
@@ -584,12 +576,28 @@
    "date": "2026-07-21T13:55:42.000Z"
   },
   {
-   "title": "Why do we have Christmas trees?",
-   "summary": "Many of you will have Christmas trees in your houses over the festive period, but where does the tradition come from?",
-   "link": "https://www.bbc.co.uk/newsround/16074521?at_medium=RSS&at_campaign=rss",
+   "title": "Crackers! Ten festive facts to wow your family",
+   "summary": "When was Christmas banned? Why is the time leading up to 25 December called Advent? Find out here!",
+   "link": "https://www.bbc.co.uk/newsround/15772491?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2022-12-20T08:22:27.000Z"
+   "date": "2022-12-27T08:33:58.000Z"
+  },
+  {
+   "title": "'Why Christmas is special to me'",
+   "summary": "For lots of Christians, the Christmas season has an important meaning which is all to do with the birth of Jesus Christ.",
+   "link": "https://www.bbc.co.uk/newsround/63960113?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2022-12-24T09:20:53.000Z"
+  },
+  {
+   "title": "Quiz: Can you guess the Christmas dinner close-ups?",
+   "summary": "We all know what a traditional Christmas dinner looks like - but can you identify it in mega close-up?",
+   "link": "https://www.bbc.co.uk/newsround/50855219?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2020-12-09T11:41:26.000Z"
   }
  ]
 }
