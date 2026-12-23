@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T23:45:25.869Z",
+ "updated": "2026-12-23T23:42:00.191Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,54 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
+   "summary": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec. 21, 2026 I have the privilege of…",
+   "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-23T22:42:08.000Z"
+  },
+  {
+   "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+   "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the…",
+   "link": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-23T17:00:09.000Z"
+  },
+  {
+   "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+   "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the…",
+   "link": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-23T16:02:41.000Z"
+  },
+  {
+   "title": "Christmas in Low Earth Orbit",
+   "summary": "NASA astronaut Anil Menon posted this image to X on Dec. 17, 2026, with the caption ” It’s beginning to look a lot like Christmas in low Earth orbit….”…",
+   "link": "https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-23T15:53:02.000Z"
+  },
+  {
+   "title": "SpaceX makes history catching all parts of Starship rocket",
+   "summary": "SpaceX's owner Elon Musk says both the bits of the rocket they've brought back to Earth will be reused.",
+   "link": "https://www.bbc.co.uk/newsround/articles/ck799ngxqprqo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Space",
+   "date": "2026-12-23T09:17:35.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
+   "summary": "APODScienceAPODAPOD: 2026 December 23 – The…Today’s APODArchiveSubmissionsSearch APODCalendarRSSEducationAboutDiscuss APOD Astronomy Picture of the Day…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+   "source": "NASA",
+   "topic": "Science",
+   "date": "2026-12-23T05:05:00.000Z"
+  },
   {
    "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
    "summary": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at…",
@@ -17,7 +65,7 @@
   },
   {
    "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
-   "summary": "NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops…",
+   "summary": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a…",
    "link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
    "source": "NASA",
    "topic": "Space",
@@ -40,52 +88,12 @@
    "date": "2026-12-22T19:26:52.000Z"
   },
   {
-   "title": "Space Out in the Large Magellanic Cloud",
-   "summary": "The Large Magellanic Cloud (LMC) sparkles with stars in this image captured by NASA’s Nancy Grace Roman Space Telescope and released December 2026. The LMC, a…",
-   "link": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-22T15:57:10.000Z"
-  },
-  {
    "title": "Thousands celebrate sunrise after the winter solstice 2026 at Stonehenge",
    "summary": "The winter solstice 2026 has been and gone, which means the days will start getting lighter from here. People celebrated at Stonehenge as the sun rose at the…",
    "link": "https://www.bbc.co.uk/newsround/articles/c8933y4k2qzzo?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-22T11:00:24.000Z"
-  },
-  {
-   "title": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
-   "summary": "APOD Science APOD APOD: 2026 December 22 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day…",
-   "link": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-22T05:05:00.000Z"
-  },
-  {
-   "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’",
-   "summary": "Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Valle Grande”…",
-   "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-21T23:43:48.000Z"
-  },
-  {
-   "title": "NASA Awards Contracts to Expand Moon Base Development",
-   "summary": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar…",
-   "link": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-21T22:06:50.000Z"
-  },
-  {
-   "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
-   "summary": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA…",
-   "link": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-21T21:27:20.000Z"
   },
   {
    "title": "Don't be gel-ous - check out this monkey's manicure!",
@@ -96,6 +104,14 @@
    "date": "2026-12-21T11:22:52.000Z"
   },
   {
+   "title": "New Harry Potter series will be signed",
+   "summary": "The new series of Harry Potter coming out this Christmas will be available as signed episodes in BSL and ASL.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqx22gd3jkepo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-21T10:52:22.000Z"
+  },
+  {
    "title": "What's sending a mysterious radio signal through space?",
    "summary": "Scientists have picked up an unusual radio signal from a distant star. Could it be coming from a planet, or is something else responsible?",
    "link": "https://www.bbc.co.uk/newsround/articles/c8g46435w4e4o?at_medium=RSS&at_campaign=rss",
@@ -104,12 +120,12 @@
    "date": "2026-12-21T08:50:36.000Z"
   },
   {
-   "title": "Strictly Come Dancing 2026: Who won the glitterball trophy?",
-   "summary": "Strictly Come Dancing 2026 has crowned its winner! Find out who lifted the glitterball trophy, and let us know what you thought about this series.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqzjjy9n94l9o?at_medium=RSS&at_campaign=rss",
+   "title": "Christmas in space: How astronauts are getting ready to celebrate",
+   "summary": "How do astronauts celebrate Christmas in space? Discover what they eat, how they share traditions and why they still have work to do on Christmas Day.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c64gngrze49go?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-20T10:09:54.000Z"
+   "topic": "Space",
+   "date": "2026-12-19T15:14:16.000Z"
   },
   {
    "title": "Meet Donut, the record-breaking cat with a VERY loud miaow",
@@ -120,28 +136,20 @@
    "date": "2026-12-19T13:32:10.000Z"
   },
   {
+   "title": "New stained-glass windows unveiled at world-famous Notre-Dame Cathedral",
+   "summary": "The unveiling marks the first major addition to Notre-Dame since it reopened after being badly damaged by a huge fire in 2019.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c9p833355zlyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-18T13:32:46.000Z"
+  },
+  {
    "title": "The Masked Singer Christmas Special costumes revealed",
    "summary": "Take a look at the costumes for the Masked Singer Christmas Special.",
    "link": "https://www.bbc.co.uk/newsround/articles/c804www42143o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "Music",
    "date": "2026-12-18T13:12:43.000Z"
-  },
-  {
-   "title": "Five countries become first to receive UN money for climate change impacts",
-   "summary": "Armenia, Ivory Coast, Jamaica, Somalia and Vanuatu are to receive different amounts of money to help them with the impact of things like flooding, hurricanes…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqy7rrle1dm5o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-12-18T12:44:17.000Z"
-  },
-  {
-   "title": "Actors Karen Gillan and Paapa Essiedu to read festive CBeebies Bedtime Stories",
-   "summary": "Christmas is just around the corner, and two familiar faces are getting ready to bring a little extra magic to bedtime. Find out more here.",
-   "link": "https://www.bbc.co.uk/newsround/articles/crz6qqzp2x9xo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-18T11:56:57.000Z"
   },
   {
    "title": "Math’s biggest mystery appears solved — with some help from AI",
@@ -168,6 +176,14 @@
    "date": "2026-12-18T06:19:18.000Z"
   },
   {
+   "title": "'Festive bundle of joy' as cute okapi calf born in time for Christmas",
+   "summary": "Christmas has come early for London Zoo, with an extra special present arriving just in time for the big day.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cwe8556xpm56o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Animals",
+   "date": "2026-12-17T17:06:52.000Z"
+  },
+  {
    "title": "A planet beyond our solar system may glow like Earth’s northern lights",
    "summary": "Radio waves from the distant gas giant may hint at its auroral glow — and the superstrong magnetic field behind it.",
    "link": "https://www.snexplores.org/article/radio-waves-exoplanet-aurora-glow",
@@ -190,14 +206,6 @@
    "source": "Time for Kids",
    "topic": "The world",
    "date": "2026-12-17T14:04:37.000Z"
-  },
-  {
-   "title": "New 'super' nature reserve created in southern England",
-   "summary": "The North Chilterns National Nature Reserve covers nearly 2,000 hectares across the counties of Bedfordshire, Buckinghamshire and Hertfordshire.",
-   "link": "https://www.bbc.co.uk/newsround/articles/ckr5gyvdy432o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Environment",
-   "date": "2026-12-17T13:49:44.000Z"
   },
   {
    "title": "Experiment: Which materials block a Wi-Fi signal?",
@@ -278,6 +286,14 @@
    "source": "Time for Kids",
    "topic": "Animals",
    "date": "2026-12-15T14:08:57.000Z"
+  },
+  {
+   "title": "How is Christmas celebrated in Bethlehem?",
+   "summary": "How do people celebrate Christmas in Bethlehem, the place where Christians believe Jesus was born? BBC reporter Yolande Knell takes us on a tour of the city to…",
+   "link": "https://www.bbc.co.uk/newsround/videos/cm4gn1pej9xgo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Science",
+   "date": "2026-12-15T08:15:15.000Z"
   },
   {
    "title": "TIME Person of the Year",
@@ -424,6 +440,14 @@
    "date": "2026-12-07T11:30:00.000Z"
   },
   {
+   "title": "What family traditions do YOU have at Christmas time?",
+   "summary": "Get involved with the discussion and let us know YOUR family traditions.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cm62pd7de3eeo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-06T11:26:43.000Z"
+  },
+  {
    "title": "Star Power: Declan Chang",
    "summary": "Star Power: Declan Chang Meet Service Star Declan Chang, 13. Declan uses his involvement with tae kwon do to serve his community. TFK Kid Reporter Adam Sadi…",
    "link": "https://www.timeforkids.com/g34/service-stars-star-power-declan-chang/",
@@ -438,14 +462,6 @@
    "source": "Science News Explores",
    "topic": "Science",
    "date": "2026-12-04T11:30:00.000Z"
-  },
-  {
-   "title": "Reindeer food warning: How to keep Christmas safe for wildlife",
-   "summary": "Some shop-bought and homemade reindeer food mixtures contain plastic glitter, sequins or foil. These may sparkle, but they are not safe for animals to eat.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c9ly4m1xyl1zo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Animals",
-   "date": "2026-12-04T10:50:33.000Z"
   },
   {
    "title": "Which songs have you listened to most this year?",
@@ -576,12 +592,12 @@
    "date": "2026-07-21T13:55:42.000Z"
   },
   {
-   "title": "How to always win at Christmas crackers",
-   "summary": "How the power of maths can give you a cracker of a Christmas.",
-   "link": "https://www.bbc.co.uk/newsround/50829119?at_medium=RSS&at_campaign=rss",
+   "title": "How to perfectly wrap any present",
+   "summary": "It's the time of year when you might be preparing gifts for your loved ones - why not check out our gift wrapping guide to add that extra special touch?",
+   "link": "https://www.bbc.co.uk/newsround/59673882?at_medium=RSS&at_campaign=rss",
    "source": "BBC Newsround",
    "topic": "The world",
-   "date": "2023-12-06T16:42:00.000Z"
+   "date": "2022-12-21T08:16:37.000Z"
   }
  ]
 }
