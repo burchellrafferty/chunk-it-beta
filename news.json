@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:42:00.191Z",
+ "updated": "2026-12-24T23:24:02.083Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,38 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "Amazing pictures of the supermoon from around the world",
+   "summary": "December's Cold Moon was the third and final supermoon of 2026, putting on a spectacular display in night skies across the UK and beyond.",
+   "link": "https://www.bbc.co.uk/newsround/articles/cqgmmv2mj20no?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Space",
+   "date": "2026-12-24T13:04:10.000Z"
+  },
+  {
+   "title": "Severe weather causes Christmas travel chaos for millions across the US",
+   "summary": "The extreme weather is affecting almost 40 states, with some areas facing blizzards and freezing temperatures, while others are preparing for flooding and…",
+   "link": "https://www.bbc.co.uk/newsround/articles/c65yyx7ndg3ro?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Environment",
+   "date": "2026-12-24T10:35:24.000Z"
+  },
+  {
+   "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+   "summary": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-24T10:00:00.000Z"
+  },
+  {
+   "title": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays",
+   "summary": "APOD Science APOD APOD: 2026 December 24 – A… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-24T05:05:00.000Z"
+  },
   {
    "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
    "summary": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec. 21, 2026 I have the privilege of…",
@@ -64,36 +96,12 @@
    "date": "2026-12-22T22:28:49.000Z"
   },
   {
-   "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
-   "summary": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a…",
-   "link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-22T21:57:06.000Z"
-  },
-  {
-   "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
-   "summary": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis…",
-   "link": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-22T20:29:55.000Z"
-  },
-  {
    "title": "Merry and Bright",
    "summary": "Merry and Bright Humans won’t be the only ones giving presents this Christmas week. The skies will be too. The cosmic gift will come in the form of a…",
    "link": "https://www.timeforkids.com/g34/merry-and-bright/",
    "source": "Time for Kids",
    "topic": "Space",
    "date": "2026-12-22T19:26:52.000Z"
-  },
-  {
-   "title": "Thousands celebrate sunrise after the winter solstice 2026 at Stonehenge",
-   "summary": "The winter solstice 2026 has been and gone, which means the days will start getting lighter from here. People celebrated at Stonehenge as the sun rose at the…",
-   "link": "https://www.bbc.co.uk/newsround/articles/c8933y4k2qzzo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-22T11:00:24.000Z"
   },
   {
    "title": "Don't be gel-ous - check out this monkey's manicure!",
@@ -142,14 +150,6 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-18T13:32:46.000Z"
-  },
-  {
-   "title": "The Masked Singer Christmas Special costumes revealed",
-   "summary": "Take a look at the costumes for the Masked Singer Christmas Special.",
-   "link": "https://www.bbc.co.uk/newsround/articles/c804www42143o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Music",
-   "date": "2026-12-18T13:12:43.000Z"
   },
   {
    "title": "Math’s biggest mystery appears solved — with some help from AI",
@@ -208,6 +208,14 @@
    "date": "2026-12-17T14:04:37.000Z"
   },
   {
+   "title": "New 'super' nature reserve created in southern England",
+   "summary": "The North Chilterns National Nature Reserve covers nearly 2,000 hectares across the counties of Bedfordshire, Buckinghamshire and Hertfordshire.",
+   "link": "https://www.bbc.co.uk/newsround/articles/ckr5gyvdy432o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Environment",
+   "date": "2026-12-17T13:49:44.000Z"
+  },
+  {
    "title": "Experiment: Which materials block a Wi-Fi signal?",
    "summary": "Spotty Wi-Fi can be a big pain. Try testing different materials to see if they block internet connectivity.",
    "link": "https://www.snexplores.org/article/materials-block-wi-fi-signal",
@@ -238,6 +246,14 @@
    "source": "Time for Kids",
    "topic": "Music",
    "date": "2026-12-16T14:00:43.000Z"
+  },
+  {
+   "title": "Join In: Would you enjoy a Christmas dessert made of cheese?",
+   "summary": "A Christmas cake made out of cheese - is it a gouda idea or un-brie-lievable? What would you want to make a cake out of?",
+   "link": "https://www.bbc.co.uk/newsround/articles/cmrlgypl0ydko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-16T13:31:35.000Z"
   },
   {
    "title": "This comedy professor teaches students to be funnier",
@@ -288,14 +304,6 @@
    "date": "2026-12-15T14:08:57.000Z"
   },
   {
-   "title": "How is Christmas celebrated in Bethlehem?",
-   "summary": "How do people celebrate Christmas in Bethlehem, the place where Christians believe Jesus was born? BBC reporter Yolande Knell takes us on a tour of the city to…",
-   "link": "https://www.bbc.co.uk/newsround/videos/cm4gn1pej9xgo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Science",
-   "date": "2026-12-15T08:15:15.000Z"
-  },
-  {
    "title": "TIME Person of the Year",
    "summary": "TIME Person of the Year On December 10, TIME named Dario Amodei its 2026 Person of the Year. He’s CEO of the artificial intelligence (AI) company Anthropic. It…",
    "link": "https://www.timeforkids.com/g56/time-person-of-the-year-2026-g5/",
@@ -334,6 +342,14 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2026-12-12T10:47:47.000Z"
+  },
+  {
+   "title": "Five famous Christmas traditions explained",
+   "summary": "Shanequa's been digging into the history books to uncover the surprising origins behind some well-known Christmas traditions.",
+   "link": "https://www.bbc.co.uk/newsround/videos/cjy5xdpdy146o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2026-12-12T10:42:29.000Z"
   },
   {
    "title": "Star Power: Teigan Brassil",
@@ -440,14 +456,6 @@
    "date": "2026-12-07T11:30:00.000Z"
   },
   {
-   "title": "What family traditions do YOU have at Christmas time?",
-   "summary": "Get involved with the discussion and let us know YOUR family traditions.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cm62pd7de3eeo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "The world",
-   "date": "2026-12-06T11:26:43.000Z"
-  },
-  {
    "title": "Star Power: Declan Chang",
    "summary": "Star Power: Declan Chang Meet Service Star Declan Chang, 13. Declan uses his involvement with tae kwon do to serve his community. TFK Kid Reporter Adam Sadi…",
    "link": "https://www.timeforkids.com/g34/service-stars-star-power-declan-chang/",
@@ -462,14 +470,6 @@
    "source": "Science News Explores",
    "topic": "Science",
    "date": "2026-12-04T11:30:00.000Z"
-  },
-  {
-   "title": "Which songs have you listened to most this year?",
-   "summary": "Music streaming services like Spotify and Apple Music have released their most listened to songs and albums of the year. Tell us what song you've had on repeat…",
-   "link": "https://www.bbc.co.uk/newsround/articles/cqrlgeddz2kjo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Music",
-   "date": "2026-12-04T06:35:52.000Z"
   },
   {
    "title": "Mountain Match",
@@ -496,28 +496,12 @@
    "date": "2026-11-27T15:55:12.000Z"
   },
   {
-   "title": "Everything we know so far about the Strictly \"All Stars\" Christmas Special",
-   "summary": "Six celebrities will be feeling festive and foxtrotting into our front rooms on Christmas Day. For the first time in seven years, all of the celebrity…",
-   "link": "https://www.bbc.co.uk/newsround/articles/ck782wz8vv29o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Space",
-   "date": "2026-11-25T15:14:28.000Z"
-  },
-  {
    "title": "Winning Medicine",
    "summary": "Winning Medicine Of the thousands of people who attend each New York Liberty game, Dr. Ashley Austin might have the best seat in the house. Austin is the head…",
    "link": "https://www.timeforkids.com/g34/your-hot-job-winning-medicine/",
    "source": "Time for Kids",
    "topic": "Sport",
    "date": "2026-11-25T14:58:57.000Z"
-  },
-  {
-   "title": "Five songs racing for the UK's Christmas Number 1",
-   "summary": "Who will sleigh the competition? Which is your festive favourite from the five we've selected, all racing to become the UK’s Christmas Number 1.",
-   "link": "https://www.bbc.co.uk/newsround/articles/cmlydndywez6o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Newsround",
-   "topic": "Music",
-   "date": "2026-11-24T14:30:49.000Z"
   },
   {
    "title": "Is Remote Work Good for Society?",
@@ -576,6 +560,14 @@
    "date": "2026-11-20T14:00:02.000Z"
   },
   {
+   "title": "We'll get an incredibly rare supermoon this Christmas",
+   "summary": "The last time we had a full Moon on Christmas Eve was 2007, however the last time a full moon on Christmas Eve was this close to Earth was over 200 years ago.",
+   "link": "https://www.bbc.co.uk/newsround/articles/c9j3k0j3jy22o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "Space",
+   "date": "2026-11-16T16:32:58.000Z"
+  },
+  {
    "title": "Newsround Quiz of the Year 2026: Test yourself on this year's news!",
    "summary": "It's been a massive year for news, with Artemis II blasting off, a total solar eclipse, the Bayeux Tapestry returning to the UK and some important elections at…",
    "link": "https://www.bbc.co.uk/newsround/articles/cmvgxx0gredvo?at_medium=RSS&at_campaign=rss",
@@ -598,6 +590,14 @@
    "source": "BBC Newsround",
    "topic": "The world",
    "date": "2022-12-21T08:16:37.000Z"
+  },
+  {
+   "title": "How well do you know your Christmas traditions?",
+   "summary": "Have a go at our quiz to learn all about Christmas traditions from around the world.",
+   "link": "https://www.bbc.co.uk/newsround/46527530?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Newsround",
+   "topic": "The world",
+   "date": "2022-12-19T08:37:34.000Z"
   }
  ]
 }
