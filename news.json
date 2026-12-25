@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T23:24:02.083Z",
+ "updated": "2026-12-25T23:23:25.089Z",
  "sources": [
   "BBC Newsround",
   "Science News Explores",
@@ -7,6 +7,14 @@
   "NASA"
  ],
  "items": [
+  {
+   "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
+   "summary": "APOD Science APOD APOD: 2026 December 25 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day…",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+   "source": "NASA",
+   "topic": "Space",
+   "date": "2026-12-25T05:05:00.000Z"
+  },
   {
    "title": "Amazing pictures of the supermoon from around the world",
    "summary": "December's Cold Moon was the third and final supermoon of 2026, putting on a spectacular display in night skies across the UK and beyond.",
@@ -86,14 +94,6 @@
    "source": "NASA",
    "topic": "Science",
    "date": "2026-12-23T05:05:00.000Z"
-  },
-  {
-   "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
-   "summary": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at…",
-   "link": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
-   "source": "NASA",
-   "topic": "Space",
-   "date": "2026-12-22T22:28:49.000Z"
   },
   {
    "title": "Merry and Bright",
